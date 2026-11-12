@@ -90,6 +90,105 @@ window.MathJax = {
           <li><strong>判断低估/高估时拿面值当基准</strong>：比较对象是<strong>你算出的公允价值</strong>，不是面值。</li>
         </ol>
       </div>
+
+      <h3 class="sub" data-short="补充：要求/预期/实现回报率">1.1 补充：Required vs. Expected vs. Realized 的完整例题 <span class="eninline">课件 slides 9–19</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ 三个回报率的对偶关系（NPV ↔ IRR）</div>
+        <ul>
+          <li><strong>要求回报率 \(r\)</strong>：给定，用于把<strong>预期现金流</strong>折成公允价值 \(PV=\sum_t \dfrac{\widehat{CF}_t}{(1+r)^t}\)——相当于公司金融里的 <strong>NPV 思维</strong>；</li>
+          <li><strong>预期回报率 \(E(r)\)</strong>：给定<strong>市场价格 \(\hat{P}\)</strong> 反解出的折现率——相当于 <strong>IRR 思维</strong>；</li>
+          <li><strong>实现回报率 \(\bar{r}\)</strong>：<strong>事后（ex post）</strong>实际赚到的利率，用实际买价与实际收到的现金流反解。</li>
+        </ul>
+        <p class="muted">有效市场上价格趋于等于公允价值，因此 \(r=E(r)\)；当突发事件（意外的降息、意外的违约风险下降）发生时，价格会暂时偏离公允价值，套利力量（低估→买入→价格升；高估→卖出→价格降）使其回归。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 1+</span> 课件完整例题：三种回报率一次算清</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">A bond you purchased two years ago for $890 is now selling for $925. It pays $100 per year in coupon payments on the last day of each year (the last payment made today). You intend to hold the security for four more years and project that you will be able to sell it at the end of year 4 for $960. You also project that it will continue paying $100 in interest per year. Given the risk, its required rate of return over the next four years is 11.25 percent.
+            <br>(a) Compute the fair present value of the security. Is it under- or overvalued at $925?
+            <br>(b) Compute the expected rate of return using the current market price.
+            <br>(c) Using your original purchase price $890 and the current market price, compute the realized rate of return over the last two years.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>三个问题分别对应三种折现率：<strong>(a)</strong> 用要求回报率 11.25% 折<strong>未来四年</strong>现金流（含第 4 年卖价 960）；<strong>(b)</strong> 把价格 925 代入定价公式反解收益率；<strong>(c)</strong> 用<strong>两年前的买价 890</strong> 和<strong>已实现的现金流</strong>（两年各 100 票息 + 现在市价 925）反解。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ PV=\frac{100}{1.1125^1}+\frac{100}{1.1125^2}+\frac{100}{1.1125^3}+\frac{100+960}{1.1125^4} \qquad 925=\frac{100}{1+E(r)}+\frac{100}{(1+E(r))^2}+\frac{100}{(1+E(r))^3}+\frac{1060}{(1+E(r))^4} \qquad 890=\frac{100}{1+\bar r}+\frac{100+925}{(1+\bar r)^2} \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>(a) 公允价值：\(PV=100\times\dfrac{1-1.1125^{-4}}{0.1125}+960\times1.1125^{-4}=\mathbf{\$935.31}\)。</li>
+              <li>(a) 市场价 925 &lt; 公允价值 935.31 → 该证券<strong>被低估（undervalued）</strong>，相差 $10.31。</li>
+              <li>(b) 以 925 为价格反解：\(E(r)=\mathbf{11.607\%}\) &gt; 要求回报率 11.25% ——预期现金流给得比风险补偿更多，所以值得买。</li>
+              <li>(c) 两年前的实现回报：\(890=\dfrac{100}{1+\bar r}+\dfrac{100+925}{(1+\bar r)^2}\Rightarrow\bar r=\mathbf{13.08\%}\)。</li>
+              <li>(c) 解读：\(\bar r=13.08\%&gt;r=11.25\%\)——事后实际赚到的超过了事前风险所要求的补偿。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>(a) \(PV=\dfrac{100}{1.1125}+\dfrac{100}{1.1125^2}+\dfrac{100}{1.1125^3}+\dfrac{1060}{1.1125^4}=\$935.31&gt;\$925\) → undervalued. (b) Solving \(925=\sum\) gives \(E(r)=11.607\%\). (c) \(890=\dfrac{100}{1+\bar r}+\dfrac{1025}{(1+\bar r)^2}\Rightarrow\bar r=13.08\%\).</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>公允价值 <strong>$935.31</strong>（低估）；预期回报率 <strong>11.607%</strong>；实现回报率 <strong>13.08%</strong>。三个利率的分母分别是：预期现金流 / 市场价格 / 实际买价——看清「用哪个价格折现」是本题唯一的陷阱。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXERCISES</span> 课件随堂练习（判断 + 选择）</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">① You would want to purchase a security if the price is ____ the present value or if the expected return is ____ the required rate of return. (A) ≥; ≥ (B) ≤; ≥ (C) ≥; ≤ (D) ≤; ≤
+            <br>② At equilibrium, a security's required rate of return will be less than its expected rate of return. (true / false)
+            <br>③ If a security's realized return is negative, it must have been true that the expected return was greater than the required return. (true / false)
+            <br>④ An eight-year, annual payment, 7% coupon Treasury bond has a price of $1,075. The bond's annual expected rate of return must be: (A) 1.69% (B) 4.25% (C) 13.49% (D) 7.00% (E) 5.80%.
+            <br>⑤ An eight-year corporate bond has a 7% coupon rate. What should the bond's price be if the required return is 6% and the bond pays interest semiannually? (A) $1,052.99 (B) $1,062.10 (C) $1,053.45 (D) $1,049.49 (E) $1,062.81.
+            <br>⑥ A 10-year annual payment corporate bond has a market price of $1,050. It pays annual interest of $100 and its required rate of return is 9%. Is the bond correctly priced, overpriced, or underpriced? (A) Overpriced by $14.18 (B) Underpriced by $9.32 (C) Underpriced by $14.18 (D) Correctly priced (E) Overpriced by $9.32.
+            <br>⑦ A 15-year corporate bond pays $40 interest every six months. What is the bond's price if the promised YTM is 5.5%? (A) $1,263.45 (B) $1,264.79 (C) $1,261.32 (D) $1,253.12 (E) $1,250.94.
+            <br>⑧ Suppose two bonds of equivalent risk and maturity have different prices such that one is a premium bond and one is a discount bond. The premium bond must have a greater expected return than the discount bond. (true / false)</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>① 价格 ≤ PV 时值得买；等价地 \(E(r)\) ≥ 要求回报率 → 选 <strong>B</strong>。</li>
+              <li>② <strong>False</strong>：均衡时 \(r=E(r)\)，不是小于。</li>
+              <li>③ <strong>False</strong>：实现收益为负与「预期 &gt; 要求」没有必然联系（预期也可能低于要求）。</li>
+              <li>④ 价格 1075 &gt; 面值 → 收益率低于票息 7% → 只有 5.80% 符合 → <strong>E</strong>。</li>
+              <li>⑤ \(P=35\times\dfrac{1-1.03^{-16}}{0.03}+1000\times1.03^{-16}=\mathbf{\$1{,}062.81}\) → <strong>E</strong>（每期 3%、16 期）。</li>
+              <li>⑥ 公允价值 \(=100\times\dfrac{1-1.09^{-10}}{0.09}+1000\times1.09^{-10}=\$1{,}064.18&gt;1{,}050\) → <strong>低估 $14.18</strong> → 选 <strong>C</strong>（题目问贵贱按公允价值比：市场价低于公允价值即低估）。</li>
+              <li>⑦ \(P=40\times\dfrac{1-1.0275^{-30}}{0.0275}+1000\times1.0275^{-30}=\mathbf{\$1{,}250.94}\) → <strong>E</strong>（每期 2.75%、30 期）。</li>
+              <li>⑧ <strong>False</strong>：等价风险与期限下，溢价债票息高但价格向面值回落，其预期回报率低于折价债（价格向面值回升）。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>① B；② False；③ False；④ E（5.80%）；⑤ E（$1,062.81）；⑥ C（低估 $14.18，公允价值 $1,064.18）；⑦ E（$1,250.94）；⑧ False。第 ⑧ 题反向记：<strong>折价债的未来预期回报率高于溢价债</strong>，因为平价收敛方向相反。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 为什么 2026 年还要学债券定价？</div>
+        <p>课件给出的市场体量（2025 年末）：全球固定收益证券存量 <strong>US$160.7 万亿</strong>，美国 <strong>US$61.2 万亿</strong>（剔除 MBS/ABS 后 US$50.5 万亿）；中国 2026 年超长期特别国债计划 <strong>RMB 1.3 万亿</strong>。债券价格决定政府、企业、银行、家庭和证券化载体的融资成本；久期高时，收益率的微小变化会造成巨大的市值盈亏——会计、抵押品、保证金、流动性和偿付能力都依赖同一套估值机制。</p>
+      </div>
     </section>
 
     <hr class="divider">
@@ -210,6 +309,10 @@ window.MathJax = {
         <div class="box note">
           <div class="box-title">▸ 浮息债 Floating-rate note (FRN)</div>
           <p>票息 = <strong>参考利率 + 利差（spread）</strong>，在每个重置日（reset date）重新确定。因为票息随市场利率走，其<strong>利率风险显著低于</strong>同期限固息债。</p>
+        </div>
+        <div class="box key">
+          <div class="box-title">▸ 课件实例：中国信用市场的首只浮息债（2024 年 8 月）</div>
+          <p>上海临港经济发展（集团）有限公司发行 <strong>10 亿元（约 1.4 亿美元）、20 年期</strong>浮息公司债——这是 2020 年 4 月以来中国信用市场首只浮息债（Bloomberg 数据）。票息 = <strong>中国 5 年期国债收益率 + 信用利差</strong>，<strong>每 5 年重置一次</strong>（据募集说明书）。发行人为地方国企融资平台（LGFV），期限长达 20 年——若用固定利率发行，利率风险极高；改用浮动利率后，久期大幅缩短。</p>
         </div>
       </div>
 

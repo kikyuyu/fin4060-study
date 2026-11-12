@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 15 市场有效性 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261112a">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261024b"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part15" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 7 Stock Markets 2 — Market Efficiency</div>
+      <h1>Part 15 市场有效性</h1>
+      <p>有效市场假说（EMH）说价格已经反映信息，可现实中仍有大量机构和分析师在主动投资——那超额收益到底从哪里来、怎么验证？本部分给出两种学术武器：<strong>组合排序（Portfolio Sorting）</strong>的五步回测流程，和 <strong>事件研究（Event Study）</strong>的估计窗—事件窗框架。</p>
+      <div class="tags">
+        <span>Weak / Semi-strong / Strong Form</span><span>Backtesting</span><span>Portfolio Sorting</span><span>Lookahead Bias</span><span>Long-Short Portfolio</span><span>Event Study</span><span>Abnormal Return</span><span>CAR</span>
+      </div>
+    </div>
+
+    <!-- ============ 1. EMH 三种形式 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 有效市场假说">1. 有效市场假说的三种形式 <span class="badge">EMH</span></h2>
+      <div class="lec-meta"><span>Chapter 7-2 · slides 2–8</span><span>2026/11/9 授课</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Market efficiency refers to the extent and speed with which financial security prices reflect unexpected news events.</span><br>
+        <strong>市场有效性（Market efficiency）</strong>指证券价格反映<strong>非预期新闻事件</strong>的<strong>程度与速度</strong>（extent and speed）。信息进入价格越快、越充分，市场越有效。</p>
+      </div>
+
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>形式</th><th>价格反映了什么信息</th><th>结论：什么赚不到超额收益</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Weak form 弱式</strong></td><td>全部<strong>历史价格与成交量</strong>信息（all historic price and volume information）</td><td>旧消息和趋势已反映在价格里，<strong>基于历史价格走势（技术分析）</strong>无法赚得超过公平（要求）回报的收益</td></tr>
+          <tr><td><strong>Semi-strong form 半强式</strong></td><td>全部<strong>公开信息</strong>：公告一出立即进入价格（immediately impounded）</td><td>基于<strong>公开新闻发布</strong>交易无法获得超额收益</td></tr>
+          <tr><td><strong>Strong form 强式</strong></td><td>全部<strong>公开 + 私人（内幕）信息</strong></td><td>即使掌握私人信息也赚不到超额收益；价格已调整到新均衡，<strong>没有任何信息集</strong>能让人超过要求回报</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 记忆钩子</div>
+        <p>信息集逐级扩大：<strong>历史行情 ⊆ 公开信息 ⊆ 全部信息</strong>。弱式打败技术分析，半强式打败读新闻，强式打败内幕消息。市场形式越强，能赚钱的信息越少。</p>
+      </div>
+
+      <h3 class="sub" data-short="现实有多有效">1.1 我们生活在哪种形式里？ <span class="eninline">So… which form?</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 课件的课堂提问</div>
+        <ul>
+          <li>「你能说出 Tesla 的财务状况吗？」——能，公开信息（半强式范围内）；</li>
+          <li>「你能说出 Tesla 今年会不会在德州建新工厂吗？」——不能，这是非公开信息；</li>
+          <li>「你能给 Elon Musk 打电话确认他的未来计划吗？」——一般人做不到。</li>
+        </ul>
+        <p>答案：<strong>我们生活在半强式（Semi-strong form）世界里</strong>——公开信息迅速入价，但私人信息并没有完全入价（否则内幕交易不会赚钱）。</p>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ Really Efficient? 市场没那么有效</div>
+        <p><span class="en">If so, why do we still have so many institutional and retail investors? Why would you like to involve in active asset management? Why would analysts forecast future EPS? Not that efficient!</span><br>
+        如果市场真的半强式有效，为什么还有这么多机构与散户？为什么还有人做主动管理（active asset management）？为什么分析师还要预测 EPS？——<strong>现实没有那么有效</strong>，信息的获取、处理和执行都有成本与差异，这就是超额收益的空间。</p>
+      </div>
+
+      <h3 class="sub" data-short="信息来源">1.2 发掘投资机会：信息从哪来 <span class="eninline">Uncover Investment Opportunities</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类别</th><th>具体内容</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="6">传统信息<br>Traditional</td><td>财务报表 Financial statements</td></tr>
+          <tr><td>交易记录 Trading records</td></tr>
+          <tr><td>分析师预测 Analyst forecasting</td></tr>
+          <tr><td>盈利公告 Earnings announcement</td></tr>
+          <tr><td>并购 M&amp;A；CEO 变更 CEO turnover</td></tr>
+          <tr><td>机构持股 / 资金流 Institutional ownership / flow</td></tr>
+          <tr><td rowspan="3">新型非结构化信息<br>New: unstructured news / textual</td><td>从股票论坛抓取情绪：WallStreetBets / Reddit 散户舆情</td></tr>
+          <tr><td>让 ChatGPT 读公司年报并给出投资建议</td></tr>
+          <tr><td>用程序分析会计报表识别风险</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted">核心逻辑：<strong>收益来自信息优势</strong>——你比别人更早、更深、更准地处理信息，才能持续赚到超额收益。</p>
+    </section>
+
+    <!-- ============ 2. 回测方法总览 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 回测方法总览">2. 验证策略：回测方法总览 <span class="badge">Backtesting</span></h2>
+      <div class="lec-meta"><span>Chapter 7-2 · slides 9–10</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">If you find a signal (for example, PE ratio) to predict returns, there are two methods to backtest the effectiveness: portfolio sorting and regression (cross-section versus time-series). If you notice some events (for example, CEO turnover or insider trading) are important to generate returns: event study.</span><br>
+        回测（Backtesting）验证两类想法，方法不同：</p>
+        <ul>
+          <li>有一个<strong>信号（signal）</strong>想预测收益（如 PE 比率、Size）→ <strong>组合排序（Portfolio Sorting）</strong> 或 <strong>回归（Regression）</strong>（横截面 vs 时间序列）；</li>
+          <li>有一类<strong>事件（event）</strong>想验证其影响（如 CEO 变更、内部人交易）→ <strong>事件研究（Event Study）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 用「Size 效应」贯穿全节的例子</div>
+        <p>理论或经验观察：小市值公司收益长期高于大市值公司。你的基金经理会问两个问题：<strong>① 这个 Size 信号有多赚钱（How profitable）？</strong>——如果小市值只比大市值好一点点，不是好信号；<strong>② 有多持续（How persistent）？</strong>——如果只在去年有效、其他时期无效，也不是好信号。<strong>组合排序是最简单直接的验证方法</strong>（most simple and straightforward way）。</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. 组合排序五步法 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. 组合排序五步法">3. 组合排序 Portfolio Sorting 五步法 <span class="badge">Five Steps</span></h2>
+      <div class="lec-meta"><span>Chapter 7-2 · slides 11–21</span></div>
+
+      <h3 class="sub" data-short="Step 1 排序分组">Step 1 · 排序与分组（Sorting and Grouping） <span class="eninline">Month t</span></h3>
+      <div class="box key">
+        <div class="box-title">▸ 操作</div>
+        <p>在月 \(t\)，按 Size 信号水平把（全部）股票排序，分成 <strong>十分位（deciles）/五分位（quintiles）/三分位（terciles）</strong>组合，每个组合内都是当月 Size 相近的股票。</p>
+      </div>
+      <div class="box warn">
+        <div class="box-title">▸ 两个技巧与一个大忌</div>
+        <ul>
+          <li><strong>只用当月可观察的信息</strong>决定组合——否则产生<strong>前视偏差（lookahead bias）</strong>；</li>
+          <li>分几档是你的选择，但最好证明结果<strong>稳健（robust）</strong>；</li>
+          <li>保证每个组合内股票数量足够多，避免统计问题；</li>
+          <li>通常用<strong>超额收益</strong>（excess returns，即减去无风险利率）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="Step 2 平均收益">Step 2 · 计算平均收益（Averaging） <span class="eninline">Month t+1</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 操作</div>
+        <p>用月 \(t\) 的信号分组后，看每组在月 <strong>\(t+1\)</strong> 的收益——历史上可以查到，但现实中你事先不知道，所以这叫「回测」。同时算两种平均：</p>
+        <ul>
+          <li><strong>市值加权（Value-weighted）</strong>：按市值加权；</li>
+          <li><strong>等权（Equal-weighted）</strong>：每只股票权重相同。</li>
+        </ul>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 技巧：加权方式决定小票权重</div>
+        <p>等权加权给<strong>小市值公司更大权重</strong>；一般观察是等权组合结果更好，但那不一定是好的回测方式。实务中还有风险中性（risk-neutral）等更多加权方案——汇报结果时要说明你选了哪种、为什么。</p>
+      </div>
+
+      <h3 class="sub" data-short="Step 3 利差">Step 3 · 多空利差（Spreads） <span class="eninline">L–S Portfolio</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ LS 组合（Long-Short Portfolio）</div>
+        <p>按 Size 排序后：Decile 1 = 最大市值，Decile 10 = 最小市值。经验观察认为小市值更赚钱，于是：</p>
+        <ul>
+          <li><strong>买入 Decile 10</strong>（做多小市值，Long position）——用卖空收到的钱支付；</li>
+          <li><strong>卖空 Decile 1</strong>（做空大市值，Short position）——卖空股票你会先收到钱；</li>
+          <li>收益 = <strong>多头收益 − 空头收益</strong>（Long − Short，记作 <strong>LS</strong>）。</li>
+        </ul>
+        <p>好处：<strong>零成本（zero-cost）</strong>——不需要初始资金投入；在完美市场假设下风险也较小。</p>
+      </div>
+
+      <h3 class="sub" data-short="Step 4 再平衡">Step 4 · 滚动再平衡（Rebalancing） <span class="eninline">Time Series</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 操作</div>
+        <p>从月 \(t\) 开始，每个月都重新分组、构建 LS 组合，一直滚动到样本末尾（通常是最新的月份）。得到：</p>
+        <ul>
+          <li>每个十分位组合收益的<strong>时间序列</strong>；</li>
+          <li>LS 组合收益的时间序列。</li>
+        </ul>
+        <p class="muted">技巧：期间有公司退市（delisted）或新上市怎么办？处理样本构成变化是回测实务的关键细节。</p>
+      </div>
+
+      <h3 class="sub" data-short="Step 5 检验">Step 5 · 统计检验（Testing） <span class="eninline">t-stats</span></h3>
+      <div class="formula hi">
+        <span class="tag">LS 组合平均收益</span>
+        \[ \overline{R}_{LS}=\frac{1}{T}\sum_{\tau=t}^{T+t}R_{\tau}^{LS} \]
+        <div class="fnote">对 LS 收益时间序列求平均，并计算对应的 <strong>t 统计量</strong>（t-stats）。</div>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 双重显著性：统计 + 经济</div>
+        <ol>
+          <li><strong>统计显著性（Statistical）</strong>：1%、5%、10% 显著性水平（统计学课程的内容）；</li>
+          <li><strong>经济显著性（Economical）</strong>：已知股权市场风险溢价（MRP）年化无条件约 <strong>8%</strong>——如果你年化 \(\overline{R}_{LS}\) 能与之相比，才是经济上显著的策略。</li>
+        </ol>
+        <p>两者都显著，才能告诉经理：Size 是一个<strong>可盈利且稳健的信号</strong>。汇报方式：统计数字 + Decile 1 与 Decile 10 的累计收益 / NAV 时间序列图。</p>
+      </div>
+      <div class="box theory">
+        <div class="box-title">▸ 补充检验：因子模型</div>
+        <p>经理可能追问：<strong>你的发现只是市场风险碰巧的体现吗？</strong>如果 LS 收益全部能被（Fama-French 等）风险因子解释，那这个策略毫无价值（subsumed by risk factors）。所以要检验 LS 组合收益在因子模型下是否仍有<strong>显著 alpha</strong>——这与 Part 7 的三因子模型（FF3F）直接衔接。</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 课件 Excel Exercise</div>
+        <p>简化练习：只选 <strong>7 只股票 / ETF</strong>；强制为<strong>平衡面板</strong>（无退市、无新上市）；只分 <strong>High 和 Low 两组</strong>。下图（2010/02–2023/07 累计 NAV）显示两个组合的累计净值路径——用最少元素演示了排序→分组→算利差的全过程。</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. 事件研究 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 事件研究">4. 事件研究 Event Study <span class="badge">Fama</span></h2>
+      <div class="lec-meta"><span>Chapter 7-2 · slides 24–34</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">An event study is an analysis of whether a given type of event will affect a firm's market value.</span> 事件研究（Event Study，由 <strong>Gene Fama</strong> 提出）分析某一类事件是否影响公司的市场价值。常见事件：并购（Mergers and acquisitions）、股票分割（Stock split）、盈利公告（Earnings announcement）、贸易逆差（Trade deficit）等。时间尺度可以是短期、高频（日内）或长期。</p>
+      </div>
+
+      <h3 class="sub" data-short="定义事件窗">4.1 定义事件与窗口 <span class="eninline">Event Definition &amp; Window</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 两步设定</div>
+        <ul>
+          <li><strong>事件定义（Event definition）</strong>：感兴趣的事件 + 考察证券价格的时间区间 = <strong>事件窗（event window）</strong>；</li>
+          <li><strong>样本选择标准（Selection criteria）</strong>：数据可得性、在特定交易所上市、属于特定行业等。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="异常收益">4.2 异常收益：实际收益 − 正常收益 <span class="eninline">Abnormal Returns</span></h3>
+      <div class="formula hi">
+        <span class="tag">异常收益</span>
+        \[ \varepsilon_{it}^{*}=R_{it}-E(R_{it}\mid X_t) \]
+        <div class="fnote">\(\varepsilon_{it}^{*}\) = 异常收益（abnormal return）；\(R_{it}\) = 实际收益；\(E(R_{it}\mid X_t)\) = <strong>正常收益（normal returns）</strong>——由某个因子模型或假设给出。</div>
+      </div>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>正常收益模型</th><th>公式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>常数均值模型 Constant-mean-return</td><td>\(E(R_{it}\mid X_t)=E(R_{it})\)</td><td>最简单的基准：用历史平均收益作预期</td></tr>
+          <tr><td>市场模型 Market model</td><td>\(E(R_{it}\mid X_t)=\alpha_i+\beta_i R_{mt}\)</td><td>用市场收益解释个股正常收益（CAPM 形式），更常用</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="估计与检验">4.3 估计程序与检验 <span class="eninline">Estimation &amp; Testing</span></h3>
+      <div class="box key">
+        <div class="box-title">▸ 时间轴结构（务必记住）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>区间</th><th>课件示例（相对事件日 t = 0）</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><strong>估计窗 Estimation window</strong></td><td>\([-150,-31]\)（日度数据通常取 <strong>120 或 250 个交易日</strong>）</td><td>在正常模型下估计 \(\hat{\alpha}_i,\hat{\beta}_i\)：<br>\(R_{i,\tau}=\alpha_i+\beta_i R_{m,\tau}+\varepsilon_{i,\tau}\)；估计期<strong>不含</strong>事件期</td></tr>
+            <tr><td>间隔期 Gap</td><td>\([-10,-6]\)</td><td>避免事件影响的泄漏，可省略（Can be omitted）</td></tr>
+            <tr><td><strong>事件窗 Event window</strong></td><td>\([-5,+5]\)</td><td>计算异常收益 \(AR_{i,t}=R_{i,t}-\hat{\alpha}_i-\hat{\beta}_i R_{m,t}\)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><strong>累计异常收益（Cumulative Abnormal Returns, CAR）</strong>：</p>
+        \[ CAR_{i,t}=\sum_{t=-5}^{+5}AR_{i,t} \]
+        <p class="muted">检验程序：显著的异常收益表明事件对收益产生了影响，通常采用某种 t 检验（a version of t-test）。多公司样本时按事件日对齐（如 evtdate 22MAR2011、26SEP2012…）分别估计再汇总。</p>
+      </div>
+
+      <h3 class="sub" data-short="直觉">4.4 事件研究的直觉 <span class="eninline">Intuition</span></h3>
+      <div class="box tip">
+        <div class="box-title">▸ 两步图读法</div>
+        <ol>
+          <li><strong>没有事件（或事件无影响）</strong>：实际收益应沿着正常收益路径 \(E(R_{it}\mid X_t)=\hat{\alpha}_i+\hat{\beta}_i R_{mt}\) 走，事件日前后无系统性偏离；</li>
+          <li><strong>事件有显著影响</strong>：事件日实际收益显著<strong>偏离</strong>正常路径，偏离部分就是异常收益 AR；把事件窗内每天的 AR 累加得到 CAR——CAR 就是「市场对该事件的定价」。课件示例图显示事件日附近收益的显著下跳及其累计。</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXCEL CASE</span> 课件 Excel Exercise：Musk 卖股公告</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">Elon Musk announced that he plans to sell 10% of his shares on Nov 8, 2021. Conduct an event study with: event period [-5, +10]; gap period [-10, -6]; estimation period [-132, -11]; factor models: CAPM + FF3F using excess returns.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>完整复现课件框架：用 \([-132,-11]\)（约 120 个交易日）估计正常收益模型；事件窗 \([-5,+10]\) 覆盖公告前 5 天到后 10 天；超额收益口径（减去无风险利率）下分别用 <strong>CAPM</strong> 和 <strong>Fama-French 三因子（FF3F）</strong> 计算 AR 与 CAR，对比两种模型下结果的稳健性。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>估计窗：用事件日前 \([-132,-11]\) 的日度数据回归 \(R_i=\alpha+\beta R_m+\varepsilon\)（CAPM）或三因子回归（FF3F），得 \(\hat{\alpha},\hat{\beta}\)；</li>
+              <li>事件窗：对 \([-5,+10]\) 每天算 \(AR_t=R_t-\hat{\alpha}-\hat{\beta}R_{mt}\)（FF3F 下再减去 SMB、HML 项）；</li>
+              <li>累加：\(CAR=\sum AR_t\)，并画 CAR 随事件日的曲线；</li>
+              <li>判读：课件图中 CAPM 调整的 CAR 在事件日后显著为负（约 −15% 量级）——市场对「大股东减持 10%」给出强烈的负向定价；对比 FF3F 结果检验结论稳健性。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>事件研究的关键输出是 <strong>CAR 曲线</strong>：公告后 CAR 显著下行，说明「内部人计划卖股」属于<strong>负面事件</strong>，市场通过价格下跌即时定价。方法要点：估计窗与事件窗严格分离、正常收益模型可替换（constant-mean / market model / CAPM / FF3F）、结论要在不同模型下保持稳健。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. 总结 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 本 Part 总结">5. 本 Part 总结 <span class="badge">Summary</span></h2>
+      <div class="box tip">
+        <div class="box-title">▸ 关键词总表</div>
+        <div class="tags">
+          <span>Market efficiency 市场有效性</span><span>Weak form 弱式</span><span>Semi-strong form 半强式</span><span>Strong form 强式</span>
+          <span>Active asset management 主动管理</span><span>Backtesting 回测</span><span>Signal 信号</span><span>Portfolio sorting 组合排序</span>
+          <span>Decile / Quintile / Tercile</span><span>Lookahead bias 前视偏差</span><span>Excess return 超额收益</span><span>Value- / Equal-weighted</span>
+          <span>Long-short (LS) portfolio 多空组合</span><span>Zero-cost 零成本</span><span>t-stats</span><span>Economic significance 经济显著性</span>
+          <span>Event study 事件研究</span><span>Event window 事件窗</span><span>Estimation window 估计窗</span><span>Abnormal return 异常收益</span><span>CAR 累计异常收益</span>
+        </div>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 两条主线的衔接</div>
+        <ul>
+          <li>组合排序的「因子模型检验」直接调用 Part 7 的 <strong>CAPM 与 Fama-French 三因子</strong>——发现信号只是第一步，证明它不是已知风险的伪装才有价值；</li>
+          <li>事件研究的「市场模型」\(E(R_{it})=\alpha_i+\beta_i R_{mt}\) 就是 CAPM 的时间序列形式；</li>
+          <li>EMH 把 Part 14 的市场结构（谁在市场上、信息如何到达价格）与定价理论连在一起：信息优势 = 超额收益，是市场没那么有效的直接证据。</li>
+        </ul>
+        <p><a href="index.html">← 回到课程总览</a>　<a href="part14-stock-market-structure.html">← 上一部分：Part 14 股票市场结构</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 15 市场有效性 · 内容依据 Chapter 7 Stock Markets 2 — Market Efficiency 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

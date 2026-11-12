@@ -53,6 +53,39 @@ window.MathJax = {
       <h2 class="sec" data-short="1. 货币时间价值复习">1. 货币时间价值复习 <span class="badge">Time Value of Money</span></h2>
       <div class="lec-meta"><span>Chapter 2.0 Review · slides 3–16</span><span>Practice Q5</span></div>
 
+      <div class="box key">
+        <div class="box-title">▸ 为什么利率重要？四个渠道（课件 slide 2）</div>
+        <ul>
+          <li><strong>估值 Valuation</strong>：利率是折现率——\(PV=\dfrac{CF}{(1+r)^{t}}\)。要求回报率越高，现值越低，债券价格通常也越低（discount future cash flows）；</li>
+          <li><strong>融资 Financing</strong>：决定按揭月供、企业借款成本、政府付息负担和银行利差（mortgage payments, corporate borrowing costs, government debt service, and bank margins）；</li>
+          <li><strong>配置 Allocation</strong>：跨期协调储蓄与投资，决定哪些项目能通过 hurdle rate（门槛收益率）；</li>
+          <li><strong>信号 Signals</strong>：利率揭示市场对通胀、增长、政策、信用环境、流动性和风险偏好的预期。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="补充：利率指的不是同一个东西">1.1 补充：「利率」可以指完全不同的对象 <span class="eninline">课件 Chapter 2.1 slide 3</span></h3>
+      <div class="box warn">
+        <div class="box-title">▸ 四类「利率」不可混为一谈</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>类别</th><th>例子</th></tr></thead>
+          <tbody>
+            <tr><td>政策与货币市场利率 Policy and money-market rates</td><td>7 天逆回购、DR007、Shibor、federal funds、repo、commercial paper</td></tr>
+            <tr><td>银行贷款定价参考 Bank pricing references</td><td>LPR、prime rate、存款利率、按揭或企业贷款利差</td></tr>
+            <tr><td>证券收益率 Security yields</td><td>国债 / CGB 收益率、公司债收益率、YTM、current yield</td></tr>
+            <tr><td>合同利率 Contract rates</td><td>票息率 coupon、stated APR、有效年利率 EAR、浮动重置 floating reset</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><strong>比较两个报价利率前的三个检查（Three checks before comparing two quoted rates）</strong>：</p>
+        <ol>
+          <li>是同一经济对象吗？交易收益率、政策利率还是合同利率（Same economic object: traded yield, policy rate, or contractual rate?）；</li>
+          <li>期限和复利约定相同吗（Same horizon and compounding convention?）；</li>
+          <li>币种、借款人风险、流动性和期权性相同吗（Same currency, borrower risk, liquidity, and optionality?）。</li>
+        </ol>
+        <p class="muted">课件例子：3.50% 的五年期以上 LPR 是<strong>贷款定价参考</strong>，1.68% 的 10 年期国债收益率是<strong>交易基准</strong>——两者数值之差<strong>不是信用利差（Their numerical gap is not a credit spread）</strong>。答解释题时先声明「这是什么类型的利率」，再谈比较。</p>
+      </div>
+
       <div class="box def">
         <div class="box-title">▸ Definition</div>
         <p><span class="en"><b>Time value of money (TVM)</b>: a unit of currency received today is worth more than the same unit received in the future, because it can be invested to earn a return. Discounting converts future cash flows into present value; compounding converts present value into future value.</span></p>

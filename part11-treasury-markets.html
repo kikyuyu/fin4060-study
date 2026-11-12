@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 11 美国国债市场 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261112a">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261024b"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part11" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 6 Bond Markets 1 — Treasury</div>
+      <h1>Part 11 美国国债市场</h1>
+      <p>本章进入<strong>资本市场（Capital Markets）</strong>中的<strong>债券市场（Bond Markets）</strong>。本部分讲美国国债（Treasury Notes &amp; Bonds）：on-the-run 与 off-the-run 的流动性分层、1/32 报价惯例、含息日的 clean / dirty price 拆分，以及通胀保值债券 TIPS 的本金调整机制。核心纪律——<strong>报价（quote）是 clean price，成交（settle）付的是 dirty price</strong>。</p>
+      <div class="tags">
+        <span>T-notes / T-bonds</span><span>On-the-Run</span><span>Off-the-Run</span><span>32nds 报价</span><span>Bid / Asked</span><span>Accrued Interest</span><span>Clean / Dirty Price</span><span>TIPS</span>
+      </div>
+    </div>
+
+    <!-- ============ 1. 债券市场概览与分类 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 债券市场概览与分类">1. 债券市场概览与分类 <span class="badge">Bond Markets Overview</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 2–5</span><span>2026/11/2 授课</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Capital markets are markets for equity and debt instruments with original issue maturities of more than one year. Bonds are long-term debt obligations issued by corporations and government units; proceeds from a bond issue are used to raise funds to support long-term operations of the issuer (e.g., for capital expenditure projects).</span><br>
+        <strong>资本市场（Capital Markets）</strong>是发行期限<strong>超过一年</strong>的股权和债务工具的交易市场。<strong>债券（Bonds）</strong>是由公司或政府单位发行的<strong>长期债务凭证</strong>，发债募集资金用于支持发行人的长期经营（例如资本性支出项目）。作为对投资者资金的回报，发行人承诺在到期时支付约定金额（<strong>面值 face value</strong>）加上借款利息（<strong>票息率 coupon rate</strong> × 面值）。如果发行人没有履行偿还条款，债券持有人对发行人的资产拥有<strong>求偿权（claim on the assets）</strong>。</p>
+      </div>
+
+      <h3 class="sub" data-short="固定收益市场的三种分类">固定收益市场的三种分类 <span class="eninline">Classifications of Fixed Income Markets</span></h3>
+      <p>课件给出固定收益市场的三个分类维度，任何债券都可以沿这三条轴定位：</p>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>分类维度</th><th>类别</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4">按使用者类型<br>By types of users</td><td>家庭 Households</td><td>个人投资者的储蓄与配置需求</td></tr>
+          <tr><td>非金融企业 Non-financial corporates</td><td>企业发债融资</td></tr>
+          <tr><td>政府 Governments</td><td>中央与地方政府发债</td></tr>
+          <tr><td>金融机构 Financial institutions</td><td>银行、保险、基金等发行金融债</td></tr>
+          <tr><td rowspan="2">按信用等级<br>By credit worthiness</td><td>投资级 Investment grade</td><td>信用评级在 BBB/Baa 及以上</td></tr>
+          <tr><td>高收益 High yield（speculative grade, junk bond）</td><td>投机级，俗称垃圾债</td></tr>
+          <tr><td rowspan="3">按期限<br>By maturity</td><td>短期 Short-term</td><td>货币市场的短端</td></tr>
+          <tr><td>中期 Medium-term</td><td>1–10 年为主的 notes</td></tr>
+          <tr><td>长期 Long-term</td><td>10 年以上的 bonds</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 债券市场的三大品种</div>
+        <p><span class="en">Bond markets are markets in which bonds are issued and traded.</span> 债券市场交易的主要品种即本 Part 与下一部分的三类：<strong>Treasury notes（T-notes）和 Treasury bonds（T-bonds）国债</strong>、<strong>Municipal bonds（Munis）市政债</strong>、<strong>Corporate bonds 公司债</strong>。</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. 国债的本质特征 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. T-Notes 与 T-Bonds">2. Treasury Notes 与 Treasury Bonds <span class="badge">Treasury Notes &amp; Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 6–10</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">T-notes and T-bonds are backed by the full faith and credit of the U.S. government and are, therefore, default risk free. They pay coupon interest semiannually.</span><br>
+        <strong>中期国债（Treasury Notes, T-notes）</strong>与<strong>长期国债（Treasury Bonds, T-bonds）</strong>由<strong>美国政府的完全信用（full faith and credit）</strong>担保，因此是<strong>无违约风险（default risk free）</strong>的债券，付息方式为<strong>每半年一次（semiannually）</strong>。</p>
+      </div>
+
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th style="width:180px;">特征</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>期限划分</td><td>T-notes：原始期限 <strong>1 年以上至 10 年</strong>（over 1 to 10 years）；T-bonds：原始期限 <strong>10 年以上</strong>（&gt; 10 years）</td></tr>
+          <tr><td>最低面值</td><td>以 <strong>$100</strong> 为最小单位（及其倍数）发行（issued in minimum denominations (multiples) of $100）</td></tr>
+          <tr><td>二级市场</td><td>交易非常活跃的二级市场（trade in very active secondary markets）</td></tr>
+          <tr><td>报价方式</td><td>价格按<strong>面值的百分比</strong>报价，以 <strong>32 分之几（32nds）</strong>或小数表示（详见第 4 节）</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 无违约风险 ≠ 无风险</div>
+        <p>课件强调 T-notes / T-bonds 的四种风险属性，务必逐项区分：</p>
+        <ol>
+          <li><strong>Default risk free（无违约风险）</strong>：有美国政府完全信用担保；</li>
+          <li><strong>Low returns（低回报）</strong>：低利率（YTM）反映低违约风险——风险低、价格自然贵；</li>
+          <li><strong>Interest rate risk（利率风险）</strong>：由于期限长，利率变动时其价格波动<strong>远大于货币市场工具</strong>（wider price fluctuations than money market securities）；</li>
+          <li><strong>Liquidity risk（流动性风险）</strong>：<strong>老券</strong>的交易频率低于<strong>新券</strong>（older issued T-bonds and T-notes trade less frequently than newly issued ones）。</li>
+        </ol>
+        <p class="muted">课件图表：US 10 Year Bond Yield 1925–2024，展示长端利率近百年的大周期变化（1925–2024）。</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. On-the-Run 与 Off-the-Run ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. On-the-Run 与 Off-the-Run">3. 新券与老券：On-the-Run vs. Off-the-Run <span class="badge">Liquidity Risk</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 11–14</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">On-the-run Treasuries are newly issued securities: the most liquid, easy to buy and sell at low transaction costs, and easy to finance for a leveraged trader as lenders like this safe and liquid collateral (e.g., lower repo rate). Off-the-run Treasuries are old securities with worse market and funding liquidity; as a result, they are often cheaper and offer higher yields.</span><br>
+        <strong>新券（On-the-Run Treasuries）</strong>：最新发行的国债——流动性最好、买卖交易成本低；由于其安全且流动性好的抵押品属性，杠杆交易者容易获得融资（例如更低的回购利率 repo rate）。<strong>老券（Off-the-Run Treasuries）</strong>：较早发行的国债——市场流动性与融资流动性都更差，因此往往<strong>更便宜、收益率更高</strong>。</p>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 用流动性差异构建组合</div>
+        <p><span class="en">We can use the liquidity risk to construct a portfolio: trade on-the-run Treasuries against off-the-run Treasuries — buying cheap high-carry bonds against more expensive low-carry bonds, hoping that the bond prices will converge for a quick profit.</span><br>
+        既然同期限的老券因流动性差而更便宜、收益率更高（high-carry），就可以做<strong>多老券、空新券</strong>：买入便宜的高 carry 债券、卖出昂贵的低 carry 债券，赌两者价格<strong>收敛（converge）</strong>以快速获利。这是把第 2 节提到的「老券流动性风险」直接转化为交易策略。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 1</span> On/Off-the-Run Yield Spread</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">The table below shows on-the-run and off-the-run Treasury yields (three-month (A), six-month (B), one-year (C) T-bills, two-year (D), five-year (E), and 10-year (F) T-notes). Compute the yield spread between off-the-run and on-the-run 10-year issues.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>题目要求「off-the-run 10-year Treasury issues − on-the-run 10-year Treasury issue」。表中 on-the-run 10 年期收益率 6.87%；off-the-run 对应的是「Old 1-year 6.89%」这一栏（课件表格中 off-the-run 列展示的是旧券收益率）。</p>
+          </div>
+          <div class="tablewrap">
+          <table class="data">
+            <thead><tr><th>Maturity</th><th>On-the-run Yield (%)</th><th>Off-the-run Issue</th><th>Yield (%)</th></tr></thead>
+            <tbody>
+              <tr><td>5 years</td><td class="num">6.63</td><td>Old 5-year</td><td class="num">6.65</td></tr>
+              <tr><td>10 years</td><td class="num">6.87</td><td>Old 1-year</td><td class="num">6.89</td></tr>
+              <tr><td>30 years</td><td class="num">7.08</td><td>Old 30-year</td><td class="num">7.12</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ \text{Yield spread}=\text{off-the-run yield}-\text{on-the-run yield} \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>找到 10 年期对应的两列：on-the-run 6.87%，off-the-run（Old 1-year）6.89%。</li>
+              <li>代入：\(6.89\%-6.87\%=0.02\%=\mathbf{2\ bp}\)（基点，1 bp = 0.01%）。</li>
+              <li>方向校验：老券流动性差 → 应该更便宜、收益率更高 → off-the-run 6.89% &gt; on-the-run 6.87%，符号为正 ✓。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>Yield spreads = off-the-run 10-year Treasury issues − on-the-run 10-year Treasury issue = 6.89% − 6.87% = <b>2 bp</b>.</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>利差为 <strong>2 个基点（bp）</strong>。记住经济直觉：流动性溢价使老券收益率高于同期限新券，利差为正。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 国债定价 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 国债定价">4. 国债定价 <span class="badge">Treasury Pricing</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 15–18</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ 符号约定 Notation</div>
+        <ul>
+          <li>\(V_b\) = 债券的现值（Present value of the bond）</li>
+          <li>\(M\) = 面值 / 平价（Par or face value）</li>
+          <li>\(INT\) = 年利息（票息）支付 = 面值 × 票息率（Annual interest payment = par × coupon rate）</li>
+          <li>\(N\) = 距到期年的年数（Number of years until maturity）</li>
+          <li>\(m\) = 每年付息次数（times per year interest is paid）</li>
+          <li>\(r_b\) = 用于折现债券现金流的利率（discount rate）</li>
+        </ul>
+      </div>
+
+      <div class="formula hi">
+        <span class="tag">半年付息国债定价</span>
+        \[ V_b=\frac{INT}{2}\times\frac{1-\dfrac{1}{(1+r_b/2)^{\,2N}}}{r_b/2}+\frac{M}{(1+r_b/2)^{\,2N}} \]
+        <div class="fnote">与 Part 5 完全一致：每期现金流 \(INT/2\)，折现率 \(r_b/2\)，共 \(2N\) 期，期末收回面值 \(M\)。把非整数期限 \(N\) 直接代入即可。</div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 2</span> Calculation of a T-Bond Price</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">A T-bond was outstanding on Monday, May 23, 2016, with maturity on November 30, 2017 (i.e., 1.52328767 years from maturity). The coupon rate is 0.625 percent p.a. (semiannual) and the asked yield is 0.853 percent p.a. (semiannual). Compute its price (per 100 of face value).</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>面值取 100（国债报价惯例）。每期票息 \(=100\times0.625\%/2=0.3125\)；折现率每期 \(=0.853\%/2=0.004265\)；期数 \(=2\times1.52328767\approx3.05\)（课件直接把这个非整数期数代入公式）。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ V_b=\frac{0.625}{2}\times\frac{1-\dfrac{1}{(1+0.00853/2)^{\,2\times1.52328767}}}{0.00853/2}+\frac{100}{(1+0.00853/2)^{\,2\times1.52328767}} \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>每期票息：\(INT/2=100\times0.00625/2=0.3125\)。</li>
+              <li>每期折现率：\(r_b/2=0.00853/2=0.004265\)。</li>
+              <li>期数：\(2N=2\times1.52328767=3.04657534\)。</li>
+              <li>年金部分：\(0.3125\times\dfrac{1-1.004265^{-3.0466}}{0.004265}\approx0.9289\)。</li>
+              <li>本金部分：\(100\times1.004265^{-3.0466}\approx98.7539\)。</li>
+              <li>求和：\(V_b\approx\mathbf{99.6828}\)（每 100 面值）。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>\(V_b=\dfrac{0.625}{2}\times\dfrac{1-(1+0.00853/2)^{-2(1.52328767)}}{0.00853/2}+100(1+0.00853/2)^{-2(1.52328767)}=\mathbf{99.6828}\).</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>该国债价格约为 <strong>99.6828（每 100 元面值）</strong>。易错点：① 票息和折现率都要先除以 2；② 期数用 \(2N\) 且允许非整数；③ 结果落在面值附近说明 asked yield（0.853%）与 coupon（0.625%）的差异很小。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. 国债报价惯例 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 报价惯例与例题">5. 国债报价惯例（32nds）与例题 <span class="badge">Quote Convention</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 19–24</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">US Treasuries are quoted in 1/32 of one percent increments. Prices will be quoted as, for instance, 99-30: 99−30 = 99% + 30/32% of the face value. Most European and Asian bond and futures prices are quoted in decimals (1/100 of 1%).</span><br>
+        美国国债以<strong>百分之一的 1/32（1/32 of one percent）</strong>为最小报价单位。例如 <strong>99-30</strong> 表示 \(99\%+30/32\%\) 的面值，即 99.9375%。欧洲和亚洲的大多数债券与期货价格则使用小数报价（1/100 的 1%）。</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 读懂行情表（Sample Treasury Bond Quote）</div>
+        <p>课件示例行情（representative over-the-counter quotations as of 3pm Eastern time）：</p>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Maturity</th><th>Coupon</th><th>Bid</th><th>Asked</th><th>Chg</th><th>Asked Yld</th></tr></thead>
+          <tbody>
+            <tr><td>11/15/2042</td><td class="num">2.750</td><td class="num">84.8359</td><td class="num">84.8516</td><td class="num">0.4297</td><td class="num">3.589</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <ul>
+          <li><strong>Maturity</strong>：到期年月。该券 2042 年 11 月 15 日到期，但在此之前可能被赎回（callable prior to maturity）；</li>
+          <li><strong>Coupon 2.750%</strong>：年票息率 $1,000 面值每年 $27.50，<strong>半年支付</strong>（每次 $13.75）；</li>
+          <li><strong>Bid 84.8359</strong>：交易商<strong>买入</strong>该券愿意支付的价格（每 $100 面值）——卖方卖给交易商拿到 84.8359% × $1,000 = <strong>$848.359</strong>；</li>
+          <li><strong>Asked 84.8516</strong>：交易商<strong>卖出</strong>该券要求的报价——买方支付给交易商 84.8516% × $1,000 = <strong>$848.516</strong>；</li>
+          <li><strong>Asked Yld 3.589</strong>：按 asked price 计算的到期收益率。</li>
+        </ul>
+        <p class="muted">注：对可提前赎回且价格高于面值的债券，收益率算到最早赎回日；低于面值的算到到期日（yields are computed to the earliest call date for issues quoted above par and to the maturity date for issues below par）。</p>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 小数报价与 32 进制报价的换算</div>
+        <p>表中的 84.8359（小数）其实是 <strong>84-27</strong>（32 进制）：小数部分 \(0.8359\approx27/32=0.84375\%\) 对应的报价写法为 84% + 27/32%。换算关系：<br>
+        \(84.8359 = 84 + 0.8359\)，其中 \(0.8359\times32=26.75\approx27\) → <strong>84-27</strong>。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXERCISE A</span> 课件练习题：报价 105-7</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">A T-bond with a $1,000 par is quoted at 105-7. If you trade the bond, you will receive:
+            <br>A) $1,059.22&nbsp;&nbsp;B) None of these choices are correct&nbsp;&nbsp;C) $1,052.19&nbsp;&nbsp;D) $1,052.81&nbsp;&nbsp;E) $1,057.22.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>「You will receive」指你<strong>卖出</strong>债券从交易商处收到的钱 = bid price。但题目只给一个报价 105-7，按惯例直接换算：\(105-7=105\%+7/32\%\)。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>\(7/32=0.21875\)，加到 105 得 \(105.21875\%\)。</li>
+              <li>乘以面值：\(1{,}000\times105.21875\%=\mathbf{\$1{,}052.1875}\approx\$1{,}052.19\)。</li>
+              <li>对应选项 <strong>C</strong>。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>7/32 = 0.21875，加到 105 得 105.21875%，对应 <strong>$1,052.19</strong>，选 <strong>C</strong>。易错点：把 7 当成 7%（会得到 105.07 → $1,050.7，落入陷阱），或把 7/32 算成 0.7。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXERCISE B</span> 课件练习题：买入价取 Ask</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">A T-bond with a $1,000 par is quoted at 97-14 bid, 97-15 ask. The price for you to buy this bond is:
+            <br>A) $975.77&nbsp;&nbsp;B) None of these choices are correct&nbsp;&nbsp;C) $975.42&nbsp;&nbsp;D) $974.69&nbsp;&nbsp;E) $974.38.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>你<strong>买入</strong>债券要向交易商支付 <strong>asked price</strong>（交易商卖价）= 97-15。basis point 换算：\(15/32=0.46875\)。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>买价 = ask = \(97+15/32=97.46875\%\)。</li>
+              <li>换算美元：\(97.46875\times1{,}000/100=\mathbf{\$974.6875}\approx\$974.69\)。</li>
+              <li>对应选项 <strong>D</strong>。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>\([97+(15/32)]\times(1{,}000/100)=974.6875\)，即 <strong>$974.69</strong>，选 <strong>D</strong>。易错点：买债券用 ask、卖债券用 bid，方向搞反就会选到 C（$975.42 ≈ 97-14）。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. 应计利息 ============ -->
+    <section id="s6">
+      <h2 class="sec" data-short="6. 应计利息">6. 应计利息：Clean Price 与 Dirty Price <span class="badge">Accrued Interest</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 25–30</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Accrued interest is the portion of the coupon payment accrued between the last coupon payment and the settlement day (on Act/Act basis). It must be paid by the buyer of a bond to the seller of a bond if the bond is purchased between interest payment dates. The price of the bond with accrued interest is called the full price or the dirty price; the price without accounting for accrued interest is the clean price.</span><br>
+        <strong>应计利息（Accrued Interest，应计利息）</strong>：上一付息日至结算日之间累积的票息部分（按 Act/Act 实际天数计算）。如果债券在两个付息日之间成交，<strong>买方必须把这部分利息补偿给卖方</strong>——因为下一期整笔票息将由新持有人收取。含应计利息的价格叫<strong>全价（full price / dirty price）</strong>，不含的叫<strong>净价（clean price）</strong>。</p>
+      </div>
+
+      <div class="formula hi">
+        <span class="tag">应计利息（Act/Act）</span>
+        \[ \text{Accrued Interest}=\frac{INT}{2}\times\frac{\text{上一付息日至结算日的实际天数}}{\text{该付息期的实际总天数}} \]
+        <div class="fnote">\(INT\) = 年票息（= 面值 × 票息率），半年付息所以乘 \(INT/2\)；分母分子都用实际天数（actual/actual）。</div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 三个价格的关系</div>
+        <ol>
+          <li><strong>Dirty price（全价）</strong> = <strong>Clean price（净价）</strong> + <strong>Accrued interest（应计利息）</strong>；</li>
+          <li>行情报价、我们算出的 \(V_b\) 都是 <strong>clean price</strong>（净价）；</li>
+          <li>真正交割时买方支付的是 <strong>dirty price（全价）</strong>。</li>
+        </ol>
+        <p class="muted">为什么这样设计？clean price 让债券价格在付息日之间<strong>平滑变化</strong>（剔除应计利息的锯齿），便于比较不同付息位置的债券贵贱。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 3</span> Accrued Interest 计算</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">You buy a 6% coupon $1,000 par T-bond 81 days after the last coupon payment. Settlement occurs in two days. You become the owner 83 (81+2) days after the last coupon payment, and there are 101 days remaining until the next coupon payment. Suppose the bond's clean price quote is $1,205.9375. What is the full or dirty price?</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>关键在「谁持有、持有多久」。结算日（T+2）才是真正易主日，所以应计天数是 <strong>83 天</strong>（81+2），不是 81。付息期总长度 = 已计息天数 + 剩余天数 = 83 + 101 = <strong>184 天</strong>。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ AI=\frac{60}{2}\times\frac{83}{83+101} \qquad \text{Dirty}=\text{Clean}+AI \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>半年票息：\(INT/2=1{,}000\times6\%/2=\$30\)。</li>
+              <li>付息期总天数：\(83+101=184\) 天。</li>
+              <li>应计利息：\(AI=30\times\dfrac{83}{184}=\mathbf{\$13.53}\)。</li>
+              <li>全价：\(1{,}205.9375+13.53=\mathbf{\$1{,}219.4675}\)。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>Accrued Interest \(=\dfrac{\$60}{2}\times\dfrac{83}{101+83}=\$13.53\). Thus the dirty price is \(\$1{,}205.9375+\$13.53=\mathbf{\$1{,}219.4675}\).</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>应计利息 <strong>$13.53</strong>，全价（dirty price）= <strong>$1,219.4675</strong>。两个易错点：① 应计天数从上一付息日算到<strong>结算日</strong>（含 T+2 的 2 天）= 83 天；② 分母是整个付息期 184 天（83+101），不是剩余天数 101。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 课件图表：应计利息随时间的变化</div>
+        <p>应计利息在每个付息期内从 0 线性爬升到 \(INT/2\)，付息日归零、重新累积（锯齿状）。Dirty price = clean price 叠加这个锯齿；clean price 则围绕面值平滑波动。课件附 Excel Exercise 要求用实际日期验证这一关系。</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. TIPS ============ -->
+    <section id="s7">
+      <h2 class="sec" data-short="7. TIPS">7. 通胀保值债券 TIPS <span class="badge">Treasury Inflation Protection Securities</span></h2>
+      <div class="lec-meta"><span>Chapter 6-1 · slides 31–38</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">In January 1997, the U.S. Treasury began issuing inflation-indexed bonds called Treasury Inflation Protection Securities (TIPS), which provide returns tied to the inflation rate. Unlike fixed-principal bonds, the principal value of a TIPS bond can increase (or decrease) every six months by the amount of U.S. inflation (or deflation) as measured by the percentage change in the consumer price index (CPI). This principal is called the inflation-adjusted principal.</span><br>
+        <strong>通胀保值债券（TIPS）</strong>：1997 年 1 月美国财政部开始发行的通胀指数化债券，回报与通胀率挂钩。与普通固定本金债券不同，TIPS 的<strong>本金每六个月按 CPI 百分比变化调整一次</strong>（可升可降），称为<strong>通胀调整本金（inflation-adjusted principal）</strong>。票息率由<strong>单一价格拍卖（single-price auction）</strong>决定。</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 4</span> TIPS 本金与票息如何调整</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">An investor purchases a TIPS bond on January 1, 2022, with an original principal of $100,000, a 4 percent annual coupon rate, and 10 years to maturity. The semiannual inflation rate during the first six months is 0.5 percent; during the second six months it is 1 percent. Compute the inflation-adjusted principal and each coupon payment.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>TIPS 的机制：<strong>先调本金，再按调整后本金算票息</strong>。每期票息 = 当期调整后本金 ×（年票息率 / 2）= 调整后本金 × 2%。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>起始本金（2022-01-01）：\(\$100{,}000\)。</li>
+              <li>第一期后（2022-06-30）：本金上调 0.5%：\(100{,}000\times1.005=\mathbf{\$100{,}500}\)。</li>
+              <li>第一期票息（2022-06-30 支付）：\(100{,}500\times2.0\%=\mathbf{\$2{,}010}\)（注意：不是 \(100{,}000\times2\%=\$2{,}000\)）。</li>
+              <li>第二期本金（2022-12-31）：\(100{,}500\times1.01=\mathbf{\$101{,}505}\)。</li>
+              <li>第二期票息：\(101{,}505\times2.0\%=\mathbf{\$2{,}030.10}\)。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>End of first six months: \(100{,}000\times1.005=\$100{,}500\); first coupon \(=\$100{,}500\times2.0\%=\$2{,}010\). End of second six months: \(100{,}500\times1.01=\$101{,}505\); second coupon \(=\$101{,}505\times2.0\%=\$2{,}030.10\).</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>第一期本金 $100,500、票息 $2,010；第二期本金 $101,505、票息 $2,030.10。核心记忆：<strong>本金随通胀滚动上调，票息 = 调整后本金 × 2%</strong>，所以票息也在涨。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ TIPS 收益率的三个要点</div>
+        <ol>
+          <li><strong>Real yield（实际收益率）</strong>：TIPS 的收益率可视为实际收益率——本金和票息都随通胀调整，投资者锁定的是剔除通胀后的回报；</li>
+          <li><strong>Breakeven inflation（盈亏平衡通胀率）</strong>：同期限 TIPS 与普通国债的收益率之差，就是市场对未来平均年通胀率的<strong>共识估计</strong>（the spread between the yields of TIPS and non-TIPS of the same maturity is the market's consensus estimate of average annual inflation）；</li>
+          <li><strong>适合谁、不适合谁</strong>：适合担心通胀的投资者，但收益率更低；不适合追求<strong>当期高收入（significant current income）</strong>的投资者——通胀低时名义票息很少。</li>
+        </ol>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 本 Part 与前面章节的连接</div>
+        <ul>
+          <li>T-notes/bonds 的定价公式与 Part 5 的半年付息债券完全一致，只是代入<strong>非整数期限</strong>；</li>
+          <li>老券更高的收益率里包含 <strong>liquidity risk premium（流动性风险溢价）</strong>——Part 3 利率分解中 \(r=r_{real}+IP+DRP+LRP+MRP\) 的 \(LRP\) 在国债市场上就能直接观察到；</li>
+          <li>TIPS 的实际收益率对应 Part 3 费雪效应中的 \(r_{real}\)，TIPS 与名义国债的利差对应 \(E(\pi)\) 的市场估计。</li>
+        </ul>
+        <p><a href="part12-china-treasury.html">下一部分：Part 12 中国国债市场 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 11 美国国债市场 · 内容依据 Chapter 6 Bond Markets 1 — Treasury 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

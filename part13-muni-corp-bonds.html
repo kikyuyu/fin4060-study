@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 13 市政债与公司债 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261112a">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261024b"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part13" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 6 Bond Markets 3 — Municipal and Corporate Bonds</div>
+      <h1>Part 13 市政债与公司债</h1>
+      <p>本部分讲债券市场的另外两个品种：<strong>市政债（Municipal Bonds, Munis）</strong>——州和地方政府的融资工具，利息免征联邦所得税；<strong>公司债（Corporate Bonds）</strong>——按抵押方式、嵌入期权和评级层层分类的长期债务。核心计算只有一组：<strong>税后收益率与税收等价收益率的换算</strong>。</p>
+      <div class="tags">
+        <span>General Obligation</span><span>Revenue Bonds</span><span>Tax-Exempt</span><span>税后收益率</span><span>Bond Indenture 债券契约</span><span>Debenture 信用债</span><span>Convertible / Callable</span><span>信用评级</span><span>High Yield</span>
+      </div>
+    </div>
+
+    <!-- ============ 1. 市政债 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 市政债 Munis">1. 市政债 Municipal Bonds <span class="badge">Munis</span></h2>
+      <div class="lec-meta"><span>Chapter 6-3 · slides 2–13</span><span>2026/11/4 授课</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Municipal bonds (Munis) are securities issued by states and local governments to fund imbalances between expenditures and receipts and to finance long-term capital outlays. They are attractive to household investors because interest is exempt from federal and most local income taxes.</span><br>
+        <strong>市政债（Municipal Bonds, Munis）</strong>是由州和地方政府发行的证券，用途有二：弥补收支缺口（imbalances between expenditures and receipts）、为长期资本支出融资（long-term capital outlays）。它对<strong>家庭投资者</strong>特别有吸引力，因为利息<strong>免征联邦所得税和大部分地方所得税</strong>（exempt from federal and most local income taxes）。</p>
+      </div>
+
+      <h3 class="sub" data-short="GO 债券">1.1 General Obligation (GO) Bonds 一般责任债券 <span class="eninline">Full Faith and Credit</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 五个要点</div>
+        <ul>
+          <li>由发行市政当局的<strong>完全信用（full faith and credit）</strong>支持；</li>
+          <li>政府承诺动用<strong>全部财政资源</strong>（如征税权 taxation powers）偿还债券；</li>
+          <li><strong>没有</strong>指定资产作抵押，也<strong>没有</strong>指定收入流作为偿债来源（neither specific assets pledged as collateral nor a specific revenue stream identified）；</li>
+          <li>新发 GO 债一般需要<strong>当地纳税人批准</strong>（requires local taxpayer approval）；</li>
+          <li>许多 GO 债由<strong>第三方保险</strong>（insured by a third party）以改善信用评级和流动性。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="收益债 Revenue Bonds">1.2 Revenue Bonds 收益债 <span class="eninline">May Default</span></h3>
+      <div class="box warn">
+        <div class="box-title">▸ 与 GO 债的本质区别：可能违约</div>
+        <ul>
+          <li>为<strong>特定的创收项目</strong>（specific revenue generating projects）融资发行，<strong>可能违约（may default）</strong>；</li>
+          <li>偿债来源是项目收入：例如以收取的<strong>过路费（tolls collected）作抵押（pledged as collateral）</strong>；</li>
+          <li>如果项目收入不足以支付利息和到期本金，<strong>不得动用一般税收收入</strong>补付（general tax revenues may not be used）——收益债直接违约，持有人得不到偿付；</li>
+          <li>因此收益债<strong>一般比 GO 债风险更高</strong>（generally riskier than GO bonds）。</li>
+        </ul>
+        <p class="muted">课件图：存量市政债中收益债规模远大于 GO 债（Federal Reserve Board 数据，纵轴 $0–$350,000 百万）。</p>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 记忆钩子</div>
+        <p>GO 债 = 「政府全部信用兜底」；Revenue 债 = 「项目收入自负盈亏，不行就违约」。名字里 General 的是<strong> general revenues（一般财政收入）</strong>兜底；Revenue 的是<strong> specific revenues（特定项目收入）</strong>偿债。</p>
+      </div>
+
+      <h3 class="sub" data-short="市政债违约">1.3 市政债违约史实 <span class="eninline">Defaults in Municipal Bonds</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 两个标志性案例</div>
+        <ul>
+          <li><strong>底特律 Detroit（2014）</strong>：宣布暂停无担保债务（unsecured debt）的偿付，城市申请破产；</li>
+          <li><strong>波多黎各 Puerto Rico（2016）</strong>：对其市政债务中 2.7 亿美元到期款项违约。</li>
+        </ul>
+        <p class="muted">市政债 ≠ 无风险：GO 债依赖政府财政，收益债依赖项目现金流，历史上都有实质违约。</p>
+      </div>
+
+      <h3 class="sub" data-short="税后收益率换算">1.4 利率与税收：税后收益率换算 <span class="eninline">Rates &amp; Taxes</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ 两个方向的换算</div>
+        <p>把市政债与<strong>全额应税公司债</strong>比较时，必须在同一税收口径下比：</p>
+        <ul>
+          <li>公司债<strong>税后收益率</strong>：\(\ i_a=i_b(1-t)\)，其中 \(i_a\) = 应税公司债的税后回报率，\(i_b\) = 税前回报率，\(t\) = 投资者边际总所得税率；</li>
+          <li>市政债的<strong>税收等价收益率（tax equivalent rate）</strong>：\(\ i_b=i_a/(1-t)\)，把免税的市政债利率换算成「税前等价」水平再与公司债比较。</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 1</span> 课件例题：28% 税率档的换算</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">For a 28% tax bracket: (a) what is the equivalent after-tax rate of a 6% corporate yield? (b) what corporate taxable yield is equivalent to a 4.5% muni bond rate?</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ i_a=i_b(1-t) \qquad i_b=\frac{i_a}{1-t} \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>(a) 公司债税后：\(i_a=6\%\times(1-0.28)=6\%\times0.72=\mathbf{4.32\%}\)。</li>
+              <li>(b) 市政债税前等价：\(i_b=4.5\%/(1-0.28)=4.5\%/0.72=\mathbf{6.25\%}\)。</li>
+              <li>直觉校验：免税债券的「等价税前收益率」一定高于其票面报价（除以 &lt;1 的数变大）✓。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>(a) 6% 公司债在 28% 税率下税后 = <strong>4.32%</strong>；(b) 4.5% 市政债等价于 <strong>6.25%</strong> 的应税公司债收益率。两个方向共用税率因子 \((1-t)\)，只是乘除方向不同。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 边际税率越高，市政债越香</div>
+        <p>由 \(i_b=i_a/(1-t)\)：同样 4.5% 的市政债，对 \(t=40\%\) 的投资者等价于 \(4.5/0.6=7.5\%\) 的应税债券；对 \(t=0\%\) 的投资者只值 4.5%。这解释了市政债的买方以<strong>高税率家庭</strong>为主。</p>
+      </div>
+
+      <h3 class="sub" data-short="市政债交易">1.5 交易流程与中国的对应 <span class="eninline">Trading Process &amp; Muni in China</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 二级市场流动性</div>
+        <ul>
+          <li>市政债二级市场<strong>交易不活跃</strong>，主要原因是缺乏发行人信息（a lack of information on bond issuers）——这是典型的<strong>流动性风险（liquidity risk）</strong>；</li>
+          <li><strong>债券评级机构（bond rating agencies）</strong>承担信息生产职能（generate information），缓解信息不对称。</li>
+        </ul>
+        <p class="muted">课件提及 Muni in China：中国没有完全对应的免税市政债，最接近的是 Part 12 讲的地方政府债券（LGB）。课件附 Excel Exercise 练习税后收益率换算。</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. 公司债 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 公司债基础">2. 公司债 Corporate Bonds：基础与契约 <span class="badge">Corporate Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6-3 · slides 14–18</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Corporate bonds are long-term obligations issued by corporations. The minimum denomination on publicly traded corporate bonds is $1,000; coupon-paying corporate bonds generally pay interest semiannually. A bond indenture is the legal contract that specifies the rights and obligations of the issuer and the holders.</span><br>
+        <strong>公司债</strong>是公司发行的长期债务凭证：公开交易公司债的<strong>最低面值 $1,000</strong>，付息公司债一般<strong>每半年付息</strong>。<strong>债券契约（bond indenture，债券契约）</strong>是规定发行人与持有人权利义务的法律合同。</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ In China：契约功能拆成两份文件</div>
+        <p>中国没有单一叫做「indenture」的文件，其法律与合同功能由两份文件分担：</p>
+        <ul>
+          <li><strong>债券受托管理协议（Bond Trustee Agreement）</strong>；</li>
+          <li><strong>募集说明书（Prospectus）</strong>。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="形式与期限分类">2.1 按形式与期限分类 <span class="eninline">Form &amp; Maturity</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类型</th><th>定义（英文原文）</th><th>中国市场现状</th></tr></thead>
+        <tbody>
+          <tr><td>不记名债券 Bearer Bonds</td><td>附息票（coupons attached）的债券，持有人到期向发行人出示息票领取利息</td><td><strong>几乎不存在</strong>：因监管、安全与效率考虑逐步淘汰，完全由电子化记名系统取代</td></tr>
+          <tr><td>记名债券 Registered Bonds</td><td>发行人记录持有人身份信息，票息邮寄给登记持有人</td><td><strong>绝对主流（接近 100%）</strong>：通过<strong>中证登</strong>集中登记托管，安全高效易监管</td></tr>
+          <tr><td>定期债券 Term Bonds</td><td>整批发行的债券在<strong>单一日期</strong>到期</td><td><strong>绝对主流</strong>：标准结构，绝大多数公司债、中票（MTN）都采用</td></tr>
+          <tr><td>分批还本债券 Serial Bonds</td><td>在<strong>一系列日期</strong>分批到期，每次偿还发行额的一部分</td><td>存在但小众：主要用于需要现金流匹配的特定场景，如 <strong>ABS、项目收益债</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============ 3. 按抵押与嵌入期权分类 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. 抵押方式与嵌入期权">3. 按抵押方式与嵌入期权分类 <span class="badge">Security &amp; Embedded Options</span></h2>
+      <div class="lec-meta"><span>Chapter 6-3 · slides 19–22</span></div>
+
+      <h3 class="sub" data-short="抵押方式">3.1 按抵押方式分类 <span class="eninline">By Collateral</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类型</th><th>定义（英文原文）</th><th>备注 / 中国对应</th></tr></thead>
+        <tbody>
+          <tr><td>抵押债券 Mortgage Bonds</td><td>为特定项目融资发行、并以该项目资产<strong>作抵押</strong>（pledged as collateral）</td><td>又称「有担保债券」「抵押担保债券」</td></tr>
+          <tr><td>设备信托证书 Equipment Trust Certificates</td><td>以<strong>非房地产有形资产</strong>（如铁路车辆、飞机）抵押的债券</td><td>在中国常见于<strong>融资租赁（finance lease）</strong></td></tr>
+          <tr><td>信用债券 Debentures</td><td>仅依靠发行人<strong>一般信用</strong>、无特定资产抵押的无担保债券（unsecured）</td><td>「信用债券」「无担保债券」</td></tr>
+          <tr><td>次级债券 Subordinated Debentures</td><td>求偿权<strong>劣后</strong>于抵押债券和普通信用债券的无担保债券</td><td>中国的商业银行、保险公司发行</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="嵌入期权">3.2 嵌入期权：转换、认股、赎回、偿债基金 <span class="eninline">Embedded Options</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类型</th><th>定义（英文原文）</th></tr></thead>
+        <tbody>
+          <tr><td>可转换债券 Convertible Bonds</td><td>债券持有人可<strong>自行决定</strong>按约定换成发行人另一种证券（通常是普通股）</td></tr>
+          <tr><td>股票认股权证 Stock Warrants</td><td>赋予持有人在指定日期前<strong>以指定价格购买普通股</strong>的机会</td></tr>
+          <tr><td>可赎回债券 Callable Bonds</td><td>允许发行人<strong>强制持有人</strong>以高于面值的价格（call price）把债券卖回给发行人</td></tr>
+          <tr><td>偿债基金条款 Sinking Fund Provisions</td><td>要求发行人<strong>每年赎回一定数量</strong>的债券（在中国不常见）</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 期权价值与收益率的关系（两组公式）</div>
+        <div class="formula hi">
+          <span class="tag">可转债：收益率更低</span>
+          \[ i_{cvb}=i_{ncvb}-op_{cvb} \]
+          <div class="fnote">\(i_{cvb}\) = 可转换债券回报率；\(i_{ncvb}\) = 不可转换债券回报率；\(op_{cvb}\) = 转换期权的价值。投资者为期权付了钱（接受了更低的收益率）。</div>
+        </div>
+        <div class="formula hi">
+          <span class="tag">可赎回债：收益率更高</span>
+          \[ i_{ncb}=i_{cb}-op_{cb} \]
+          <div class="fnote">\(i_{ncb}\) = 不可赎回债券回报率；\(i_{cb}\) = 可赎回债券回报率；\(op_{cb}\) = 赎回期权的价值。期权在<strong>发行人</strong>手里，投资者要求补偿（更高的收益率）。</div>
+        </div>
+        <p>一句话：<strong>期权对谁有利，谁的收益率就被调整</strong>——转债的期权对持有人有利 → 收益率下调；赎回权的期权对发行人有利 → 收益率上调。</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. 评级与高收益债 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 评级与高收益债">4. 评级、高收益债与行情报价 <span class="badge">Ratings &amp; Quotes</span></h2>
+      <div class="lec-meta"><span>Chapter 6-3 · slides 23–30</span></div>
+
+      <h3 class="sub" data-short="二级市场与评级">4.1 二级市场与三大评级机构 <span class="eninline">Secondary Markets &amp; Ratings</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 市场与评级</div>
+        <ul>
+          <li>公司债<strong>一级市场与市政债相同</strong>；美国二级市场有两块：交易所市场（如 <strong>NYSE 债券部</strong>）与<strong>场外（OTC）市场</strong>——绝大多数交易在 OTC 完成（mostly traded）；</li>
+          <li>三大评级机构：<strong>Moody's、Standard &amp; Poor's（S&amp;P）、Fitch</strong>；</li>
+          <li>评级依据是<strong>感知违约风险（perceived default risk）</strong>；债券分为<strong>投资级（investment grade）</strong>与<strong>投机级（speculative，junk）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 投资级的法律含义</div>
+        <p><span class="en">As a practical matter, a bond needs to be rated if it is to be used as an investment vehicle by certain institutional investors. Bonds rated Baa or better by Moody's and BBB or better by S&amp;P and Fitch are considered to be investment grade bonds. Financial institutions are generally prohibited by state and federal law from purchasing anything but investment grade bond securities.</span><br>
+        实务中，债券要被某些机构投资者用作投资工具就<strong>必须评级</strong>。<strong>Moody's Baa 及以上、S&amp;P 和 Fitch BBB 及以上</strong>为投资级；银行、保险公司等金融机构通常被州和联邦法律<strong>禁止购买投资级以下的债券</strong>——这是「投资级」这条线的法律意义。</p>
+      </div>
+
+      <h3 class="sub" data-short="中国的高收益债">4.2 中国的高收益债：born vs. fallen <span class="eninline">High-Yield Bonds in China</span></h3>
+      <div class="box warn">
+        <div class="box-title">▸ 课件流程图：一只债券如何成为「高收益债」</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>路径</th><th>定义</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Born high-yield</strong>（天生高收益）</td><td>发行时就是低评级民营企业私募债（low-rated private enterprise, private placement bond）</td><td>初始评级 AA+ 或 AAA → <strong>不是</strong>高收益；AA− 或以下 → 是</td></tr>
+            <tr><td><strong>Fallen angel</strong>（堕落天使）</td><td>发行时是投资级，后来二级市场崩盘（secondary market price crashed）</td><td>YTM 飙升（如 &gt; 10%）→ 成为高收益债；否则不算</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">评级体系横轴：Investment Grade → Speculative Grade → High yield / Junk。课件特别注明：<strong>In China, almost no "junk bonds" issued. Most issue in China</strong>——中国几乎没有发行时就是垃圾级的债券，新发行债券绝大多数是投资级，高收益债几乎全部由 fallen angel 路径产生。这与 Part 12 延伸阅读中「评级通胀、约 89% 为 AA 以上」的观察一致。</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 公司债收益率走势图</div>
+        <p>课件展示 FRED 数据（1986/1/2–2023/4/5）：<strong>Moody's Baa 公司债收益率</strong>与 <strong>Aaa 公司债收益率</strong>的时间序列。两条线的差距就是<strong>信用利差（credit spread）</strong>——评级越低，要求回报率越高（Part 3 利率分解中的 DRP 直接体现）。</p>
+      </div>
+
+      <h3 class="sub" data-short="公司债行情报价">4.3 读懂公司债行情报价 <span class="eninline">Corporate Bond Quotes</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ 报价包含的字段</div>
+        <ul>
+          <li>发行人名称、代码（ticker symbol）与票息率；</li>
+          <li>到期年月（maturity month and year）；</li>
+          <li>三大机构的债项评级；</li>
+          <li>High / Low / Last 价格：小数形式、占面值百分比（如当日最高 95.335 = $953.35）；</li>
+          <li>Change：较上一日收盘价的变动；</li>
+          <li>Yield %：按最新成交价计算的<strong>承诺到期收益率（promised YTM）</strong>。</li>
+        </ul>
+      </div>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Issuer Name</th><th>Symbol</th><th>Coupon</th><th>Maturity</th><th>Moody's/S&amp;P/Fitch</th><th>High</th><th>Low</th><th>Last</th><th>Change</th><th>Yield %</th></tr></thead>
+        <tbody>
+          <tr><td>Philip Morris Intl</td><td>PM3975964</td><td class="num">2.625%</td><td>03/06/2023</td><td>A2/A/A</td><td class="num">95.335</td><td class="num">93.521</td><td class="num">93.772</td><td class="num">0.858</td><td class="num">3.388</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted">示例：菲利普·莫里斯国际的债券，票息 2.625%，2023 年 3 月 6 日到期，评级 A2/A/A（三大机构一致投资级），最新价 93.772（% of par），按此价计算的 YTM 为 3.388%。</p>
+
+      <div class="box note">
+        <div class="box-title">▸ 课外阅读建议（课件）</div>
+        <p>了解中国公司债市场可读：<strong>《中国债市入门》《投资交易笔记》《债券投资实战》</strong>。</p>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 本 Part 易错清单</div>
+        <ol>
+          <li>税后收益率 \(i_a=i_b(1-t)\) 用于把<strong>应税债券</strong>拉到税后口径；税收等价 \(i_b=i_a/(1-t)\) 用于把<strong>免税债券</strong>拉到税前口径——别乘除搞反；</li>
+          <li>Revenue 债违约时<strong>不能用税收兜底</strong>；GO 债才靠 full faith and credit；</li>
+          <li>可转债收益率<strong>更低</strong>（持有人持有期权）、可赎回债收益率<strong>更高</strong>（发行人持有期权）；</li>
+          <li>中国高收益债 ≈ fallen angel；几乎没有 born high-yield。</li>
+        </ol>
+        <p><a href="part14-stock-market-structure.html">下一部分：Part 14 股票市场结构 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 13 市政债与公司债 · 内容依据 Chapter 6 Bond Markets 3 — Muni and Corp 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

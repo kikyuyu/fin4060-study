@@ -38,6 +38,21 @@
     ]},
     { group: "Part 10 · 货币市场", items: [
       { id: "part10", file: "part10-money-markets.html", label: "Part 10 货币市场", sub: "收益率报价惯例 · 国库券 · 回购 · 商票 · CD · BA" }
+    ]},
+    { group: "Part 11 · 美国国债", items: [
+      { id: "part11", file: "part11-treasury-markets.html", label: "Part 11 美国国债", sub: "T-notes/bonds · On/Off-the-Run · 32nds 报价 · 应计利息 · TIPS" }
+    ]},
+    { group: "Part 12 · 中国国债", items: [
+      { id: "part12", file: "part12-china-treasury.html", label: "Part 12 中国国债", sub: "CGB/LGB/政金债 · 付息频率 · 持有人结构 · 2024 特别国债风波" }
+    ]},
+    { group: "Part 13 · 市政债与公司债", items: [
+      { id: "part13", file: "part13-muni-corp-bonds.html", label: "Part 13 市政债与公司债", sub: "GO/Revenue · 税后收益率 · 契约与嵌入期权 · 评级" }
+    ]},
+    { group: "Part 14 · 股票市场结构", items: [
+      { id: "part14", file: "part14-stock-market-structure.html", label: "Part 14 股票市场结构", sub: "普通/优先股 · 承销与中国注册制 IPO · 订单与股指" }
+    ]},
+    { group: "Part 15 · 市场有效性", items: [
+      { id: "part15", file: "part15-market-efficiency.html", label: "Part 15 市场有效性", sub: "EMH 三形式 · 组合排序 · 事件研究 · CAR" }
     ]}
   ];
 
@@ -52,7 +67,12 @@
     "part7": "Equity Valuation",
     "part8": "Monetary Policy",
     "part9": "PBOC Policy",
-    "part10": "Money Markets"
+    "part10": "Money Markets",
+    "part11": "U.S. Treasuries",
+    "part12": "China Treasury",
+    "part13": "Muni & Corporate",
+    "part14": "Stock Market Structure",
+    "part15": "Market Efficiency"
   };
 
   var current = document.body.getAttribute("data-page") || "";
@@ -107,6 +127,23 @@
       btn.setAttribute("aria-expanded", dd.classList.contains("open") ? "true" : "false");
     });
     document.addEventListener("click", function () { dd.classList.remove("open"); });
+
+    // ---- Top nav: wheel scrolls horizontally, keep active link visible ----
+    var nav = host.querySelector(".topnav");
+    if (nav) {
+      nav.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          nav.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+      var act = nav.querySelector("a.active");
+      if (act) {
+        requestAnimationFrame(function () {
+          nav.scrollLeft = act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2;
+        });
+      }
+    }
   }
 
   // ---- Build TOC from headings ----

@@ -24,7 +24,12 @@
     part7: "Part 7 股票估值",
     part8: "Part 8 货币政策",
     part9: "Part 9 中国货币政策",
-    part10: "Part 10 货币市场"
+    part10: "Part 10 货币市场",
+    part11: "Part 11 美国国债",
+    part12: "Part 12 中国国债",
+    part13: "Part 13 市政债与公司债",
+    part14: "Part 14 股票市场结构",
+    part15: "Part 15 市场有效性"
   };
   var COLORS = [
     { k: "yellow", n: "黄色", c: "#fde68a" },

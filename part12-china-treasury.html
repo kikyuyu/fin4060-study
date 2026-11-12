@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 12 中国国债市场 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261112a">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261024b"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part12" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 6 Bond Markets 2 — Treasury in China + Case Study</div>
+      <h1>Part 12 中国国债市场</h1>
+      <p>本部分对应课件「China's Treasury Market 中国国债市场」及配套的 2024 年超长期特别国债交易风波案例。核心问题只有一个：<span class="en">How can a 30-year sovereign bond rise 25% intraday?</span>——30 年期的主权债券怎么会在一天之内暴涨 25%？通过这个问题，你会理解<strong>安全资产不等于安全投资</strong>、市场分割、流动性深度与套利摩擦。</p>
+      <div class="tags">
+        <span>CGB 国债</span><span>LGB 地方政府债</span><span>政策性银行债</span><span>储蓄国债</span><span>记账式国债</span><span>CIBM 银行间市场</span><span>CFETS</span><span>CCDC</span><span>2024 特别国债风波</span>
+      </div>
+    </div>
+
+    <!-- ============ 1. 国债与政府相关债券 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 什么是中国国债">1. 什么是中国国债（CGB） <span class="badge">China Government Bond</span></h2>
+      <div class="lec-meta"><span>Chapter 6-2 · slides 2–5</span><span>2026/11/4 授课</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">A China Government Bond (CGB) is issued by the central government through the Ministry of Finance (MOF). Marketable CGBs are important benchmarks for pricing RMB-denominated bonds and measuring interest-rate risk.</span><br>
+        <strong>中国国债（China Government Bond, CGB）</strong>由<strong>中央政府通过财政部（Ministry of Finance, MOF）</strong>发行，是中央政府的债务工具。<strong>可交易国债</strong>是人民币债券定价与利率风险管理的<strong>重要基准</strong>（benchmarks）。</p>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 低风险 ≠ 无风险</div>
+        <ul>
+          <li><span class="en">A low nominal credit-risk benchmark still carries interest-rate, liquidity and inflation risk.</span> 国债<strong>名义信用风险很低</strong>，但仍承担<strong>利率风险、流动性风险和通货膨胀风险</strong>；</li>
+          <li><span class="en">For an overseas investor, RMB exchange-rate movements and hedging costs also affect returns.</span> 对境外投资者而言，<strong>人民币汇率变动</strong>和<strong>外汇对冲成本</strong>也会影响最终收益。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="政府相关债券的三种类别">政府相关债券的三种类别 <span class="eninline">Government-Related Bonds</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Instrument 债券类别</th><th>Issuer 发行主体</th><th>Key distinction 主要区别</th></tr></thead>
+        <tbody>
+          <tr><td>中央政府债券 CGB（国债）</td><td>财政部 MOF</td><td>中央政府直接债务；人民币主权基准（RMB sovereign benchmark）</td></tr>
+          <tr><td>地方政府债券 LGB</td><td>地方政府</td><td>地方政府债务；<strong>与中央国债是不同证券</strong>（not the same security as a CGB）</td></tr>
+          <tr><td>政策性银行债 Policy-bank bond</td><td>政策性银行（国开、口行、农发）</td><td>金融机构债务；常归入「<strong>利率债</strong>」交易范畴</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============ 2. 国债的两大类别与期限结构 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 类别与期限结构">2. 国债的两大类别与期限结构 <span class="badge">Categories &amp; Maturities</span></h2>
+      <div class="lec-meta"><span>Chapter 6-2 · slides 6–8</span></div>
+
+      <h3 class="sub" data-short="储蓄式与记账式">2.1 储蓄国债 vs. 记账式（可交易）国债 <span class="eninline">Two Main Categories of CGBs</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类别</th><th>主要购买人</th><th>流动性</th><th>现金流特点</th></tr></thead>
+        <tbody>
+          <tr><td>储蓄国债（凭证式）<br>Savings: certificate</td><td>个人投资者</td><td>不能上市流通；可按规定提前兑取（rule-based early redemption）</td><td><strong>到期一次性还本付息</strong></td></tr>
+          <tr><td>储蓄国债（电子式）<br>Savings: electronic</td><td>个人投资者</td><td>不能上市流通；可按规定提前兑取</td><td><strong>每年付息</strong>；到期还本</td></tr>
+          <tr><td>记账式 / 可交易国债<br>Book-entry / marketable</td><td>机构为主；个人可通过二级市场渠道参与</td><td>可在相应二级市场交易</td><td>根据期限采用贴现或付息方式</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="期限结构">2.2 CGB 期限结构 <span class="eninline">Maturity Structure</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>期限类别</th><th>主要期限</th><th>课堂解读</th></tr></thead>
+        <tbody>
+          <tr><td>短期国债 Treasury bills</td><td>1、2、3、6 个月</td><td>满足短期融资需求，提供货币市场定价参考</td></tr>
+          <tr><td>关键期限国债 Key benchmark tenors</td><td>1、2、3、5、7、10 年</td><td>构建国债收益率曲线的重要期限点</td></tr>
+          <tr><td>超长期国债 Ultra-long maturities</td><td>20、30、50 年</td><td>对长期利率变动更敏感</td></tr>
+          <tr><td>储蓄国债 Savings bonds</td><td>3 年、5 年</td><td>面向个人储蓄配置，不进行上市交易</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="付息频率：与美国不同">2.3 付息频率：中国与美国不同 <span class="eninline">Coupon Frequency Differs from U.S. Treasuries</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>品种 / 期限</th><th>中国：现金流</th><th>与美国国债比较</th></tr></thead>
+        <tbody>
+          <tr><td>不足 1 年</td><td>贴现发行；到期按面值偿还</td><td>美国短期国库券（T-bills）也是贴现工具</td></tr>
+          <tr><td>1 年记账式国债</td><td>到期一次偿还本金并支付利息</td><td>支付惯例依证券条款确定</td></tr>
+          <tr><td>2 年至不足 10 年</td><td><strong>每年付息一次</strong></td><td>美国中期国债通常<strong>每半年付息</strong></td></tr>
+          <tr><td>10 年及以上</td><td>每半年付息一次</td><td>与美国中长期国债付息频率相同</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 记忆钩子</div>
+        <p>同样是「中期国债」，中国 2–10 年期是<strong>年付</strong>、美国是<strong>半年付</strong>；两国 10 年以上都是半年付。做题时看到「中国国债、2 年期、票息率 x%」——每年只有<strong>一笔</strong>票息，不要按半年付息去折现！</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. 一级发行、持有人与二级市场 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. 发行、持有人与交易">3. 一级发行、持有人结构与二级市场 <span class="badge">Issuance, Holders &amp; Trading</span></h2>
+      <div class="lec-meta"><span>Chapter 6-2 · slides 9–13</span></div>
+
+      <h3 class="sub" data-short="一级发行与招标">3.1 一级发行与招标 <span class="eninline">Primary Issuance and Auctions</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 发行机制</div>
+        <ul>
+          <li>财政部（MOF）公布每期国债的<strong>期限、计划规模、招标安排及还本付息规则</strong>；</li>
+          <li><strong>国债承销团成员（underwriting syndicate members）</strong>参与招标，<strong>票面利率或发行价格由该期招标规则确定</strong>。</li>
+        </ul>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 课件实例：一只 10 年期记账式附息国债</div>
+        <ul>
+          <li>证券：<strong>2025 年记账式附息（十六期）国债</strong>；</li>
+          <li>起息日 2025 年 8 月 25 日；到期日 <strong>2035 年 8 月 25 日</strong>；固定年票息率 <strong>1.83%</strong>；</li>
+          <li><strong>每半年付息</strong>，付息日为每年 <strong>2 月 25 日和 8 月 25 日</strong>（印证「10 年及以上半年付」）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="持有人结构">3.2 谁持有中国国债？ <span class="eninline">Who Holds Chinese Treasury Bonds?</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>持有者</th><th>记账式国债余额占比</th><th>解读</th></tr></thead>
+        <tbody>
+          <tr><td>商业银行 Commercial banks</td><td class="num">66.8%</td><td>绝对主力——银行资产配置与流动性管理的核心品种</td></tr>
+          <tr><td>非法人产品 Investment products / unincorporated vehicles</td><td class="num">7.5%</td><td>资管产品（理财、基金等）</td></tr>
+          <tr><td>中国人民银行 PBOC</td><td class="num">5.4%</td><td>央行持有国债（与货币政策操作相关）</td></tr>
+          <tr><td>境外机构 Overseas institutions</td><td class="num">5.1%</td><td>随人民币国际化与指数纳入逐步增加</td></tr>
+          <tr><td>保险机构 Insurance institutions</td><td class="num">2.5%</td><td>长久期负债匹配长久期资产</td></tr>
+          <tr><td>其他持有者（剩余部分）</td><td class="num">12.7%</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 为什么银行占三分之二？</div>
+        <p>商业银行负债端是存款，需要大量<strong>安全、可质押、久期可管理</strong>的资产——国债正好满足（可用于 MLF/回购等质押融资，见 Part 9）。这解释了为什么中国国债收益率对<strong>银行体系的流动性状况</strong>特别敏感。</p>
+      </div>
+
+      <h3 class="sub" data-short="二级市场与结算">3.3 二级市场与结算基础设施 <span class="eninline">Secondary Markets and Settlement</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 四个关键词</div>
+        <ul>
+          <li><strong>CIBM（China Interbank Bond Market，全国银行间债券市场）</strong>：重要的机构间<strong>场外（OTC）</strong>交易市场；</li>
+          <li><strong>CFETS（中国外汇交易中心）</strong>：提供交易基础设施，银行、保险、券商及基金等机构参与；</li>
+          <li><strong>交易所</strong>：符合条件的国债也在交易所流通；个人可通过<strong>银行柜台或证券账户</strong>参与；</li>
+          <li><strong>CCDC（中央国债登记结算公司）</strong>：承担国债<strong>登记、托管和结算</strong>职能。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="报价方式">3.4 中国国债如何报价 <span class="eninline">Quoting CGB Prices</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <ul>
+          <li>现券价格通常按<strong>每 100 元面值的人民币价格、小数报价</strong>（RMB per RMB 100 of face value, using decimals）；</li>
+          <li>与美国 32 进制不同：CGB 报价 <strong>99.60 就是每 100 元面值 RMB 99.60</strong>，不要再做 /32 换算；</li>
+          <li><strong>净价（clean price）</strong>不含应计利息；<strong>全价（dirty / full price）= 净价 + 应计利息</strong>；</li>
+          <li>买方支付<strong>全价</strong>交割；bid 是交易商买价、ask 是交易商卖价（与美国惯例相同）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="美中国债对比">3.5 美国国债 vs. 中国国债 <span class="eninline">U.S. Treasury vs. China CGB</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>特征</th><th>U.S. Treasury</th><th>China CGB</th></tr></thead>
+        <tbody>
+          <tr><td>中央发行主体</td><td>美国财政部 U.S. Department of the Treasury</td><td>财政部 Ministry of Finance</td></tr>
+          <tr><td>2 年期付息频率</td><td>半年付息 Semiannual</td><td>每年付息 Annual</td></tr>
+          <tr><td>10 年期付息频率</td><td>半年付息 Semiannual</td><td>半年付息 Semiannual</td></tr>
+          <tr><td>现券主要报价形式</td><td>32nds 或小数；占面值百分比</td><td>每 100 元面值的十进制人民币价格</td></tr>
+          <tr><td>主要机构交易市场</td><td>交易商场外市场 Dealer OTC market</td><td>银行间债券市场 CIBM</td></tr>
+          <tr><td>通胀挂钩国债</td><td>有 TIPS 品种</td><td>—（无对应品种）</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============ 4. 案例 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 2024特别国债风波">4. 案例：2024 年超长期特别国债交易风波 <span class="badge">Case Study</span></h2>
+      <div class="lec-meta"><span>Chapter 6-2 · slides 15–34</span><span>2024/5/22–23 真实事件</span></div>
+
+      <div class="box warn">
+        <div class="box-title">▸ Central question</div>
+        <p><span class="en">How can a 30-year sovereign bond rise 25% intraday?</span><br>
+        一只 30 年期的主权债券，怎么会在一天之内上涨 25%？这引出一个更根本的问题：<strong>What is "safe" about a Treasury bond?（国债到底「安全」在哪里？）</strong></p>
+      </div>
+
+      <h3 class="sub" data-short="谜题：两天价格">4.1 谜题：2024 年 5 月 22–23 日 <span class="eninline">A Puzzle for Treasury Investors</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 观察到的现象</div>
+        <ul>
+          <li>上交所上市的该券盘中到达 <strong>RMB 124.999 / 每 100 元面值</strong>（即 +25%）；</li>
+          <li>同一日<strong>报道的上交所收盘价却是 RMB 101.316</strong>；</li>
+          <li><strong>深交所</strong>的同一只券收于 <strong>RMB 119.700</strong>；</li>
+          <li><strong>银行间市场</strong>的价格波动小得多。</li>
+        </ul>
+        <p class="muted">同一只主权债券、同一现金流，在两个交易所代码下价格相差近 20 元——这就是本案例要解释的核心异常。</p>
+      </div>
+
+      <h3 class="sub" data-short="合约条款">4.2 债券的合约条款 <span class="eninline">The Bond: Contractual Terms</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>条款</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>发行人 Issuer</td><td>中国财政部 Ministry of Finance of China</td></tr>
+          <tr><td>债券 Instrument</td><td>2024 年超长期特别国债（一期）/ 2024 Ultra-Long Special Treasury Bond (Series I)</td></tr>
+          <tr><td>发行总额 Issue size</td><td>RMB 400 亿元</td></tr>
+          <tr><td>期限 Tenor</td><td>30 年</td></tr>
+          <tr><td>票面利率 Coupon</td><td>2.57% 每年，每半年付息（5 月 20 日和 11 月 20 日）</td></tr>
+          <tr><td>起息 / 到期</td><td>2024 年 5 月 20 日 / 2054 年 5 月 20 日</td></tr>
+          <tr><td>市场代码</td><td>上交所 <strong>019742</strong>；深交所 <strong>102267</strong>；银行间 <strong>2400001</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="事件时间线">4.3 精确事件时间线（2024 年 5 月 22 日） <span class="eninline">Exact Event Timeline</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>时间</th><th>事件</th><th>价格</th></tr></thead>
+        <tbody>
+          <tr><td>开盘 Open</td><td>上交所上市交易开始</td><td class="num">103.100</td></tr>
+          <tr><td>09:30</td><td><strong>首次临停开始</strong></td><td class="num">113.101（报道值）</td></tr>
+          <tr><td>10:00</td><td>首次复牌</td><td>—</td></tr>
+          <tr><td>10:08</td><td><strong>二次临停开始</strong></td><td class="num">124.999</td></tr>
+          <tr><td>15:27</td><td>第二次复牌</td><td>—</td></tr>
+          <tr><td>收盘</td><td>当日报道收盘价</td><td class="num">101.316</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>交易所在一天之内<strong>两次停牌</strong>：首次 09:30–10:00，二次 10:08–15:27。价格从 103 冲到 125 再跌回 101——剧烈程度对一只 30 年期国债来说极端罕见。</p>
+
+      <h3 class="sub" data-short="两天的收盘价">4.4 两天的报道收盘价：同一债券、两个市场 <span class="eninline">Two Days: Reported Exchange Closing Prices</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>市场</th><th>5 月 22 日 (RMB)</th><th>5 月 23 日 (RMB)</th><th>5 月 23 日变动</th></tr></thead>
+        <tbody>
+          <tr><td>上交所 019742</td><td class="num">101.316</td><td class="num">100.578</td><td class="num">−0.73%</td></tr>
+          <tr><td>深交所 102267</td><td class="num">119.700</td><td class="num">100.654</td><td class="num">−15.91%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 两个要点</div>
+        <ol>
+          <li>同一主权现金流、两个交易所代码，<strong>报道的最后成交价</strong>却差了近 19 元（101.316 vs 119.700）；</li>
+          <li>第一天之后价格迅速<strong>收敛（convergence）</strong>：深交所次日暴跌 15.91% 回到 100 附近。</li>
+        </ol>
+      </div>
+
+      <h3 class="sub" data-short="银行间市场信号">4.5 银行间市场：不同的价格信号 <span class="eninline">The Interbank Market: A Different Price Signal</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>市场 / 时点</th><th>价格</th><th>到期收益率</th></tr></thead>
+        <tbody>
+          <tr><td>上交所二次停牌时（10:08，报道值）</td><td class="num">124.999</td><td class="num">1.5276%</td></tr>
+          <tr><td>银行间报道时成交（报道值）</td><td class="num">99.9357</td><td class="num">2.5731%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>机构投资者主导的银行间市场，价格一直围绕 100（收益率 ≈ 票面利率 2.57%）理性波动；而交易所散户把价格炒到 125（收益率被压到 1.53%）。<strong>同一债券在两个市场给出了完全不同的「价格信号」</strong>。</p>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">PRICING</span> 定价练习：125 元对应的收益率是多少？</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">Assume: par = RMB 100; coupon = 2.57% p.a., 30 years, semiannual. At a price of 125, solve for the annualized yield to maturity.</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-fml">公式</span>
+            \[ 125=\sum_{t=1}^{60}\frac{1.285}{(1+y/2)^t}+\frac{100}{(1+y/2)^{60}} \]
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>每期票息：\(100\times2.57\%/2=\text{RMB }1.285\)，共 \(2\times30=60\) 期。</li>
+              <li>价格 125 远高于面值 → 收益率必然远低于票面利率（价格与收益率反向）。</li>
+              <li>数值求解得年化到期收益率 \(y\approx\mathbf{1.528\%}\)。</li>
+              <li>对照：票面利率仍是 2.57%，而买入价隐含的收益率只有 1.528%——<strong>高价买入锁死了低回报</strong>。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>YTM ≈ <strong>1.528%</strong>。而在银行间市场以 99.9357 成交的收益率是 2.5731%——买入交易所 125 元价格的投资者，回报率比机构市场低约 1 个百分点/年，30 年复利下来是巨额差异。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="为什么会失真">4.6 什么可以解释价格失真？ <span class="eninline">What Can Explain the Price Dislocation?</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>假设 Hypothesis</th><th>机制 Mechanism</th><th>证据 Evidence</th></tr></thead>
+        <tbody>
+          <tr><td>投资者构成 Investor clientele</td><td>不同的买方群体（散户 vs 机构）</td><td>账户类型；订单流</td></tr>
+          <tr><td>局部流动性稀薄 Thin local liquidity</td><td>市场深度低；订单冲击价格</td><td>完整订单簿；成交规模</td></tr>
+          <tr><td>套利摩擦 Arbitrage frictions</td><td>转托管、卖空、结算限制</td><td>可执行的同步报价</td></tr>
+          <tr><td>投机需求 Speculative demand</td><td>追涨订单</td><td>日内成交量与交易者身份</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 为什么这个价差不是套利利润？</div>
+        <ul>
+          <li>报道的收盘价<strong>不一定同时、也不一定能立即执行</strong>（quoted closes are not necessarily contemporaneous or immediately executable）；</li>
+          <li>持仓所有权、<strong>转托管时间</strong>和交割可能限制跨市场执行；</li>
+          <li><strong>卖空渠道</strong>和融资条件决定价差能否被对冲锁定；</li>
+          <li><strong>买卖价差、市场冲击和结算风险</strong>侵蚀实际到手的利润。</li>
+        </ul>
+        <p class="muted">套利成立需要「同时、同量、可执行、无成本」——现实中四个条件都打折，所以价差可以持续一整天。</p>
+      </div>
+
+      <h3 class="sub" data-short="五条启示">4.7 五条 Takeaways（考试重点） <span class="eninline">Takeaways</span></h3>
+      <div class="box key">
+        <div class="box-title">▸ Takeaway 1 · 安全资产 ≠ 安全投资</div>
+        <p><span class="en">A Safe Asset Is Not Necessarily a Safe Investment. Low default risk does not imply low investment risk. Investors purchasing Treasury bonds at excessively high prices can suffer substantial capital losses.</span><br>
+        国债的违约风险很低，但<strong>高价买入仍然可能造成重大资本损失</strong>。投资风险不仅取决于发行人的信用质量，也取决于买入价格。</p>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Takeaway 2 · 一价定律在市场分割中会失效</div>
+        <p><span class="en">The Law of One Price Can Fail in Segmented Markets. Identical securities can trade at different observed prices across markets because of differences in investor participation, liquidity, and trading constraints.</span><br>
+        同一国债在不同交易市场可能出现显著价格差异。市场分割、投资者结构与交易限制会影响资产定价。</p>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Takeaway 3 · 套利受市场摩擦限制</div>
+        <p><span class="en">Arbitrage Is Limited by Market Frictions. Trading restrictions, settlement delays, and transaction costs may prevent arbitrageurs from immediately eliminating cross-market price discrepancies.</span><br>
+        即使出现明显的跨市场价差，转托管时间、交易权限与结算限制也可能阻碍套利交易，使价格差异持续存在。</p>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Takeaway 4 · 浅市场产生失真价格</div>
+        <p><span class="en">Thin Markets Can Generate Misleading Prices. When market depth is limited, relatively small orders can generate large price movements. An observed transaction price may not represent a price available for large-scale trading.</span><br>
+        当市场深度不足时，较小规模的交易也可能产生显著价格冲击。<strong>单笔成交价格不一定能够反映大规模交易的可执行价格</strong>。</p>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Takeaway 5 · 二级市场投机不改变政府融资成本</div>
+        <p><span class="en">Secondary-Market Speculation Does Not Directly Change Government Borrowing Costs. Treasury yields fluctuate with secondary-market prices, while the contractual payments on previously issued debt remain unchanged. Temporary speculative price increases do not retroactively reduce government borrowing costs.</span><br>
+        国债二级市场价格变化会改变<strong>投资者的到期收益率</strong>，但<strong>不会改变已发行国债的合同现金流</strong>。短期投机性上涨不会直接降低政府既有债务的融资成本。</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. 深度阅读 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 延伸阅读：中国债市结构">5. 延伸阅读：中国债券市场与银行间市场 <span class="badge">Amstad &amp; He</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Case · Chinese Bond Markets and Interbank Market (Marlene Amstad &amp; Zhiguo He)</span><span>了解即可</span></div>
+
+      <div class="box theory">
+        <div class="box-title">▸ 文献概览 Overview</div>
+        <p>过去 20 年（尤其最近十年）中国债券市场是金融改革的重要一环，与利率市场化和人民币国际化同步推进。关键数据：</p>
+        <ul>
+          <li>债券市值 / GDP：从 <strong>2008 年的 35%</strong> 升至 <strong>2019 年的 98% 以上</strong>；同期美国稳定在 200% 略上方；</li>
+          <li>债券市值 / 股票市值：2019 年中国达 <strong>164%</strong>，超过美国的 120%；</li>
+          <li>银行间市场（CIBM，1997 年建立）是主导市场：2019 年末约 <strong>89%</strong> 的存量债券在银行间市场，<strong>11%</strong> 在交易所；2019 年末银行间存量 <strong>86 万亿元人民币</strong>，当年发行量 <strong>42 万亿元</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 两个分割的市场 Segmented Bond Markets</div>
+        <ul>
+          <li><strong>银行间市场（Interbank Market / CIBM）</strong>：1997 年建立，与发达国家的银行间市场类似；除现券和回购外，互换（swaps）与国债期货也活跃交易；</li>
+          <li><strong>交易所市场（Exchange Market）</strong>：属于沪深证券交易所体系的一部分；</li>
+          <li><strong>历史转折</strong>：1997 年上半年股市大涨（上证从约 1,000 点升至 5 月的 1,500 点以上），银行资金通过交易所债市违规流入股市，<strong>1997 年 6 月央行下令所有商业银行退出交易所</strong>、转入新成立的银行间市场——这是两个市场分割格局的制度起源。</li>
+        </ul>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 对外开放与信用风险</div>
+        <ul>
+          <li><strong>Bond Connect（债券通）</strong>：2017 年 7 月推出（继 2014 年 11 月沪港通之后），与股市互联互通类似的 mutual market access 机制，境外投资者持有中国债券规模随后明显上升；</li>
+          <li><strong>信用评级的特点</strong>：评级普遍偏高（rating inflation），只有约 11% 的发行人为 AA− 及以下；上调多于下调、低违约率环境下评级区分度不足；</li>
+          <li><strong>违约历史</strong>：第一起境内公募债违约发生在 <strong>2014 年</strong>（2014 年违约金额仅 13.4 亿元人民币）；2017 年升至 347 亿元，其后继续攀升——2014 年起违约事件持续上升是理解中国信用债市场的关键背景。</li>
+        </ul>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 把文献与本 Part 串起来</div>
+        <ul>
+          <li>文献解释了<strong>为什么银行间市场是定价基准</strong>（机构主导、深度好），呼应 4.5 节：风波中银行间价格始终理性；</li>
+          <li>「交易所散户爆炒 + 银行间机构理性」正是<strong>市场分割（segmentation）</strong>的现实注脚；</li>
+          <li>1997 年商业银行撤出交易所的制度安排，正是今天<strong>套利摩擦（转托管、准入）</strong>的历史根源。</li>
+        </ul>
+        <p><a href="part13-muni-corp-bonds.html">下一部分：Part 13 市政债与公司债 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 12 中国国债市场 · 内容依据 Chapter 6 Bond Markets 2 — Treasury in China 及案例文献整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

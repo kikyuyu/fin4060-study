@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 14 股票市场结构 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261112a">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261024b"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part14" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 7 Stock Markets 1 — Market Structure</div>
+      <h1>Part 14 股票市场结构</h1>
+      <p>本章从股票这种证券本身讲起：普通股与优先股的权利差异、回报的计算与中美税制、破产清偿顺序，再到股票如何发行（承销与中国注册制 IPO 的三阶段）与如何交易（NYSE / NASDAQ、三种订单、股指编制）。</p>
+      <div class="tags">
+        <span>Common / Preferred Stock</span><span>Residual Claim 剩余索取权</span><span>Holding Period Return</span><span>印花税</span><span>Firm Commitment / Best Efforts</span><span>注册制 IPO</span><span>Market / Limit / Stop Order</span><span>股指</span>
+      </div>
+    </div>
+
+    <!-- ============ 1. 股票类型 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 普通股与优先股">1. 普通股与优先股 <span class="badge">Stock Types</span></h2>
+      <div class="lec-meta"><span>Chapter 7-1 · slides 2–18</span><span>2026/11/9 授课</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Two types of corporate stock exist: common stock and preferred stock. While all public corporations issue common stock, many do not offer preferred stock — the market value of preferred stock outstanding is only about 1% of the value of common stock outstanding.</span><br>
+        公司股票的两种类型：<strong>普通股（Common Stock）</strong>与<strong>优先股（Preferred Stock）</strong>。所有公众公司都发行普通股，但很多不发行优先股——优先股存量市值仅约为普通股的 <strong>1%</strong>。</p>
+      </div>
+
+      <h3 class="sub" data-short="普通股的四大特征">1.1 普通股的四大特征 <span class="eninline">Common Stock</span></h3>
+      <div class="box note">
+        <div class="box-title">▸ 普通股 = 公司的基本所有权凭证</div>
+        <ul>
+          <li><span class="en">Common stock is the fundamental ownership claim in a public or private corporation.</span> 普通股是公众或私人公司的<strong>基本所有权主张</strong>；</li>
+          <li><strong>股利自主决定（Dividends are discretionary, i.e., not guaranteed）</strong>：是否分红、分多少由董事会决定；</li>
+          <li><strong>破产时求偿顺位最低（lowest priority claim，residual claim）</strong>——见 1.3 破产瀑布；</li>
+          <li><strong>有限责任（Limited liability）</strong>：普通股股东最多损失原始出资额；</li>
+          <li>通过行使<strong>投票权</strong>选举董事会，间接控制公司活动。</li>
+        </ul>
+        <p class="muted">课件图：Market Value of Common Stock Outstanding, by Type of Issuer——按发行人类型列示普通股存量市值（金融/非金融企业等）。</p>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 股利的双重征税 Double Taxation</div>
+        <p><span class="en">Dividends are taxed twice — once at the firm level and once at the personal level.</span> 股利被征两次税：公司利润先缴<strong>公司层面</strong>的税，分红到个人再缴<strong>个人所得税</strong>。这与债券利息（公司层面可抵扣、个人层面纳税）的税制不同，是理解后文中美差别化税制的背景。</p>
+      </div>
+
+      <h3 class="sub" data-short="股票回报">1.2 股票回报：资本利得 + 股利 <span class="eninline">Stock Returns</span></h3>
+      <div class="formula hi">
+        <span class="tag">单期持有期回报</span>
+        \[ R_t=\frac{P_t-P_{t-1}+D_t}{P_{t-1}}=\underbrace{\frac{P_t-P_{t-1}}{P_{t-1}}}_{\text{capital gain 资本利得}}+\underbrace{\frac{D_t}{P_{t-1}}}_{\text{dividend return 股利回报}} \]
+        <div class="fnote">\(P_t\) = t 时股价；\(D_t\) = \(t-1\) 到 \(t\) 期间发放的股利；分子里的两项收益都除以<strong>期初价</strong> \(P_{t-1}\)。</div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="pill q">EXAMPLE 1</span> 税前与税后持有期回报</div>
+        <div class="ex-body">
+          <div class="q-block">
+            <span class="lbl lbl-en">EN</span>
+            <p class="en-q">An investor buys 10 shares of stock priced at $55.10 and sells the stock one year later for $56.30 after collecting a $0.30 dividend per share. (a) What was the investor's pre-tax holding period return? (b) If dividend income is taxed at a 28% rate and capital gains are taxed at 20%, what was the after-tax holding period return?</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-cn">中文分析</span>
+            <p>数量（10 股）在回报率计算中约掉，直接按每股算。资本利得率 = \(56.30/55.10-1\)；股利率 = \(0.30/55.10\)。税后回报对两个成分分别按各自税率折算。</p>
+          </div>
+          <div class="q-block">
+            <span class="lbl lbl-step">解题步骤</span>
+            <ol class="steps">
+              <li>资本利得：\((56.30-55.10)/55.10=1.20/55.10=\mathbf{2.18\%}\)。</li>
+              <li>股利回报：\(0.30/55.10=\mathbf{0.54\%}\)。</li>
+              <li>(a) 税前 HPR：\(2.18\%+0.54\%=\mathbf{2.72\%}\)。</li>
+              <li>(b) 税后：\(2.18\%\times(1-20\%)+0.54\%\times(1-28\%)\)。</li>
+              <li>\(=1.744\%+0.389\%=\mathbf{2.13\%}\)。</li>
+            </ol>
+          </div>
+          <details class="answer">
+            <summary>查看解答 / Answer</summary>
+            <div class="ans-body">
+              <div class="q-block">
+                <span class="lbl lbl-ans">EN Answer</span>
+                <p>(a) \(R=\dfrac{56.30-55.10}{55.10}+\dfrac{0.30}{55.10}=2.18\%+0.54\%=\mathbf{2.72\%}\). (b) \(R_{TA}=2.18\%(1-20\%)+0.54\%(1-28\%)=\mathbf{2.13\%}\).</p>
+              </div>
+              <div class="q-block">
+                <span class="lbl lbl-ans">中文答案</span>
+                <p>税前 HPR = <strong>2.72%</strong>（2.18% 资本利得 + 0.54% 股利）；税后 HPR = <strong>2.13%</strong>。注意两个成分用<strong>不同税率</strong>，不能统一乘 \((1-t)\)。</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="中国税制">1.3 中国股票税制 <span class="eninline">In China…</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>项目</th><th>规则</th></tr></thead>
+        <tbody>
+          <tr><td>资本利得 Capital gain</td><td><strong>免税</strong>（个人转让上市公司股票所得暂免征收个人所得税）</td></tr>
+          <tr><td>证券交易印花税 Stamp Tax</td><td>股票<strong>卖出时按 0.05%</strong>征收（Securities Transaction Stamp Tax，仅卖方缴纳、买方不缴）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>持股期限</th><th>应纳税所得额</th><th>实际税率</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>超过 1 年</td><td>暂免征收</td><td class="num">0%</td><td>鼓励长期投资</td></tr>
+          <tr><td>超过 1 个月至 1 年（含）</td><td>股利金额的 50% 计入</td><td class="num">10%</td><td>税负减半</td></tr>
+          <tr><td>1 个月以内（含）</td><td>股利金额的 100% 计入</td><td class="num">20%</td><td>全额适用法定税率</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 中美对比记忆</div>
+        <p>美国：资本利得和股利都征税（双重征税）。中国：<strong>资本利得免税</strong>、股利按<strong>持有期长短差别化</strong>（1 年以上免税，越短税越重）+ 卖出方缴 <strong>0.05% 印花税</strong>——政策导向都是鼓励长期持有。</p>
+      </div>
+
+      <h3 class="sub" data-short="剩余索取权与破产瀑布">1.4 剩余索取权与破产清偿瀑布 <span class="eninline">Residual Claim &amp; Bankruptcy Waterfall</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Residual Claim 剩余索取权</div>
+        <p><span class="en">Common stockholders have the lowest priority claim in the event of bankruptcy (i.e., they have a residual claim). Only after all senior claims are paid are common stockholders entitled to what assets of the firm are left.</span><br>
+        破产时普通股股东的求偿权顺位<strong>最低</strong>：只有所有优先债权（senior claims）都得到清偿后，股东才能分剩余资产。剩余索取权特征使股票作为投资资产<strong>比债券风险更高</strong>（makes it riskier than bonds）。</p>
+      </div>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>顺位</th><th>美国《破产法》第 7 章 Chapter 7</th><th>中国《企业破产法》</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>有担保债权 Secured claims：从有效抵押财产中受偿（subject to value and enforcement）</td><td>担保财产优先清偿 Secured creditors</td></tr>
+          <tr><td>2</td><td>破产费用与共益债务 Bankruptcy expenses / common-benefit debts：管理、保全破产财产的必要成本（律师、会计师、法院指定受托人的费用）</td><td>破产费用与共益债务 Bankruptcy Expenses</td></tr>
+          <tr><td>3</td><td>职工、社保与法定债权 Employee, social-insurance, and statutory claims（顺位依破产法确定）</td><td>职工工资与社保等 Employee Wage &amp; Benefits</td></tr>
+          <tr><td>4</td><td>税款 Taxes</td><td>所欠税款 Tax Claims</td></tr>
+          <tr><td>5</td><td>普通无担保债权 Ordinary unsecured claims：财产不足时按比例受偿（pro rata）</td><td>普通破产债权 Unsecured Creditors：供应商应付账款、无担保债券持有人、预付订单客户——无抵押，排在所有优先债权之后</td></tr>
+          <tr><td>6</td><td>优先股与普通股 Preferred and common equity：清偿全部债权后才轮到</td><td>股东 Shareholders（residual）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted">两个法域的关键差异：中国把「职工工资与社保」单列为高顺位，美国则把它与法定债权放在破产费用之后、税款之前的序列中——考试若考排序，注意这一处中美不同。</p>
+
+      <div class="box note">
+        <div class="box-title">▸ 有限责任的含义</div>
+        <p><span class="en">Limited liability implies that common stockholder losses are limited to the amount of their original investment in the firm if the company's asset value falls to less than the value of the debt it owes.</span> 当公司资产价值跌到负债以下时，股东损失<strong>以原始出资额为限</strong>——债权人不能追索股东的个人财产。</p>
+      </div>
+
+      <h3 class="sub" data-short="优先股">1.5 优先股 Preferred Stock <span class="eninline">Hybrid Security</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Preferred stock is a hybrid security that has characteristics of both bonds and common stock. It generally has fixed dividends that are paid quarterly, and generally does not have voting rights unless dividend payments are missed.</span><br>
+        优先股是<strong>混合证券（hybrid security）</strong>，兼有债券与普通股特征：一般是<strong>固定股利、每季支付</strong>；一般<strong>无投票权</strong>，除非股利被拖欠。</p>
+      </div>
+      <div class="box warn">
+        <div class="box-title">▸ 拖欠股利的连锁反应</div>
+        <p><span class="en">If a preferred dividend payment is missed, new investors may be reluctant to make investments in the firm. Thus, firms are generally unable to raise any new capital until all missed dividend payments are paid on preferred stock.</span><br>
+        一旦拖欠优先股股利，新投资者会不愿注资——公司在<strong>补齐所有拖欠的优先股股利之前</strong>一般无法募集新资本。这就是「优先」的分量。</p>
+      </div>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>维度</th><th>Common stock 普通股</th><th>Preferred stock 优先股</th></tr></thead>
+        <tbody>
+          <tr><td>经济利益 Economic claim</td><td>剩余现金流与价值（residual）</td><td>按约定条款<strong>优先于普通股</strong></td></tr>
+          <tr><td>股利 Dividend</td><td>自主决定、可变</td><td>通常固定；可累计（cumulative）或不可累计</td></tr>
+          <tr><td>投票权 Voting</td><td>一般有（视股份类别）</td><td>通常受限，除非发生约定事件（如欠息）</td></tr>
+          <tr><td>期限 Maturity</td><td>通常永久</td><td>通常永久，但存在可赎回/可回售结构</td></tr>
+          <tr><td>上行空间 Upside</td><td>全部剩余上涨空间</td><td>通常封顶，除非可转换或参与型（participating）</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============ 2. 一级市场 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 一级市场与承销">2. 一级市场：承销与中国注册制 IPO <span class="badge">Primary Markets</span></h2>
+      <div class="lec-meta"><span>Chapter 7-1 · slides 19–30</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Primary markets are markets in which corporations raise funds through new issues of stock, most of the time through investment banks.</span> 一级市场是公司通过<strong>新发行股票</strong>募集资金的场所，绝大多数通过<strong>投资银行</strong>完成。</p>
+      </div>
+
+      <h3 class="sub" data-short="承销方式">2.1 两种承销方式 <span class="eninline">Underwriting</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>方式</th><th>投行角色</th><th>风险承担</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Firm commitment underwriting</strong><br>包销（全额承销）</td><td>投行作为<strong>principal（主事人）</strong>，先买下全部股票再转售</td><td>投行承担卖不掉的风险</td></tr>
+          <tr><td><strong>Best efforts underwriting</strong><br>代销（尽力承销）</td><td>投行作为<strong>distribution agent（分销代理）</strong></td><td>发行风险留在发行人</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box note">
+        <div class="box-title">▸ Syndicate 承销团</div>
+        <p><span class="en">A syndicate is a group of investment banks working in concert to issue stock; the lead underwriter is the originating house.</span> <strong>承销团（syndicate）</strong>是多家投行协同发行的组织，<strong>主承销商（lead underwriter）</strong>即 originating house（牵头行）。</p>
+      </div>
+
+      <h3 class="sub" data-short="中国IPO流程">2.2 中国 IPO 的发展与注册制三阶段 <span class="eninline">IPO in China: Registration-based</span></h3>
+      <p>课件先回顾中国 IPO 发展历程，再给出「把股票送到投资公众手中」的总流程：<strong>询价 + 路演 → 上市申请 + 审查批准 → 挂牌交易（核准程序）</strong>。现行注册制分三个阶段：</p>
+      <div class="box key">
+        <div class="box-title">▸ Stage 1 · 准备与辅导 Preparation and Tutoring</div>
+        <ol>
+          <li>公司内部决策 + 启动上市工作（Company internal decision + launch IPO initiative）；</li>
+          <li>聘请中介机构：券商、律所、会所（Underwriter, law, and accounting firms）；</li>
+          <li>券商上市辅导，通常 <strong>3–6 个月</strong>（Underwriter's tutoring and guidance, typically 3–6 months）；</li>
+          <li>制作申报材料（招股说明书等，prospectus）。</li>
+        </ol>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Stage 2 · 申报与审核 Application and Review</div>
+        <ol>
+          <li>提交上市申请（交易所：<strong>上交所、深交所、北交所</strong>——北交所服务「<strong>专精特新</strong>」（专业化、精细化、特色化、新颖化）中小企业）；</li>
+          <li>交易所<strong>多轮问询</strong>（Multi-round Exchange Inquiries），企业与中介回复反馈；</li>
+          <li><strong>上市委审议</strong>（Listing committee review）；</li>
+          <li>通过后<strong>报送证监会注册</strong>（Submit to CSRC for registration）。</li>
+        </ol>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ Stage 3 · 注册与发行 Registration and Issuance</div>
+        <ol>
+          <li>证监会履行注册程序：予以注册 → 继续；不予注册 → <strong>上市失败</strong>；</li>
+          <li><strong>询价与路演</strong>（Bookbuilding and roadshow）；</li>
+          <li><strong>网上网下申购</strong>（Online &amp; offline subscription）；</li>
+          <li><strong>摇号与中签</strong>（Lottery and allotment）；</li>
+          <li>投资者缴纳认购资金（Investors pay for shares）→ <strong>挂牌上市交易</strong>。</li>
+        </ol>
+      </div>
+      <div class="box note">
+        <div class="box-title">▸ 注册制 vs. 核准制</div>
+        <p>课件对比了注册制（Registration-based）与核准制（Approval-based，核准程序）：注册制下交易所审核 + 证监会注册，以<strong>信息披露</strong>为中心；核准制下监管机构对发行人的<strong>实质条件</strong>进行审批。注册制把判断价值的工作交还市场，监管只管信息真实、完整、准确。</p>
+      </div>
+      <div class="box note">
+        <div class="box-title">▸ Shelf Registration 储架注册</div>
+        <p>课件提到 <strong>Shelf Registration（储架发行）</strong>：一次注册、分批发行——注册一次招股书，可以在有效期内择机多次发行股票，降低发行成本、提高灵活性（Getting Shelf Registrations to the Investing Public）。</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. 二级市场 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. 二级市场与订单">3. 二级市场：交易所、订单与指数 <span class="badge">Secondary Markets</span></h2>
+      <div class="lec-meta"><span>Chapter 7-1 · slides 31–35</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Secondary stock markets are the markets in which stocks, once issued, are traded among investors.</span> 二级市场是股票发行后<strong>投资者之间相互交易</strong>的场所。美国两大股票市场：<strong>NYSE Euronext（纽约证券交易所）</strong>与 <strong>NASDAQ（全国证券交易商自动报价系统，National Association of Securities Dealers Automated Quotation）</strong>——Chapter 1 的 Part 1 已有介绍（recall Chapter 1）。课件附图：NYSE Trading Floor 交易大厅。</p>
+      </div>
+
+      <h3 class="sub" data-short="上市地选择">3.1 上市地的选择 <span class="eninline">Choice of Market Listings</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th></th><th>NYSE</th><th>NASDAQ</th></tr></thead>
+        <tbody>
+          <tr><td>上市要求</td><td>要求严格（公司市值、交易量等 extensive listing requirements）</td><td>门槛更低，小型、交易不活跃的公司也能满足（cheaper）</td></tr>
+          <tr><td>适合谁</td><td>希望提升股票<strong>流通性/市场性</strong>（marketability）、获得宣传（publicity，可能带来更多销售）、改善进入金融市场的渠道（improved access to the financial markets）</td><td>规模较小、交易较清淡的公司</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3 class="sub" data-short="三种订单">3.2 三种交易订单 <span class="eninline">Types of Transactions</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>订单类型</th><th>定义（英文原文）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>市价单 Market order</strong></td><td>以订单到达交易席位时（reaches the trading post）可获得的<strong>最优价格</strong>成交</td></tr>
+          <tr><td><strong>限价单 Limit order</strong></td><td>以<strong>指定价格</strong>（a specified price）成交的订单</td></tr>
+          <tr><td><strong>止损单 Stop order</strong></td><td>价格触及止损位后转为市价执行的订单</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 区分限价与止损</div>
+        <p>限价单 = 「我只接受这个价格或更好」，挂出来等待成交；止损单 = 「价格跌破某位置就快跑」，是触发式市价单。两者都可能不成交（limit 可能永远到不了价位，stop 触发后可能滑点成交）。</p>
+      </div>
+
+      <h3 class="sub" data-short="股指">3.3 股票市场指数 <span class="eninline">Stock Market Indexes</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">A stock market index is the composite value of a group of secondary market-traded stocks.</span> 股指是一组二级市场交易股票的<strong>综合价值</strong>。两种编制方法：</p>
+        <ul>
+          <li><strong>价格加权 Price-weighted</strong>：代表 <strong>道琼斯工业平均指数（DJIA）</strong>，由 <strong>30 家</strong>公司组成，是最广为人知的股指；</li>
+          <li><strong>市值加权 Value-weighted</strong>：代表 <strong>NYSE Composite（纽交所综合指数）</strong>、<strong>S&amp;P 500</strong>、<strong>NASDAQ Composite（纳斯达克综合指数）</strong>。</li>
+        </ul>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 两种加权方式的本质区别</div>
+        <p>价格加权指数里，<strong>股价高的公司权重大</strong>（与市值无关——DJIA 中股价最高的少数几家公司主导指数涨跌）；市值加权指数里，<strong>市值大的公司权重大</strong>（更贴近「市场整体」的表现）。S&amp;P 500 虽是 500 只，但头部科技巨头对指数影响远大于尾部小盘股。</p>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 本 Part 易错清单</div>
+        <ol>
+          <li>HPR 的股利和资本利得用<strong>各自税率</strong>折算税后；中国资本利得免税、印花税只在<strong>卖出方</strong>；</li>
+          <li>破产顺序中中国比美国多一个高顺位：<strong>职工工资与社保</strong>；</li>
+          <li>Firm commitment = 投行当 principal（包销）；Best efforts = 投行当 agent（代销）；</li>
+          <li>注册制三阶段的顺序：<strong>辅导 → 问询/审议 → 注册/发行</strong>；北交所服务「专精特新」；</li>
+          <li>市价单 / 限价单 / 止损单三种订单的定义要会用英文写出。</li>
+        </ol>
+        <p><a href="part15-market-efficiency.html">下一部分：Part 15 市场有效性 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 14 股票市场结构 · 内容依据 Chapter 7 Stock Markets 1 — Market Structure 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
