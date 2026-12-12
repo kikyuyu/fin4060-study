@@ -29,7 +29,10 @@
     part12: "Part 12 中国国债",
     part13: "Part 13 市政债与公司债",
     part14: "Part 14 股票市场结构",
-    part15: "Part 15 市场有效性"
+    part15: "Part 15 市场有效性",
+    part16: "Part 16 业绩评估",
+    part17: "Part 17 衍生品市场",
+    part18: "Part 18 期末冲刺"
   };
   var COLORS = [
     { k: "yellow", n: "黄色", c: "#fde68a" },

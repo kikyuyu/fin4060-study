@@ -53,6 +53,15 @@
     ]},
     { group: "Part 15 · 市场有效性", items: [
       { id: "part15", file: "part15-market-efficiency.html", label: "Part 15 市场有效性", sub: "EMH 三形式 · 组合排序 · 事件研究 · CAR" }
+    ]},
+    { group: "Part 16 · 业绩评估", items: [
+      { id: "part16", file: "part16-performance-measurement.html", label: "Part 16 业绩评估", sub: "Sharpe · Treynor · Jensen · M2 · 选股与市场时机" }
+    ]},
+    { group: "Part 17 · 衍生品市场", items: [
+      { id: "part17", file: "part17-derivatives.html", label: "Part 17 衍生品市场", sub: "远期与期货 · 定价 · 保证金 · 期权盈亏 · 案例" }
+    ]},
+    { group: "Part 18 · 期末冲刺", items: [
+      { id: "part18", file: "part18-final-review.html", label: "Part 18 期末冲刺", sub: "真题精讲 · Mock Final · 主观题考点 · 计算题全解" }
     ]}
   ];
 
@@ -72,7 +81,10 @@
     "part12": "China Treasury",
     "part13": "Muni & Corporate",
     "part14": "Stock Market Structure",
-    "part15": "Market Efficiency"
+    "part15": "Market Efficiency",
+    "part16": "Performance",
+    "part17": "Derivatives",
+    "part18": "Final Review"
   };
 
   var current = document.body.getAttribute("data-page") || "";
