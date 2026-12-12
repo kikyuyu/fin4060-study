@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 13 业绩评估 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261027c">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261212a"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part13" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 8 Financial Institutions and Performance Evaluation · + HW2</div>
+      <h1>Part 13 业绩评估</h1>
+      <p>本部分回答一个核心问题：<strong>怎么判断一位基金经理（或一个策略）是真的厉害，只是承担了更多风险，抑或纯粹是运气？</strong>工具链条是：收益与风险的度量 → alpha / beta 分离 → Sharpe / Sortino / 回撤 → 因子模型 → 案例（巴菲特的 alpha 与 HW2 的三组回归）。</p>
+      <div class="tags">
+        <span>公募基金与对冲基金</span><span>算术 vs 几何平均</span><span>年化规则</span><span>Alpha / Beta</span><span>Sharpe Ratio</span><span>Sortino Ratio</span><span>Drawdown / MDD</span><span>Fama-French 因子</span><span>因子投资与异象</span><span>Buffett's Alpha</span><span>HW2 回归</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ 1. 资管行业 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 金融机构与资管">1. 金融机构与资产管理行业 <span class="badge">Institutions</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 2–14</span></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 金融机构版图</div>
+        <ul>
+          <li><strong>商业银行</strong>；</li>
+          <li><strong>资产管理</strong>：共同基金 / ETF / 对冲基金、养老基金、PE / VC；</li>
+          <li><strong>保险公司</strong>；<strong>其他</strong>（券商、交易商等）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="1.1 中国公募基金">1.1 中国公募基金 <span class="eninline">费率、投资者结构与被动化</span></h3>
+      <ul>
+        <li><strong>类型</strong>：股票型、债券型、混合型、货币市场基金、QDII；</li>
+        <li><strong>被动化趋势</strong>：与全球一致，被动指数基金与 ETF 相对主动基金持续壮大；</li>
+        <li><strong>费率偏高</strong>：中国主动约 <strong>1.2%/年</strong>、被动约 <strong>0.8%/年</strong>；美国主动约 0.8%、被动<strong>低于 0.2%</strong>；</li>
+        <li><strong>投资者结构</strong>：散户为主、持有期短——持有超过 5 年的投资者仅 <strong>9.2%</strong>（美国平均持有 7 年）；传闻存在内幕交易与「割散户」行为，且<strong>没有证据</strong>显示中国基金经理有持续业绩（persistent performance）；</li>
+        <li><strong>私募基金</strong>（含对冲、PE、VC）规模已增长到与公募基金相当。</li>
+      </ul>
+
+      <h3 class="sub" data-short="1.2 对冲基金">1.2 Hedge Funds <span class="eninline">监管换自由</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Hedge funds are investment vehicles pursuing a variety of complex trading strategies to make money; "hedge" refers to reducing market risk by long/short investing.</span> 可以使用复杂策略与收费结构：<strong>杠杆、卖空、衍生品、激励费（incentive fees，共同基金受限）</strong>；信息披露要求低（limited disclosure）。</p>
+        <p>作为交换，对冲基金在募资上受限制：<strong>非公开劝诱（non-solicitation）</strong>，投资者必须是<strong>合格投资者（accredited investors）</strong>。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 2. 收益与风险度量 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 收益与风险的度量">2. 收益与风险的度量 <span class="badge">Returns &amp; Risks</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 15–18</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ 历史平均业绩与风险的估计</div>
+        <div class="formula">
+          \[ \text{Geometric: } \bar R_G = \left[(1+R_1)(1+R_2)\cdots(1+R_T)\right]^{1/T} - 1 \qquad \text{Arithmetic: } \bar R_A = \frac{1}{T}\sum_{t=1}^{T} R_t \]
+          \[ \widehat{\text{var}} = \frac{1}{T-1}\sum_{t=1}^{T}(R_t - \bar R)^2, \qquad \hat\sigma = \sqrt{\widehat{\text{var}}} \]
+          <div class="fnote">几何平均（复合增长口径）恒小于等于算术平均；序列波动越大，差距越大。样本方差用 \(T-1\)（无偏修正）。</div>
+        </div>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 年化规则（n = 每年期数）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>量</th><th>年化公式</th><th>记忆</th></tr></thead>
+          <tbody>
+            <tr><td>算术平均收益</td><td>\( \bar R_{annual} = \bar R \times n \)</td><td>线性放大</td></tr>
+            <tr><td>几何平均收益</td><td>\( (1+\bar R_G)^{n} - 1 \)</td><td>复合放大</td></tr>
+            <tr><td>方差</td><td>\( \text{var}_{annual} = \text{var} \times n \)</td><td>线性放大</td></tr>
+            <tr><td>标准差 / 波动率</td><td>\( \sigma_{annual} = \sigma \times \sqrt{n} \)</td><td>开方放大（√12）</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 1</span> 算术 vs 几何平均</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A fund earns annual returns of 10%, −5%, 20%, and 5% over four years. Compute the arithmetic and geometric average returns.</p></div>
+          <ol class="steps">
+            <li>算术平均 \(= \dfrac{10\% - 5\% + 20\% + 5\%}{4} = \mathbf{7.50\%}\)。</li>
+            <li>几何平均 \(= (1.10\times0.95\times1.20\times1.05)^{1/4} - 1 = (1.3167)^{0.25} - 1 = \mathbf{7.12\%}\)。</li>
+            <li>几何 &lt; 算术：波动把复合增长「吃掉」了 0.38 个百分点（volatility drag）。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Arithmetic = <b>7.50%</b>; geometric = (1.3167)^(1/4) − 1 = <b>7.12%</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>算术 <strong>7.50%</strong>，几何 <strong>7.12%</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 3. Alpha 与 Beta ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. Alpha 与 Beta">3. Alpha 与 Beta：把「市场」从「能力」中剥离 <span class="badge">Alpha &amp; Beta</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 19–21</span><span>Final Exam Q14 / Q15 题型</span></div>
+
+      <div class="formula">
+        \[ R_t^{e} = \alpha + \beta R_t^{M,e} + \varepsilon_t \]
+        <div class="fnote">超额收益 \(R_t^e = R_t - R_{f,t}\)；\(\beta\) = 跟随市场的敏感度（market risk）；\(\alpha\) = 剔除市场风险后的超额收益——来自交易能力（或者运气）；\(\varepsilon_t\) = 特质风险（idiosyncratic risk）。</div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 为什么要分离 alpha 和 beta？</div>
+        <ul>
+          <li>\(\beta R^{M,e}\) 这部分用<strong>指数基金</strong>就能拿到（Vanguard 收费约 0.1%）——<strong>没有理由为 beta 付高额管理费</strong>；</li>
+          <li>\(\beta\) 是风险管理的输入（敞口控制）；</li>
+          <li>只有 \(\alpha\) 才可能是「能力」的证据——而且要用因子模型验证它不是已知风险因子的补偿（见下）。</li>
+        </ul>
+      </div>
+
+      <div class="formula">
+        \[ R_t^{e} = \alpha + \beta_M R_t^{M,e} + \beta_{HML} R_t^{HML} + \beta_{SMB} R_t^{SMB} + \varepsilon_t \]
+        <div class="fnote">Fama-French 三因子：在市场之外再控制 <strong>规模（SMB）</strong> 与 <strong>价值（HML）</strong> 两类系统性风险。控制得越多，剩下的 \(\alpha\) 越「干净」。</div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 4. 业绩比率 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. Sharpe / Sortino / 回撤">4. 业绩评价三件套：Sharpe、Sortino、回撤 <span class="badge">Performance Ratios</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 22–27</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Sharpe Ratio</div>
+        <div class="formula">
+          \[ SR = \frac{E[R] - R_f}{\sigma_R} \qquad\qquad SR_{annual} = SR \times \sqrt{n} \]
+          <div class="fnote">分子 = 超过无风险利率的「报酬」；分母 = <strong>超额收益的标准差</strong>（总风险口径）。含义：每承担一单位总风险获得多少超额报酬。月度 Sharpe 年化要乘 \(\sqrt{12}\)。</div>
+        </div>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ Sortino Ratio（只看下行风险）</div>
+        <div class="formula">
+          \[ S = \frac{E[R] - R_f}{\sigma_{downside}}, \qquad \sigma_{downside} = \sigma\big(R \mid R < MAR\big) \]
+          <div class="fnote">分母换成「低于最低可接受收益 MAR 的那些收益」的标准差（downside deviation）。对「上涨不 penalize」的策略（如对冲基金）更公平。</div>
+        </div>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ Drawdown 回撤与 MDD</div>
+        <div class="formula">
+          \[ DD_t = \frac{High_t - P_t}{High_t}, \qquad MDD_T = \max_{t\le T} DD_t \]
+          <div class="fnote">回撤 = 距前高的累计亏损比例。回撤代价高昂：触发投资者<strong>赎回</strong>、主经纪商<strong>上调保证金或收回融资</strong>。MDD 是策略风险评估的核心指标。</div>
+        </div>
+      </div>
+
+      <div data-fig="drawdownCurve" data-cap="NAV 走势与回撤：DD_t = (High_t − P_t)/High_t，MDD 为全程最大回撤（示例 (130−96)/130 ≈ 26.2%）。" data-src="Chapter 8, slide 25–26（数据为示意）"></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 别忘了交易成本</div>
+        <p>评价<strong>已实现</strong>业绩要扣交易成本：<strong>佣金、买卖价差（bid-ask spread）、市场冲击成本（market impact）</strong>。名义 alpha 经常死于成本。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 5. 因子投资 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 因子投资与异象">5. 从 CAPM 到因子投资 <span class="badge">Factor Investing</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 28–39</span></div>
+
+      <div class="box theory">
+        <div class="box-title">▸ 理论脉络</div>
+        <ol>
+          <li><strong>CAPM</strong>：资产价格只由与市场的相关性决定，\(E[R_i]-R_f = \beta_i(E[R_M]-R_f)\)，\(\beta_i = \text{cov}(R_i^e, R_M^e)/\text{var}(R_M^e)\)。实证：<strong>\(\beta\) 一个因子不够</strong>；</li>
+          <li><strong>APT</strong>：收益由多个因子载荷 × 因子风险溢价决定，\(E[R_i]-R_f = \mathbf{\beta}_i'\mathbf{\lambda}\)，但 APT 不说具体是哪些因子（通胀意外、GNP、公司债利差、收益率曲线变动……）；</li>
+          <li><strong>实证回归</strong>：\(E[R_i^e] = \alpha_i + \mathbf{\beta}_i'\mathbf{\lambda}\)。若 \(\alpha_i \neq 0\)：要么是<strong>定价异象（anomaly）</strong>，要么是<strong>异常收益</strong>；协方差结构 \(\Sigma = B\Sigma_F B'\) 是风险管理的实务工具（因子相关性）；</li>
+          <li><strong>应用双向</strong>：业绩评价（把基金超额收益对 MKT / SMB / HML / MOM 等因子回归，看剩下的 alpha）与<strong>因子投资</strong>（factor timing，主动配置因子敞口）。</li>
+        </ol>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 经典因子与数据</div>
+        <ul>
+          <li><strong>Fama-French / Carhart 经典因子</strong>：市场超额收益（CRSP 市值加权 − Rf）、<strong>价值</strong>（book-to-market）、<strong>规模</strong>（市值）、<strong>动量</strong>（过去 12 个月累计收益）；同一套时间序列对所有基金通用；</li>
+          <li><strong>中国因子数据源</strong>：BetaPlus（factorwar.com）、中央财经大金融数据（五因子更新）；</li>
+          <li><strong>常见异象</strong>：动量、价值 / 成长（B/M）、投资（资产增长率）、盈利能力（毛利率）、无形资产（研发 / 资产）、交易摩擦（收益波动率）。</li>
+        </ul>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 300+ 异象的冷静剂</div>
+        <p>学术界已提出 <strong>300 多个异象</strong>，但存在：统计检验问题（多重检验、数据挖掘）、异象间重叠、机器学习方法的可复现性、发表后利润衰减（diminishing profits after publication）、交易成本吞噬——<strong>纸面异象 ≠ 可交易利润</strong>。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 6. 巴菲特 ============ -->
+    <section id="s6">
+      <h2 class="sec" data-short="6. 案例：巴菲特的 Alpha">6. 案例：Buffett's Alpha <span class="badge">Case Study</span></h2>
+      <div class="lec-meta"><span>Chapter 8 · slides 40–50 · Frazzini, Kabiller &amp; Pedersen (FAJ 2018)</span><span>HW2 素材</span></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 案例四问</div>
+        <ol>
+          <li>Track record：巴菲特的业绩到底有多好？</li>
+          <li>杠杆：他用了多少杠杆、杠杆从哪来？</li>
+          <li>分解：业绩来自 CEO（经营）还是 stock picker（选股）？</li>
+          <li>敞口：他买的是什么类型的股票？</li>
+        </ol>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 杠杆的规模与来源</div>
+        <p>\( L_t = \dfrac{\text{Total Assets} - \text{Cash}}{\text{Equity}} \approx \mathbf{1.7} \)。波动率佐证：Berkshire Hathaway 1976–2017 年化波动 <strong>23.5%</strong>，而其公开股票组合的波动只有 <strong>16.2%</strong>——杠杆放大了风险。</p>
+        <p>杠杆来源（都不是普通保证金借款）：<strong>① AAA 级债务</strong>（1989–2009）；<strong>② 递延所得税负债</strong>（折旧税盾）；<strong>③ 保险浮存金（insurance float）</strong>——平均占负债 <strong>36%</strong>，先收保费后赔付款，成本常低于无风险利率；<strong>④ 卖出衍生品收权利金</strong>，无保证金要求、 upfront 收现金。</p>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 案例结论（与 HW2 回归互相印证）</div>
+        <p>巴菲特的公开股票组合呈现<strong>低 beta、高价值（HML）、高质量（QMJ）、低风险（BAB）</strong>敞口；把杠杆 1.7 倍乘上去，Berkshire 的高收益「主要是廉价的杠杆 × 安全的价值质量因子」——不是无法解释的魔法。五因子（FF3 + BAB + QMJ）之后年化 alpha 只剩 <strong>5.2%</strong> 且统计上不显著（详见 HW2 结果）。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 7. HW2 ============ -->
+    <section id="s7">
+      <h2 class="sec" data-short="7. HW2 实战">7. HW2：三组回归实战（含官方答案） <span class="badge">Buffett Regression</span></h2>
+      <div class="lec-meta"><span>Assignment 2.xlsx · 月度样本 1976/11–2017/3</span><span>真题型</span></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 数据与任务</div>
+        <p>表格包含：Berkshire Hathaway 总收益、其公开股票组合收益（按 13F 持仓计算）、Heinz / Kraft 收益、因子收益（MKT−RF、SMB、HML、QMJ、BAB、UMD）与 Rf。</p>
+        <ol>
+          <li>先算<strong>超额收益</strong>：\(R^{e} = R - R_f\)；</li>
+          <li>(a) 单因子市场模型；(b) Fama-French 三因子；(c) FF3 + BAB + QMJ —— 用 Excel LINEST 回归 Berkshire 月超额收益，报告因子载荷、alpha、t 值，并把 alpha 年化（×12）；</li>
+          <li>对比 Berkshire 与其公开股票组合的<strong>年化平均超额收益、波动率、Sharpe</strong>（共同样本 1980/4–2017/3），并解释差异来源。</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 2</span> HW2 官方回归结果与解读</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Interpret the factor loadings and annualized alpha of Berkshire Hathaway under (a) the market model, (b) the Fama-French 3-factor model, and (c) the 5-factor model (FF3 + BAB + QMJ).</p></div>
+          <div class="tablewrap">
+          <table class="data">
+            <thead><tr><th>Estimate</th><th>(a) Market model</th><th>(b) FF3</th><th>(c) FF3 + BAB + QMJ</th></tr></thead>
+            <tbody>
+              <tr><td>MKT − RF</td><td>0.688</td><td>—</td><td>—</td></tr>
+              <tr><td>SMB</td><td>—</td><td>−0.285</td><td>—</td></tr>
+              <tr><td>HML</td><td>—</td><td>+0.451</td><td>—</td></tr>
+              <tr><td>BAB</td><td>—</td><td>—</td><td>+0.249</td></tr>
+              <tr><td>QMJ</td><td>—</td><td>—</td><td>+0.444</td></tr>
+              <tr><td><strong>年化 alpha</strong></td><td><strong>13.4%</strong>（t = 4.00）</td><td><strong>11.6%</strong>（t = 3.54）</td><td><strong>5.2%</strong>（t = 1.49，p = 0.136）</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ol class="steps">
+            <li><strong>(a) 市场模型</strong>：市场超额收益每 +1pp，Berkshire 拟合超额收益 +0.688pp → beta = 0.69，<strong>低于 1 却仍有 13.4% 的显著 alpha</strong>（t = 4.00）——看似「低风险、高超额」。</li>
+            <li><strong>(b) FF3</strong>：SMB 载荷 <strong>−0.285</strong> → 偏好<strong>大盘</strong>股；HML <strong>+0.451</strong> → 偏好<strong>便宜的高 B/M 价值股</strong>。控制规模与价值后 alpha 降到 <strong>11.6%</strong>/年，仍显著（t = 3.54）。</li>
+            <li><strong>(c) 五因子</strong>：BAB <strong>+0.249</strong>、QMJ <strong>+0.444</strong> → 显著暴露于<strong>低 beta 与高质量</strong>股票。alpha 进一步降到 <strong>5.2%</strong>/年且 5% 水平<strong>不再显著</strong>（t = 1.49，p = 0.136）。</li>
+            <li><strong>结论</strong>：巴菲特的超额业绩<strong>很大程度上可以被系统性「价值 + 质量 + 低波」敞口（配合 1.7 倍廉价杠杆）解释</strong>——与 Frazzini, Kabiller &amp; Pedersen (2018) 一致。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) Beta = 0.69 with a highly significant 13.4% annualized alpha (t = 4.00). (b) Negative SMB (−0.285) = large-cap tilt; positive HML (+0.451) = value tilt; alpha falls to 11.6% (t = 3.54). (c) BAB +0.249 and QMJ +0.444 show leveraged low-beta, quality exposure; alpha drops to 5.2% and is insignificant at 5% (t = 1.49, p = 0.136). Buffett's record is largely explained by systematic value/quality/low-beta exposures with cheap leverage.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>alpha 随因子控制逐层衰减：13.4% → 11.6% → 5.2%（不显著）。巴菲特 = 价值 / 质量 / 低波因子 + 廉价杠杆。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 3</span> Berkshire vs 公开股票组合（13F）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Compare the annualized average excess return, volatility, and Sharpe ratio of Berkshire Hathaway and its portfolio of public stocks (common sample Apr 1980 – Mar 2017). Discuss the sources of the differences.</p></div>
+          <div class="tablewrap">
+          <table class="data">
+            <thead><tr><th>Measure</th><th>Berkshire</th><th>13F public-stock portfolio</th></tr></thead>
+            <tbody>
+              <tr><td>Annualized avg excess return</td><td>16.74%</td><td>12.03%</td></tr>
+              <tr><td>Annualized volatility</td><td>22.30%</td><td>16.25%</td></tr>
+              <tr><td>Annualized Sharpe ratio</td><td>0.750</td><td>0.741</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ol class="steps">
+            <li><strong>收益与风险</strong>：Berkshire 收益更高（16.74% vs 12.03%）、波动也更高（22.30% vs 16.25%）；<strong>Sharpe 几乎相同（0.750 vs 0.741）</strong>——多出来的收益几乎完全被多承担的风险补偿。</li>
+            <li><strong>来源一：经营业务与融资</strong>。Berkshire 股票 = 公开持仓 + 全资私企（GEICO、BNSF 铁路、Berkshire Energy 等）+ <strong>保险浮存金杠杆</strong>：低成本负债把低 beta 敞口按比例放大，收益与波动同步放大，Sharpe 近似不变。</li>
+            <li><strong>来源二：13F 组合的构造缺陷</strong>。13F 只披露美国上市股票：不含现金、债券、衍生品与私有资产；Heinz 2013 年被私有化后从 13F 中消失，2015 年与 Kraft 合并后才重新出现；季度快照也漏掉季度内交易。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Berkshire: 16.74% / 22.30% / Sharpe 0.750; 13F portfolio: 12.03% / 16.25% / Sharpe 0.741. Nearly identical Sharpe ratios mean the extra return compensated for extra risk. Differences come from wholly-owned subsidiaries and insurance-float leverage (scales low-beta exposures, leaving Sharpe ~unchanged) and from 13F construction limits (no cash/bonds/derivatives/private assets; Heinz vanished after the 2013 buyout; quarterly snapshots miss intra-quarter trades).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>两者 Sharpe 几乎相等（0.750 vs 0.741）：杠杆放大的是同一单位的因子报酬。差异来自私企与浮存金融资，以及 13F 数据本身的缺陷。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 练习 ============ -->
+    <section id="ex" data-exgroup>
+      <h2 class="sec" data-short="练习">练习 <span class="badge">Exercises</span></h2>
+      <p class="lede">计算题为主，覆盖年化、Sharpe / Sortino、回撤与 beta 分解四个考点。</p>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Sharpe 比率与年化 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A fund has a monthly average excess return of <b>1.0%</b> with a monthly standard deviation of <b>4.0%</b>. (a) Compute the monthly Sharpe ratio. (b) Annualize the mean, the volatility, and the Sharpe ratio. (c) Another fund reports an annualized Sharpe of 0.9 on the same data window — is it necessarily better?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) 月度 Sharpe \(= 1.0\%/4.0\% = \mathbf{0.25}\)。</li>
+              <li>(b) 均值年化 \(= 1.0\%\times12 = 12\%\)；波动年化 \(= 4\%\times\sqrt{12} = 13.86\%\)；Sharpe 年化 \(= 0.25\times\sqrt{12} = \mathbf{0.866}\)（等价于 12%/13.86%）。</li>
+              <li>(c) 不一定。Sharpe 只衡量「单位总风险的报酬」，忽略了回撤形态、下行风险（Sortino）、因子敞口与杠杆；且不同窗口 / 频率年化不可直接比较。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) 0.25. (b) 12% mean, 13.86% vol, Sharpe 0.866 (= 0.25×√12). (c) Not necessarily — Sharpe ignores drawdown shape, downside risk, factor exposures and leverage.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>月度 0.25 → 年化 <strong>0.866</strong>。Sharpe 高 ≠ 策略全面更好。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Sortino：只看下行 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A hedge fund has an average monthly excess return of <b>0.8%</b>. The standard deviation of returns below a MAR of 0% (monthly) is <b>2.5%</b>, while its total monthly standard deviation is <b>3.5%</b>. Compute the monthly Sharpe and Sortino ratios using the excess-return mean with the total volatility, and comment on why a long/short fund might prefer Sortino.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>Sharpe \(= 0.8\%/3.5\% = \mathbf{0.229}\)。</li>
+              <li>Sortino \(= 0.8\%/2.5\% = \mathbf{0.32}\)。</li>
+              <li>多空 / 对冲策略的收益分布常常<strong>右偏</strong>（大赚小亏），总波动里包含了「向上的好波动」；Sortino 只惩罚低于 MAR 的下行波动，对这类策略是更公平的度量。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Sharpe = 0.229; Sortino = 0.32. Long/short returns are often right-skewed; total volatility counts "good" upside volatility as risk, which Sortino avoids.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>Sharpe <strong>0.229</strong>，Sortino <strong>0.32</strong>。右偏策略用 Sortino 更合理。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 回撤与 MDD <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A fund's NAV path is: 100 → 120 → 105 → 130 → 104 → 128. Compute the drawdown at each date after a peak and the maximum drawdown (MDD). Why do large drawdowns matter beyond the percentage itself?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>105 处：前高 120 → DD = (120−105)/120 = <strong>12.5%</strong>。</li>
+              <li>104 处：前高 130 → DD = (130−104)/130 = <strong>20%</strong> = MDD；128 处：前高 130 → DD = 1.54%。</li>
+              <li>大回撤的真实代价：<strong>投资者赎回</strong>（被迫在低点变现）、<strong>对手方收紧</strong>（主经纪商上调保证金、收回融资 → 强制去杠杆）、亏损后需要更大的涨幅才能回本（−20% 需要 +25%）。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>DDs: 12.5% at 105, 20% at 104 (the MDD), 1.54% at 128. Large drawdowns trigger redemptions, margin hikes and forced deleveraging, and require disproportionate gains to recover.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>MDD = <strong>20%</strong>。回撤的代价是赎回 + 保证金螺旋 + 回本不对称。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 杠杆对冲基金的 beta <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">An active mutual fund delivers gross returns \(r_t^{active} = 2\% + 1.2\, r_t^{index} + \varepsilon_t\). A hedge fund runs the same strategy as a long-short fund with <b>3 times leverage</b>: \(r_t^{HF} = 3\times(r_t^{active} - r_t^{index})\). What are the active fund's beta and the hedge fund's beta (with respect to the index)?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>beta 就是指数收益率前面的系数（截距项不影响 beta）。对冲基金的表达式展开后，指数项系数 = 3×(1.2−1)。</p></div>
+            <ol class="steps">
+              <li>主动基金 beta = <strong>1.2</strong>。</li>
+              <li>\( r^{HF} = 3\times(2\% + 1.2\,r^{index} + \varepsilon - r^{index}) = 6\% + 0.6\,r^{index} + 3\varepsilon \) → 对冲基金 beta = <strong>0.6</strong>。</li>
+              <li>含义：多空 + 杠杆把市场敞口压到 0.6，但把特质风险放大 3 倍——杠杆不改变策略的「单位风险报酬」，只改变规模。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Active fund beta = <b>1.2</b>. Expanding: \(r^{HF} = 6\% + 0.6\,r^{index} + 3\varepsilon\) → hedge fund beta = <b>0.6</b>. Leverage scales the strategy without changing reward per unit risk.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>主动基金 beta = <strong>1.2</strong>；对冲基金 beta = <strong>0.6</strong>（= 3×0.2）。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 巴菲特的杠杆为什么「廉价」？ <span class="kbd">真题型</span><span class="kbd">HW2</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">List the four sources of Buffett's leverage and explain why the insurance float is cheaper than ordinary debt. How does leverage reconcile Berkshire's 23.5% volatility with its public-stock portfolio's 16.2%?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>杠杆来源四类：AAA 债、递延税、保险浮存金、卖出衍生品。浮存金的特殊性在于「先收钱、后赔付」的负成本负债。</p></div>
+            <ol class="steps">
+              <li>四来源：<strong>① AAA 级债务；② 递延所得税负债；③ 保险浮存金（平均占负债 36%）；④ 卖出期权收权利金（无保证金要求）</strong>。</li>
+              <li>浮存金 = 保费先收、理赔后付：只要承保业务不亏损，这笔钱<strong>成本低于无风险利率、极端时甚至是负成本</strong>——相当于别人付钱给他用杠杆。</li>
+              <li>波动率换算：16.2% × 约 1.45 倍 ≈ 23.5%，与 1.7 倍的总资产 / 权益杠杆（扣现金后）一致——杠杆把同一份股票组合的风险与收益同步放大。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Leverage sources: AAA debt, deferred taxes, insurance float (36% of liabilities on average), and derivatives premia. Float is collected before claims are paid, so its cost is below the risk-free rate (sometimes negative). The 16.2% portfolio volatility scaled by Berkshire's ~1.7x leverage reconciles the 23.5% stock volatility.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>浮存金 = 负成本杠杆；23.5% ≈ 16.2% × 杠杆倍数，风险收益被同步放大。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> alpha 为什么越控制越小？ <span class="kbd">真题型</span><span class="kbd">HW2</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">In HW2, Berkshire's annualized alpha falls from 13.4% (market model) to 11.6% (FF3) to 5.2% (FF3 + BAB + QMJ), becoming insignificant. Explain mechanically why adding factors reduces alpha, and interpret the economic meaning of the final 5.2%.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li><strong>机制</strong>：原模型把 Berkshire 的价值 / 质量 / 低波敞口产生的收益都算进了截距 alpha；每加入一个因子，就把对应敞口的平均报酬从 alpha 中「搬走」一部分，alpha 自然下降。</li>
+              <li><strong>解读</strong>：5.2% 且不显著（t = 1.49，p = 0.136）意味着——控制了规模、价值、低波、质量之后，<strong>没有统计证据</strong>证明巴菲特还有独立的选股能力；他的业绩「主要是系统性敞口 + 廉价杠杆」。</li>
+              <li><strong>方法论教训</strong>：评价任何基金经理，都必须先问「他的收益是 alpha 还是已知因子的 beta」。（巴菲特可能确有微小真实 alpha，但样本内无法与运气区分。）</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Adding factors moves the average payoffs of Berkshire's style exposures out of the intercept and into factor loadings; alpha shrinks mechanically. The insignificant 5.2% means no statistical evidence of stock-picking skill beyond systematic value/quality/low-beta exposures with cheap leverage.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>因子把「被误认为 alpha 的 beta」逐层剥离；最终 5.2% 不显著 → 业绩可被系统性敞口 + 杠杆解释。</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="terms">
+      <h2 class="sec" data-short="术语对照">关键术语对照 <span class="badge">Key Terms</span></h2>
+      <div class="pill-list">
+        <span>Mutual fund 共同基金</span><span>Hedge fund 对冲基金</span><span>Accredited investor 合格投资者</span><span>Incentive fee 激励费</span>
+        <span>Geometric / arithmetic average 几何 / 算术平均</span><span>Volatility drag 波动拖累</span><span>Annualizing 年化</span>
+        <span>Alpha / Beta 超额收益 / 市场敏感度</span><span>Idiosyncratic risk 特质风险</span><span>Three-factor model 三因子模型</span>
+        <span>Sharpe ratio 夏普比率</span><span>Sortino ratio 索提诺比率</span><span>Downside deviation 下行偏离</span>
+        <span>Drawdown (DD) 回撤</span><span>Maximum drawdown (MDD) 最大回撤</span><span>Market impact cost 市场冲击成本</span>
+        <span>Factor risk premium 因子风险溢价</span><span>Value / size / momentum factor 价值 / 规模 / 动量因子</span><span>Anomaly 异象</span>
+        <span>Insurance float 保险浮存金</span><span>Quality minus junk (QMJ) 质量因子</span><span>Betting against beta (BAB) 低波因子</span>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 前往下一部分</div>
+        <p>最后一章课件进入衍生品市场：远期与期货的定价与套利、保证金制度、期权价值与盈亏图，以及原油宝穿仓案例。</p>
+        <p><a href="part14-derivatives.html">前往 Part 14 衍生品市场 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 13 业绩评估 · 内容依据 Chapter 8 课件与 Assignment 2 (Buffett's Alpha) 整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

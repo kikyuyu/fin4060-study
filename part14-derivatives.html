@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 14 衍生品市场 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261027c">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261212a"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part14" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 9 Derivative Securities Markets · 1 / 2 + Case</div>
+      <h1>Part 14 衍生品市场</h1>
+      <p>衍生品是<strong> payoff 依附于另一基础资产的证券</strong>，两大用途是<strong>投机（speculation）</strong>与<strong>套保（hedging）</strong>。本部分的主线是：远期与期货的差别（标准化、保证金、逐日盯市）→ 远期价格的<strong>无套利推导</strong> \(F = S_t e^{r(T-t)}\) → 保证金的运作 → 期权的内在价值 / 时间价值与六因素方向表 → 原油宝穿仓案例。期末考试在此章的计算与选择题密度最高。</p>
+      <div class="tags">
+        <span>Forward vs Futures</span><span>实物 / 现金交割</span><span>Marking to Market</span><span>Initial / Maintenance Margin</span><span>Open Interest</span><span>无套利远期定价</span><span>Call / Put</span><span>ITM / OTM / ATM</span><span>Time Value</span><span>原油宝</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ 1. 远期与期货 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 远期与期货">1. 远期与期货：一对表亲 <span class="badge">Forwards &amp; Futures</span></h2>
+      <div class="lec-meta"><span>Chapter 9 Derivative Securities Markets 1 · slides 2–6</span><span>Final Exam Q2 / Q5 / 计算题 3 题型</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ 三个基础概念</div>
+        <ul>
+          <li><strong>Spot contract 现货合约</strong>：立即交换资产与资金的协议；</li>
+          <li><strong>Forward contract 远期合约</strong>：<span class="en">a non-standardized agreement to buy or sell an asset in the future, with the terms set when the contract is created</span> —— 定制条款、<strong>OTC 场外</strong>交易、有<strong>交易对手信用风险</strong>；</li>
+          <li><strong>Futures contract 期货合约</strong>：远期的<strong>标准化、交易所交易</strong>版本，要求<strong>保证金</strong>并实行<strong>逐日盯市（daily marking to market）</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 对比表（必背）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th></th><th>Forward 远期</th><th>Futures 期货</th></tr></thead>
+          <tbody>
+            <tr><td>条款</td><td>非标准化、定制</td><td>标准化</td></tr>
+            <tr><td>交易场所</td><td>OTC 场外</td><td>交易所</td></tr>
+            <tr><td>信用风险</td><td>高（对手方风险）</td><td>低（保证金 + 清算所）</td></tr>
+            <tr><td>盈亏结算</td><td>到期一次结清</td><td>每日盯市结清</td></tr>
+            <tr><td>流动性</td><td>差（难以转让）</td><td>好（平仓即可退出）</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 期货合约规格包含什么？</div>
+        <p>标的资产、合约规模（contract size）、交割安排、交割月份、报价方式、持仓限额（position limit）。两个例子：</p>
+        <div class="grid2">
+          <div>
+            <p><strong>CBOT 玉米期货</strong>：5,000 蒲式耳/手；报价 美分/蒲式耳；最小变动 1/4 美分 → 每手 <strong>$12.50</strong>；日涨跌幅限制 ±12 美分（$600/手）；合约月份 12/3/5/7/9 月。</p>
+          </div>
+          <div>
+            <p><strong>上期所螺纹钢 RB</strong>：10 吨/手；最小变动 1 元/吨；日涨跌幅 ±5%（对上一交易日结算价）；实物交割；交易保证金 <strong>合约价值的 12%</strong>；含夜盘 21:00–23:00。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="1.1 交割">1.1 交割方式：实物 vs 现金 <span class="eninline">Delivery</span></h3>
+      <ul>
+        <li><strong>实物交割（physical delivery）</strong>：商品期货（原油、黄金、大豆、螺纹钢）。卖方在指定交割仓库按合约规定的质量数量交付实物，买方支付全额货款；</li>
+        <li><strong>现金交割（cash settlement）</strong>：到期按<strong>最后结算价</strong>计算双方盈亏，现金了结，不转移实物——适用于<strong>股指期货、欧洲美元</strong>等无法或不宜交割实物的品种。</li>
+      </ul>
+
+      <div class="box note">
+        <div class="box-title">▸ 中美期货市场对比（课堂表格）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>维度</th><th>中国期货市场</th><th>美国期货市场</th></tr></thead>
+          <tbody>
+            <tr><td>合约规模</td><td>普遍较小（降低企业参与门槛）</td><td>普遍较大（面向机构、跨国贸易商）</td></tr>
+            <tr><td>品种结构</td><td>商品期货主导（黑色系、特色农产品），金融期货较少</td><td>金融期货（股指、利率、外汇）交易量主导</td></tr>
+            <tr><td>交割安排</td><td>极精细的品牌 / 地区升贴水体系</td><td>更标准化，交割地点全球化</td></tr>
+            <tr><td>主力合约月份</td><td>特色 <strong>「1-5-9」轮转</strong>（1/5/9 月）</td><td>最近月或季度月（3/6/9/12）</td></tr>
+            <tr><td>参与者</td><td>散户比例较高，机构（产业客户）渐增</td><td>机构投资者主导</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">美国：CME Group（CME 股指外汇利率 / CBOT 农产品与美债 / COMEX 金属 / NYMEX 能源）、ICE。中国：上期所 SHFE（金属能源化工）、大商所 DCE（全球农产品最大）、郑商所 CZCE（软商品特色）、中金所 CFFEX（唯一金融期货）、能源中心 INE（国际化试验田）。</p>
+      </div>
+
+      <h3 class="sub" data-short="1.2 平仓">1.2 为什么大多数合约提前平仓？ <span class="eninline">Closing Out</span></h3>
+      <ul>
+        <li><strong>平仓（close out / offset）</strong>：做一笔方向相反、数量相同的交易了结头寸。多头（long）在标的上涨时盈利、空头（short）在下跌时盈利；</li>
+        <li><strong>套保者</strong>：目的是锁定未来成本 / 售价，现货风险解除后期货头寸就没有保留的必要（例：建筑商买螺纹钢期货锁定 6 个月后的成本，现货采购完成后立即平仓，而不是真去提 10 吨钢筋）；</li>
+        <li><strong>投机者</strong>：赚合约本身的价格差，没有能力也不想接实物（家里放不下几吨铜）；</li>
+        <li>若坚持实物交割：到期必须支付<strong>合约全额货款</strong>（不只是保证金）并承担提货、仓储、运输成本。</li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 2. 保证金 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 保证金制度">2. 保证金制度：逐日盯市 <span class="badge">Margins</span></h2>
+      <div class="lec-meta"><span>Chapter 9 Derivative Securities Markets 1 · slides 25–31</span><span>Final Exam 计算题 2（15 分）</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ 三个关键词</div>
+        <ul>
+          <li><strong>Initial margin 初始保证金</strong>：开仓时按合约价值一定比例存入的<strong>履约押金</strong>；</li>
+          <li><strong>Maintenance margin 维持保证金</strong>：持仓期间保证金账户的<strong>下限</strong>；</li>
+          <li><strong>Margin call 追加保证金</strong>：逐日盯市后账户跌破维持线 → 必须补足到<strong>初始保证金</strong>水平，否则<strong>强制平仓</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 保证金不只是押金</div>
+        <ul>
+          <li><strong>信用增强</strong>：期货交易是匿名信用交易，保证金为履约提供信用基础；</li>
+          <li><strong>风险缓冲</strong>：吸收期货价格的每日波动；</li>
+          <li><strong>杠杆来源</strong>：用少量资金控制大得多的合约价值。</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 1</span> 黄金期货保证金账户的逐日运作（课件完整表格）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">An investor takes a long position in two December gold futures on June 1. Contract size 100 oz; futures price $800/oz; initial margin $4,000 per contract ($8,000 total); maintenance margin $3,000 per contract ($6,000 total). Track the margin account as prices move.</p></div>
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>每 $1 的价格变动 × 100 oz × 2 手 = <strong>$200</strong> 的日盈亏。账户余额 = 前一余额 + 日盈亏；跌破 $6,000 就触发 margin call，补足到初始 $8,000。</p></div>
+          <ol class="steps">
+            <li>6/1 价 794.00：日亏 −6×200 = <strong>−1,200</strong>，累计 −1,200，余额 8,000−1,200 = <strong>6,800</strong>，无追缴。</li>
+            <li>6/2 价 792.20：−360 → 余额 6,440；6/3 价 796.40：+840 → 余额 7,280；6/4：−440 → 6,840；6/5：−160 → 6,680；6/8：−520 → <strong>6,160</strong>。</li>
+            <li>6/9 价 786.60：−840 → 余额 <strong>5,320 &lt; 6,000</strong> → <strong>Margin call 2,680</strong>（补足回 8,000）。</li>
+            <li>6/10 价 787.20：+120 → 8,120；6/11 价 783.60：−720 → 7,400；6/12 价 785.40：+360 → 7,760；6/15 价 774.00：−2,280 → <strong>5,480 &lt; 6,000</strong> → 再追缴 2,520。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Each $1 move = $200 for two contracts. Balances: 6,800 → 6,440 → 7,280 → 6,840 → 6,680 → 6,160 → 5,320 <b>(margin call $2,680)</b> → 8,120 → 7,400 → 7,760 → 5,480 <b>(margin call $2,520)</b>. Margin calls restore the account to the <b>initial</b> margin ($8,000), not just above maintenance.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>6/9 与 6/15 两次跌破 6,000，分别追缴 <strong>$2,680 / $2,520</strong>，补到初始保证金 8,000（注意：不是只补到维持线）。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div data-fig="marginPath" data-cap="期末真题（2025）保证金账户路径：入场 $10,000，6/15 余额 4,800 跌破维持线 5,000，触发 margin call 补 5,200。" data-src="Final Exam 2025 计算题 2（参数见 Part 15）"></div>
+
+      <h3 class="sub" data-short="2.1 持仓量">2.1 Open Interest 未平仓合约量 <span class="eninline">≠ Trading Volume</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ 定义与四格表</div>
+        <p><span class="en">Open interest is the total number of derivative contracts (futures and options) that have not been settled.</span> 与成交量不同，OI 是<strong>存量</strong>、没有方向性；大额 OI 表示合约活跃、流动性好。每一笔成交对 OI 的影响看双方是开新仓还是平旧仓：</p>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>买方</th><th>卖方</th><th>Open Interest</th><th>解释</th></tr></thead>
+          <tbody>
+            <tr><td>开新仓</td><td>开新仓</td><td class="hl-cell"><strong>增加</strong></td><td>新多 + 新空成交，创造新合约，市场总敞口上升</td></tr>
+            <tr><td>平旧仓</td><td>平旧仓</td><td><strong>减少</strong></td><td>原多 + 原空互相了结，总敞口下降</td></tr>
+            <tr><td>开新仓</td><td>平旧仓</td><td><strong>不变</strong></td><td>新多接盘欲退出的老空，头寸转移、总敞口不变</td></tr>
+            <tr><td>平旧仓</td><td>开新仓</td><td><strong>不变</strong></td><td>新空接盘欲退出的老多，同样是头寸转移</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">（成交本身使 trading volume 每次都 +1。）</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 3. 远期定价 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. 远期价格的无套利推导">3. 远期价格的无套利推导 <span class="badge">No-Arbitrage Pricing</span></h2>
+      <div class="lec-meta"><span>Chapter 9 Derivative Securities Markets 1 · slides 35–55</span><span>Final Exam Q5 / 计算题 3 题型</span></div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 先约定：连续复利</div>
+        <div class="formula">
+          \[ A \xrightarrow{\;T\text{ 年后}\;} A e^{rT} \qquad\qquad T\text{ 年后收到的 } A \xrightarrow{\;\text{折现}\;} A e^{-rT} \]
+          <div class="fnote">期货 / 期权定价统一用<strong>连续复利</strong>：r = 连续复利无风险利率，T = 期限（年）。</div>
+        </div>
+      </div>
+
+      <div class="box theory">
+        <div class="box-title">▸ 假设与记号</div>
+        <p>标的为<strong>投资资产</strong>、无交易成本、可按同一无风险利率借贷、无套利机会。\(S_t\) = 现价；\(S_T\) = 到期价；\(F\) = 远期价格（今天确定）；\(T-t\) = 合约期限。</p>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 无套利推导（零成本组合的两条路径）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Action</th><th>Cash flow at t</th><th>Cash flow at T</th></tr></thead>
+          <tbody>
+            <tr><td>Buy 1 unit of asset（买入标的）</td><td>\(-S_t\)</td><td>\(+S_T\)</td></tr>
+            <tr><td>Short (write) 1 forward（卖出远期）</td><td>0</td><td>\(F - S_T\)</td></tr>
+            <tr><td>Borrow \(S_t\) at r（借入现金）</td><td>\(+S_t\)</td><td>\(-S_t e^{r(T-t)}\)</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>0</strong></td><td>\(S_T + F - S_T - S_t e^{r(T-t)} = \mathbf{0}\)</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="formula">
+          \[ \boxed{F = S_t\, e^{r(T-t)}} \]
+          <div class="fnote">「买入标的 + 卖出远期 + 借钱」今天的净现金流为 0，到期现金流必须也为 0（否则白拿钱）——远期价格只能等于标的现价的「无风险终值」。</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 2</span> 远期被高估：套利组合与利润</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A forward contract on a non-dividend stock matures in 6 months. \(S_t = \$50\), \(r = 10\%\) p.a. (continuous). The theoretical forward price is \(F = 50e^{0.1\times0.5} = 52.56\). Suppose the market price of the forward is \(F^{*} = 55.56\) (over-valued). Construct the arbitrage and compute the profit.</p></div>
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>市场价 55.56 &gt; 理论价 52.56 → <strong>远期被高估 → 卖远期、买标的、借钱</strong>，今天零成本，到期锁定无风险利润。</p></div>
+          <ol class="steps">
+            <li>判断：\(F^{*}=55.56 &gt; S_t e^{r(T-t)} = 52.56\) → over-valued。</li>
+            <li>组合（今天净现金流 0）：买入 1 股（−50）；卖出 1 份远期（0）；借入 $50（+50）。</li>
+            <li>到期现金流：卖出股票交割远期收 55.56；偿还借款 \(50e^{0.05} = 52.56\)；净赚 \(55.56 - 52.56 = \mathbf{\$3.00}\)。</li>
+            <li>与 \(S_T\) 无关：若 \(S_T = 60\)，股票值 60 + 远期结算收 55.56 − 还 52.56 = +3.00；若 \(S_T = 45\)，45 + (55.56−45) − 52.56 = +3.00。<strong>无论到期股价如何，利润恒为 3.00</strong>。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Short the forward, buy the stock, borrow $50. At T: receive \(F^{*}=55.56\) for the stock and repay \(50e^{0.05}=52.56\). Riskless profit = <b>$3.00</b>, independent of \(S_T\).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>利润 = \(F^{*} - S_t e^{r(T-t)} = 55.56 - 52.56 = \)<strong> $3.00</strong>，与到期股价无关。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 3</span> 远期被低估：方向完全反过来</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Same contract, but the market price of the forward is now \(F^{*} = 50.56\) (under-valued vs the true value 52.56). Construct the arbitrage.</p></div>
+          <ol class="steps">
+            <li>判断：\(F^{*}=50.56 &lt; 52.56\) → under-valued → <strong>买远期、卖空标的、把卖空所得按 r 投资</strong>。</li>
+            <li>组合（今天净现金流 0）：卖空 1 股（+50）；买入 1 份远期（0）；把 50 按 10% 投资（−50）。</li>
+            <li>到期现金流：投资收回 \(50e^{0.05}=52.56\)；按 50.56 买入股票还券 → 净赚 \(52.56-50.56 = \mathbf{\$2.00}\)。同样与 \(S_T\) 无关。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Long the forward, short the stock, invest the $50 proceeds. At T: the investment grows to 52.56, and the stock is bought back at \(F^{*}=50.56\) via the forward. Riskless profit = <b>$2.00</b>, independent of \(S_T\).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>利润 = \(S_t e^{r(T-t)} - F^{*} = 52.56-50.56 = \)<strong> $2.00</strong>。高估卖远期、低估买远期，<strong>永远站在「买便宜、卖贵」的一边</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 套利判定的统一公式</div>
+        <p>比较市场价 \(F^{*}\) 与理论价 \(S_t e^{r(T-t)}\)：</p>
+        <ul>
+          <li>\(F^{*} &gt; S_t e^{r(T-t)}\)（高估）→ <strong>Short forward + Long asset + Borrow</strong>，利润 = \(F^{*} - S_t e^{r(T-t)}\)；</li>
+          <li>\(F^{*} &lt; S_t e^{r(T-t)}\)（低估）→ <strong>Long forward + Short asset + Lend (invest)</strong>，利润 = \(S_t e^{r(T-t)} - F^{*}\)。</li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 4. 期权 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 期权">4. 期权：权利而非义务 <span class="badge">Options</span></h2>
+      <div class="lec-meta"><span>Chapter 9 Derivative Securities Markets 2 · slides 3–42</span><span>Final Exam Q1 / Q4 / Q5 / Mock Final Q1–Q3 题型</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">An option is a contract that gives the holder the right, but not the obligation, to buy or sell the underlying asset at a specified price within a specified period of time.</span></p>
+        <ul>
+          <li><strong>Call 看涨期权</strong>：按行权价 <strong>买入</strong>标的的权利；<strong>Put 看跌期权</strong>：按行权价 <strong>卖出</strong>标的的权利；</li>
+          <li><strong>American 美式</strong>：到期前<strong>任何时间</strong>可行权（美国交易的主流）；<strong>European 欧式</strong>：仅到期日可行权；</li>
+          <li>交易所期权标的：股票（<strong>中国没有个股期权</strong>）、股指、外汇、期货。</li>
+        </ul>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 内在价值与价内 / 价外</div>
+        <div class="formula">
+          \[ \text{Call: } \max(S - X,\, 0) \qquad\qquad \text{Put: } \max(X - S,\, 0) \]
+          <div class="fnote">S = 标的价格，X = 行权价（strike）。<strong>ITM 价内</strong>：立即行权有正现金流（call: S&gt;X；put: X&gt;S）；<strong>OTM 价外</strong>为负；<strong>ATM 平价</strong>为零。</div>
+        </div>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 期权价值 = 内在价值 + 时间价值</div>
+        <p><span class="en">Time value = option's price − its intrinsic value.</span> 对价内的美式期权，<strong>持有等待往往优于立即行权</strong>——剩下的时间里标的可能涨得更多，而且行权价资金还有利息。到期日时间价值归零。</p>
+      </div>
+
+      <div class="grid2">
+        <div data-fig="callPayoff" data-cap="看涨期权到期盈亏：买方最大亏损 −C，卖方最大盈利 +C，盈亏平衡 = X + C。" data-src="Chapter 9 Option, slide 11"></div>
+        <div data-fig="putPayoff" data-cap="看跌期权到期盈亏：买方在下跌中获利、最大亏损 −P，盈亏平衡 = X − P。" data-src="Chapter 9 Option, slide 14"></div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 4</span> 期权到期价值与利润（课件两个例子合并）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">(a) An investor buys a call with X = $405 for C = $17.65. At expiration \(S_T = \$425\). Compute the option value and profit. (b) An investor buys a put with X = $405 for P = $20.00. At expiration \(S_T = \$380\). Compute the option value and profit.</p></div>
+          <ol class="steps">
+            <li>(a) Call 到期价值 \(= \max(425-405, 0) = \mathbf{\$20}\)；利润 \(= 20 - 17.65 = \mathbf{+\$2.35}\)。</li>
+            <li>(b) Put 到期价值 \(= \max(405-380, 0) = \mathbf{\$25}\)；利润 \(= 25 - 20 = \mathbf{+\$5}\)。</li>
+            <li>到期日<strong>只看内在价值</strong>，时间价值已归零。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) Call value = $20, profit = $2.35. (b) Put value = $25, profit = $5.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>Call：价值 $20、赚 $2.35；Put：价值 $25、赚 $5。利润 = 到期价值 − 期权费。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 5</span> 从期权报价读内在价值与时间价值（AMR）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">AMR stock price $8.79. May 6.00 call last 3.30 (contracts = 100 shares); May 6.00 put last 0.45. Compute intrinsic values and time values.</p></div>
+          <ol class="steps">
+            <li>May 6.00 call：市价 3.30 × 100 = $330；内在价值 = (8.79 − 6.00) × 100 = <strong>$279</strong>；时间价值 = 330 − 279 = <strong>$51</strong>。</li>
+            <li>May 6.00 put：(X − S) = 6.00 − 8.79 &lt; 0 → 内在价值 <strong>$0</strong>（价外）；整份 0.45 × 100 = $45 全部是<strong>时间价值</strong>。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Call: intrinsic $279, time value $51. Put: intrinsic $0, the whole $45 is time value.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>Call 时间价值 $51；价外 Put 的全部价格都是时间价值。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="4.1 六因素方向表">4.1 哪些因素推动期权价格？ <span class="eninline">方向表必背</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Variable 变量</th><th>c 欧式看涨</th><th>p 欧式看跌</th><th>C 美式看涨</th><th>P 美式看跌</th></tr></thead>
+        <tbody>
+          <tr><td>S 标的价格 ↑</td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+          <tr><td>X 行权价 ↑</td><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+          <tr><td>T−t 到期时间 ↑</td><td>?</td><td>?</td><td><strong>+</strong></td><td><strong>+</strong></td></tr>
+          <tr><td>σ 波动率 ↑</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+          <tr><td>r 无风险利率 ↑</td><td>+</td><td>−</td><td>+</td><td>−</td></tr>
+          <tr><td>Dividend 股息 ↑</td><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 逐条直觉</div>
+        <ul>
+          <li><strong>S / X</strong>：call 是「低价买」的权利（S↑好、X↑差），put 反之；</li>
+          <li><strong>期限</strong>：美式期权期限越长 = 行权机会集严格扩大 → 严格更值钱（+）；欧式<strong>通常</strong>更值钱但有反例（六周后巨额分红 → 短寿命 put 可能更贵）；</li>
+          <li><strong>波动率</strong>：期权买方「上不封顶、下不追保」——波动越大两端越有利 → <strong>所有期权都 +</strong>；</li>
+          <li><strong>利率</strong>：行权价是 future 现金流，利率影响其现值：r↑ → call↑、put↓；</li>
+          <li><strong>股息</strong>：除息日股价下跳 → call↓、put↑。</li>
+        </ul>
+      </div>
+      <div class="box key">
+        <div class="box-title">▸ 永远不会提前行权的期权</div>
+        <p><strong>不分红股票上的美式看涨期权</strong>（American call on non-dividend-paying stock）never exercised early——活着的 call 价值严格大于立即行权所得 \(S-X\)（行权放弃了行权价的时间价值）。这是期末选择题的固定考点。分红会改变结论：巨额除息前提前行权 call 可能最优。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 5. 原油宝 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 案例：原油宝">5. 案例：中国银行「原油宝」与负油价 <span class="badge">Case Study</span></h2>
+      <div class="lec-meta"><span>Chapter 9 Derivative Securities Markets Case · 2026/12/7</span></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 产品结构</div>
+        <p>2018 年 1 月中行推出「原油宝」：挂钩 <strong>WTI 原油期货</strong>、与油价涨跌同步的个人交易产品。结构上中行是国内多空双方的<strong>交易对手</strong>（轧差后把净头寸风险转移到国际市场，自己在 CME 对冲）。<strong>散户 22:00 停止交易</strong>，而 CME 交易到北京时间凌晨 2:30——时间差埋下了致命的错位。</p>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 2020 年 4 月：负油价之夜</div>
+        <ol>
+          <li>疫情冲击 + 沙特俄罗斯减产协议破裂（价格战）→ 油价持续暴跌；4/3 CME 修改系统代码，<strong>允许负价格</strong>；</li>
+          <li>4/20 晚 WTI 5 月合约开盘 $17.85，多头（含中行自己）以为「价格地板是 0」——<strong>致命误解</strong>；</li>
+          <li>4/21 凌晨 1:30–2:30 价格自由落体跌破 $0，CME 公布 5 月合约官方结算价 <strong>−$37.63 / 桶</strong>；</li>
+          <li>流动性真空：无人愿意接货，多头必须<strong>倒贴钱</strong>请空头接手合约。</li>
+        </ol>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 6</span> 穿仓（Negative Balance）算给你看</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Take a long position in one crude-oil contract at $20/barrel; one contract = 1,000 barrels; initial margin 10% = $2,000. At the end of the day the settlement price is −$37.63/barrel. Compute the loss and the amount owed to the broker.</p></div>
+          <ol class="steps">
+            <li>盈亏 \(= (-37.63 - 20)\times1{,}000 = \mathbf{-\$57{,}630}\)。</li>
+            <li>保证金只有 $2,000 → 穿仓：亏完本金还欠 <strong>$57,630 − $2,000 = $55,630</strong>（欠中行）。</li>
+            <li>穿仓三要素：<strong>杠杆 + 方向错误 + 负价格</strong>。普通商品跌 100% 最多亏光本金；负价格让亏损可以超过本金。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>P&amp;L = (−37.63 − 20) × 1,000 = <b>−$57,630</b>; the client owes the broker <b>$55,630</b> after the $2,000 margin is wiped out — a negative-balance liquidation (穿仓).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>亏损 <strong>$57,630</strong>，穿仓欠款 <strong>$55,630</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 结果与反思</div>
+        <ul>
+          <li>投资者损失超过 <strong>70 亿元</strong>；中行被罚款约 <strong>5,050 万元</strong>；</li>
+          <li>问题清单：误导性营销（把高风险产品当「练手」品种）、产品设计缺陷（交易时间与标的市场错位）、适当性管理缺失（风险测评形同虚设）、信息披露不足、强平机制失灵；</li>
+          <li>同类案例：<strong>1995 年 327 国债期货事件</strong>、<strong>2004 年中航油（CAO）危机</strong>、<strong>2022 年青山控股伦镍事件</strong>——衍生品 + 杠杆 + 极端行情的组合一再重演。</li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 练习 ============ -->
+    <section id="ex" data-exgroup>
+      <h2 class="sec" data-short="练习">练习 <span class="badge">Exercises</span></h2>
+      <p class="lede">带 <span class="kbd mock">Mock Final</span> 标签的是期末模拟卷真题；完整版期末真题见 Part 15。</p>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 持仓量与成交量 <span class="kbd mock">Mock Final</span><span class="kbd">真题型</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">On the floor of a futures exchange, one futures contract is traded where one party is opening a new position and the counterparty is closing an existing position. What are the resultant changes in the daily <b>open interest</b> and the <b>trading volume</b> respectively?
+          <br>A) Decreased by one, Unchanged&nbsp;&nbsp;B) Unchanged, Increased by one&nbsp;&nbsp;C) Unchanged, Unchanged&nbsp;&nbsp;D) Increased by one, Increased by one&nbsp;&nbsp;E) Decreased by one, Increased by one</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>对应四格表第三行「新买家开新仓 + 老空头平旧仓」：新多接盘老空，未平仓合约只是换了持有人 → <strong>OI 不变</strong>；这笔本身是一笔成交 → 成交量 +1。</p></div>
+            <ol class="steps">
+              <li>Open interest 不变；Trading volume +1 → 答案 <strong>B</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>The contract is transferred from an existing short to a new long: open interest is <b>unchanged</b>, volume increases by one. Answer <b>B</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B</strong>。OI 是存量（换手不变），成交量是流量（每笔 +1）。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 期货价被低估的套利 <span class="kbd mock">Mock Final</span><span class="kbd">真题型</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">The spot price of an investment asset that provides no income is <b>$30</b> and the risk-free rate for all maturities (continuous compounding) is <b>10%</b>. If the <b>three-year</b> futures price is quoted as <b>$35</b>, which of the following strategies will guarantee arbitrage profit?
+          <br>A) Short futures, long the underlying asset, and borrow&nbsp;&nbsp;B) Short futures, long the underlying asset, and invest&nbsp;&nbsp;C) Long futures, long the underlying asset, and borrow&nbsp;&nbsp;D) Long futures, short the underlying asset, and borrow&nbsp;&nbsp;E) Long futures, short the underlying asset, and invest</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>理论远期价 \(F = 30e^{0.1\times3} = 30e^{0.3} \approx 40.50\)。市价 35 &lt; 40.50 → <strong>期货被低估 → 买期货、卖空标的、把所得投资</strong>。</p></div>
+            <ol class="steps">
+              <li>\(30e^{0.3} = 40.496 \approx \$40.50\)。</li>
+              <li>35 &lt; 40.50 → 低估 → Long futures + Short the underlying + Invest（按 10% 贷出）→ 到期利润 \(40.50 - 35 = \mathbf{\$5.50}\)。</li>
+              <li>答案 <strong>E</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>True value = \(30e^{0.3}\approx40.50 &gt; 35\): the futures is under-priced. Long futures, short the asset, invest the proceeds. Answer <b>E</b>; locked-in profit ≈ $5.50.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>E</strong>。先算理论价再判方向。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 卖出看跌期权的盈亏 <span class="kbd mock">Mock Final</span><span class="kbd">真题型</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A speculator may write a put option on stock with an exercise price of $15 and earn a $3 premium only if he thought:
+          <br>A) the stock price would rise above $18 or fall below $12&nbsp;&nbsp;B) the stock price would stay above $15&nbsp;&nbsp;C) the stock price would fall below $18&nbsp;&nbsp;D) the stock price would stay above $12&nbsp;&nbsp;E) the stock volatility would increase</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>卖出 put 的最大利润 = 权利金 $3（股价 ≥ X 时买方弃权）。<strong>不亏钱的底线</strong>是到期股价 ≥ X − premium = 15 − 3 = $12；跌破 12 才开始真亏。「earn the premium」要保住全部权利金，就需要股价待在 12 以上。</p></div>
+            <ol class="steps">
+              <li>盈亏平衡价 = 15 − 3 = $12；S_T ≥ 12 → put 到期最多值 3（被行权也亏不掉权利金），S_T ≥ 15 → 全部权利金落袋。</li>
+              <li>「earn a $3 premium」成立的区间 = 股价保持在 $12 以上 → 答案 <strong>D</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>A put writer keeps the full $3 premium whenever the stock stays above the breakeven \(X - \text{premium} = \$12\). Answer <b>D</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D）stay above $12</strong>。卖 put 的底线 = X − 权利金。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 远期高估套利的完整现金流表 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A non-dividend stock trades at <b>S_t = $40</b>; the continuously compounded risk-free rate is <b>8%</b>; a 1-year forward is quoted at <b>F* = $45.00</b>. (a) Compute the no-arbitrage forward price. (b) Is the quoted forward over-valued or under-valued? (c) Construct the arbitrage portfolio with cash flows at t and T, and compute the riskless profit.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) \(F = 40e^{0.08} = 40\times1.08329 = \mathbf{\$43.33}\)。</li>
+              <li>(b) \(F^{*}=45.00 &gt; 43.33\) → <strong>over-valued</strong>。</li>
+              <li>(c) 组合：买入 1 股（t: −40）；卖出远期（t: 0）；借入 $40（t: +40）→ t 合计 0。到期 T：股票按远期价交割收 45.00；偿还借款 \(40e^{0.08}=43.33\)；净得 \(45.00-43.33 = \mathbf{\$1.67}\)，与 \(S_T\) 无关。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) \(40e^{0.08}\approx\$43.33\). (b) Over-valued. (c) Buy the stock, short the forward, borrow $40: net cash flow 0 today; at T receive 45.00 and repay 43.33 → riskless profit <b>$1.67</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>理论价 <strong>$43.33</strong>，期货高估，套利利润 = <strong>$1.67</strong>（45.00 − 43.33）。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 螺纹钢保证金与交割义务 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">SHFE rebar futures: 10 tons/lot, trading margin 12% of contract value, daily price limit ±5%. (a) You go long 1 lot at 3,800 RMB/ton. How much initial margin do you post? (b) Next day the settlement price falls 5% to 3,610. What is your margin-account balance, assuming no margin call yet? (c) If you hold to delivery at 3,800, how much cash must you pay and what do you receive?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) 合约价值 = 3,800 × 10 = 38,000 → 初始保证金 = 38,000 × 12% = <strong>RMB 4,560</strong>。</li>
+              <li>(b) 日亏 = (3,610 − 3,800) × 10 = −1,900 → 余额 = 4,560 − 1,900 = <strong>RMB 2,660</strong>。</li>
+              <li>(c) 实物交割须支付<strong>全额货款</strong> 38,000 RMB（不是只补保证金），然后从指定交割仓库提 10 吨螺纹钢，并承担仓储与运输费用。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) 4,560 RMB. (b) 2,660 RMB. (c) Pay the full 38,000 RMB and take delivery of 10 tons (plus storage and transport costs).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>保证金 <strong>4,560</strong>；跌 5% 后余额 <strong>2,660</strong>；交割要付全额 <strong>38,000</strong>。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 期权报价与内在 / 时间价值 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">XYZ trades at $52.00. The March 50 call last price is $4.50 and the March 50 put last price is $1.90 (100 shares per contract). For each option compute: intrinsic value, time value, and state whether it is ITM / ATM / OTM.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>March 50 call：内在价值 = (52 − 50) × 100 = <strong>$200</strong>；时间价值 = 450 − 200 = <strong>$250</strong>；ITM 价内。</li>
+              <li>March 50 put：内在价值 = max(50 − 52, 0) = <strong>$0</strong>；190 全部是时间价值；OTM 价外。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Call: intrinsic $200, time value $250, ITM. Put: intrinsic $0, time value $190, OTM.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>Call：内在 200 / 时间 250（ITM）；Put：内在 0 / 时间 190（OTM）。</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="terms">
+      <h2 class="sec" data-short="术语对照">关键术语对照 <span class="badge">Key Terms</span></h2>
+      <div class="pill-list">
+        <span>Derivative security 衍生证券</span><span>Speculation / hedging 投机 / 套期保值</span>
+        <span>Spot / forward / futures contract 现货 / 远期 / 期货合约</span><span>Marking to market 逐日盯市</span>
+        <span>Initial / maintenance margin 初始 / 维持保证金</span><span>Margin call 追加保证金通知</span><span>Close out (offset) 平仓</span>
+        <span>Physical / cash settlement 实物 / 现金交割</span><span>Open interest 未平仓合约量</span><span>Trading volume 成交量</span>
+        <span>Continuous compounding 连续复利</span><span>No-arbitrage 无套利</span><span>Forward price 远期价格</span>
+        <span>Call / put option 看涨 / 看跌期权</span><span>American / European option 美式 / 欧式期权</span>
+        <span>Strike (exercise) price 行权价</span><span>Intrinsic value 内在价值</span><span>Time value 时间价值</span>
+        <span>In / out / at-the-money 价内 / 价外 / 平价</span><span>Short call / short put 卖出看涨 / 看跌</span>
+        <span>Negative balance liquidation (穿仓) 负余额强制平仓</span><span>Insurance float 保险浮存金</span><span>Negative oil price 负油价</span>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 课件内容至此全部覆盖</div>
+        <p>Chapter 0–9 的课件已经全部整理完毕。最后一部分是<strong>期末真题冲刺</strong>：2025 期末真题（15 道选择 + 主观题 + 3 道计算）、Mock Final 与主观题考点清单。</p>
+        <p><a href="part15-final-review.html">前往 Part 15 期末真题冲刺 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 14 衍生品市场 · 内容依据 Chapter 9 Derivative Securities Markets 1 / 2 及 Case 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

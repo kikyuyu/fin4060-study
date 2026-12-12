@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 11 债券市场 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261027c">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261212a"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part11" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Chapter 6 Bond Markets · 1 / 2 / 3 + Case</div>
+      <h1>Part 11 债券市场</h1>
+      <p>债券市场是<strong>期限超过一年</strong>的债务工具发行与交易的场所。本部分覆盖四条线：美国国债（32nds 报价、应计利息、TIPS）、中国国债（品种、付息频率、持有者结构，以及 2024 年超长期特别国债的暴涨暴跌案例）、市政债（GO / Revenue 与免税等价收益率）、公司债（契约、品种、评级与中国的高收益债）。核心纪律：报价惯例（32 分之一 vs 小数）与 clean / dirty price 的区分。</p>
+      <div class="tags">
+        <span>T-Notes / T-Bonds</span><span>On / Off-the-Run</span><span>32nds 报价</span><span>应计利息</span><span>TIPS</span><span>中国国债 CGB</span><span>特别国债风波</span><span>市政债 GO / Revenue</span><span>免税等价收益率</span><span>公司债与评级</span><span>高收益债</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ 1. 美债 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 美国国债">1. 美国国债 <span class="badge">Treasury Notes &amp; Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 1 · slides 2–14</span><span>Final Exam Q7 / Q13 题型</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Bonds are long-term debt obligations issued by corporations and government units; bond markets are markets in which bonds are issued and traded.</span><br>
+        债券是<strong>长期债务凭证</strong>；资本市场是原始期限 <strong>超过一年</strong> 的权益与债务工具的市场。固定收益市场可按<strong>使用主体</strong>（家庭 / 非金融企业 / 政府 / 金融机构）、<strong>信用等级</strong>（Investment grade / High yield, junk）与<strong>期限</strong>（短 / 中 / 长）分类。</p>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ T-Notes 与 T-Bonds 的基本事实</div>
+        <ul>
+          <li>由美国联邦政府<strong>全额信用（full faith and credit）</strong>担保 → <strong>无违约风险（default risk free）</strong>，因此收益率低；</li>
+          <li><strong>T-notes</strong> 原始期限 <strong>1–10 年</strong>，<strong>T-bonds</strong> 原始期限 <strong>&gt;10 年</strong>；最小面值 $100，<strong>半年付息一次</strong>；</li>
+          <li>仍有<strong>利率风险</strong>（期限长 → 价格波动大）与<strong>流动性风险</strong>（旧券成交清淡）。</li>
+        </ul>
+      </div>
+
+      <h3 class="sub" data-short="1.1 新券与老券">1.1 On-the-Run vs Off-the-Run <span class="eninline">流动性溢价</span></h3>
+      <div class="grid2">
+        <div class="box def">
+          <div class="box-title">▸ 定义对比</div>
+          <ul>
+            <li><strong>On-the-run</strong>：最新发行的国债，<strong>流动性最好</strong>（买卖价差小、容易融资、repo 利率更低）；</li>
+            <li><strong>Off-the-run</strong>：早期发行的旧券，市场与融资流动性较差，<strong>价格更便宜、收益率更高</strong>。</li>
+          </ul>
+        </div>
+        <div class="box tip">
+          <div class="box-title">▸ 直觉</div>
+          <p>同一发行人、几乎相同的现金流，仅仅因为「新旧」不同就有收益率差——这就是<strong>流动性溢价</strong>的直观体现。交易商可以做「买便宜的老券、卖贵的新券」的收敛交易（要求融资能力与 carry 管理）。</p>
+        </div>
+      </div>
+
+      <div data-fig="onOffRun" data-cap="同一时点 on-the-run 与 off-the-run 国债收益率对比。旧券收益率系统性高出几个 bp，即流动性溢价。注意 10 年利差 = 6.89% − 6.87% = 2 bp。" data-src="Chapter 6 Bond Markets 1, slide 14"></div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 1</span> Off-the-Run 收益率利差</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">On-the-run Treasury yields: 5-year 6.63%, 10-year 6.87%, 30-year 7.08%. Off-the-run issues: old 5-year 6.65%, old 10-year 6.89%, old 30-year 7.12%. Compute the yield spread between off-the-run and on-the-run 10-year Treasuries.</p></div>
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>利差 = 老券收益率 − 新券收益率。两者信用风险相同，差异全部来自<strong>流动性</strong>。</p></div>
+          <div class="q-block"><span class="lbl lbl-fml">公式</span><p>\[ \text{Spread} = y_{\text{off-the-run}} - y_{\text{on-the-run}} \]</p></div>
+          <ol class="steps">
+            <li>10 年期利差 \(= 6.89\% - 6.87\% = 0.02\% = \mathbf{2\ bp}\)。</li>
+            <li>5 年期利差 = 2 bp；30 年期利差 = 4 bp。期限越长、券越旧，流动性溢价通常越大。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Yield spread = 6.89% − 6.87% = <b>2 basis points</b> (5y: 2 bp; 30y: 4 bp).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>10 年期利差 = <strong>2 bp</strong>。这是纯粹的流动性溢价。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 2</span> T-Bond 定价计算（半年复利）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A T-bond outstanding on May 23, 2016 matures on November 30, 2017 (1.52328767 years to maturity). Coupon rate 0.625% p.a. (semiannual); asked yield 0.853% p.a. (semiannual). Compute its price per $100 face.</p></div>
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>直接套用 Part 5 的债券估值公式：\(m = 2\) 次/年，\(N = 1.5233\) 年 → 剩余付息次数 \(mN = 3.0466\)。</p></div>
+          <div class="q-block"><span class="lbl lbl-fml">公式</span><p>\[ V_b = \frac{INT}{m}\cdot\frac{1-(1+r_b/m)^{-mN}}{r_b/m} + M\times(1+r_b/m)^{-mN} \]</p></div>
+          <ol class="steps">
+            <li>每期票息 \(= 0.625/2 = 0.3125\)；每期折现率 \(= 0.00853/2 = 0.004265\)；\(mN = 2\times1.52328767 = 3.0466\)。</li>
+            <li>\( V_b = 0.3125\times\dfrac{1-(1.004265)^{-3.0466}}{0.004265} + 100\times(1.004265)^{-3.0466} = \mathbf{99.6828}\)。</li>
+            <li>价格低于面值（折价），因为要求收益率 0.853% 高于票息率 0.625%。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Coupon per period = $0.3125; discount rate per period = 0.4265%; \(V_b = 0.3125\times[1-(1.004265)^{-3.0466}]/0.004265 + 100\times(1.004265)^{-3.0466} = \)<b> 99.6828</b>. The bond trades at a discount because its yield (0.853%) exceeds its coupon rate (0.625%).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>价格 = <strong>99.6828</strong>（每 100 面值），折价交易。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 2. 报价与应计利息 ============ -->
+    <section id="s2">
+      <h2 class="sec" data-short="2. 报价惯例与应计利息">2. 报价惯例与应计利息 <span class="badge">Quotes &amp; Accrued Interest</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 1 · slides 19–30</span><span>Final Exam Q1 / 计算题 1 题型</span></div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 两种报价制度（易混）</div>
+        <ul>
+          <li><strong>美国国债</strong>：以面值的百分比报价，最小变动单位是 <strong>1/32</strong>（百分之一的三十二分之一）。如 <span class="eninline">99-30</span> \(= 99\% + \frac{30}{32}\% = 99.9375\%\)；报价表中 decimal 形式如 84.8359 = 84 + 27/32（+0.0016 的 1/256 微调）。</li>
+          <li><strong>欧洲与亚洲债券</strong>（含中国国债）：小数报价（1/100）。中国国债报价 <span class="eninline">99.60</span> 就是每 100 元面值 99.60 元，<strong>没有 32 进制</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 报价表的读法（Bid / Asked）</div>
+        <p><span class="en">Bid: the closing price per $100 of par the dealer will pay to buy the bond (卖方从交易商处得到的钱). Asked: the price the dealer requires to sell (买方付给交易商的钱)。</span> 你买入按 <strong>asked</strong>，卖出按 <strong>bid</strong>；asked yield 是按卖方报价算出的到期收益率。$1,000 面值、semiannual 债券每张每年票息 = coupon rate × 1000，每期支付一半。</p>
+      </div>
+
+      <h3 class="sub" data-short="2.1 应计利息">2.1 Clean Price 与 Dirty Price <span class="eninline">Accrued Interest</span></h3>
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Accrued interest is the portion of the coupon payment accrued between the last coupon payment and the settlement day (on an Act/Act basis). Full (dirty) price = clean price + accrued interest.</span><br>
+        债券在两个付息日之间交易时，卖方已持有了一段时间、理应获得部分票息，这部分由<strong>买方补偿给卖方</strong>。因此：<strong>全价（dirty / full price）= 净价（clean price）+ 应计利息</strong>；报价报的是<strong>净价</strong>，结算付的是<strong>全价</strong>。</p>
+      </div>
+      <div class="formula">
+        \[ \text{Accrued interest} = \frac{INT}{2}\times\frac{\text{上次付息日至结算日的实际天数}}{\text{付息期的实际天数}} \]
+        <div class="fnote">INT = 年票息（面值 × 票息率）；分母是「上次付息日到下次付息日」的总天数（Act/Act），不是 180 或 182 的固定假设。</div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 3</span> 应计利息与全价</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">You buy a 6% coupon, $1,000 par T-bond 81 days after the last coupon payment. Settlement occurs in two days. You become the owner 83 (81+2) days after the last coupon payment, and there are 101 days remaining until the next coupon payment. Suppose the bond's clean price quote is $1,205.9375. What is the full (dirty) price?</p></div>
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>关键是天数：分子用「上次付息日至<strong>结算日</strong>」的 83 天（含 2 天结算延迟），分母用整个付息期 <strong>83 + 101 = 184</strong> 天。</p></div>
+          <ol class="steps">
+            <li>应计利息 \(= \dfrac{60}{2}\times\dfrac{83}{83+101} = 30\times\dfrac{83}{184} = \mathbf{\$13.53}\)。</li>
+            <li>全价 = 1,205.9375 + 13.53 = <strong>$1,219.47</strong>（dirty price）。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Accrued interest = 30 × 83/184 = <b>$13.53</b>; dirty price = 1,205.9375 + 13.53 = <b>$1,219.47</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>应计利息 <strong>$13.53</strong>，全价 <strong>$1,219.47</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 3. TIPS ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. TIPS">3. 通胀保值债券 <span class="badge">TIPS</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 1 · slides 31–38</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Treasury Inflation-Protection Securities (TIPS) are inflation-indexed bonds whose principal is adjusted every six months by the percentage change in the CPI. The coupon rate is fixed at issuance (single-price auction), but each coupon = coupon rate × inflation-adjusted principal.</span><br>
+        1997 年 1 月首发。<strong>本金随 CPI 调整</strong>（可升可降），票息率不变、按调整后本金计息 → 投资者获得<strong>实际收益率（real yield）</strong>。</p>
+      </div>
+
+      <div data-fig="tipsAdjust" data-cap="TIPS 本金调整：$100,000 面值、4% 票息，第一期通胀 0.5%、第二期 1%。每期票息 = 调整后本金 × 2%。" data-src="Chapter 6 Bond Markets 1, slide 35–37"></div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 4</span> TIPS 本金与票息调整</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">On January 1, 2022 an investor buys a TIPS with $100,000 original principal, 4% annual coupon, 10 years to maturity. The semiannual inflation rate is 0.5% in the first six months and 1% in the second. Compute the adjusted principal and each coupon payment.</p></div>
+          <ol class="steps">
+            <li>2022/6/30 调整后本金 \(= 100{,}000\times1.005 = \mathbf{\$100{,}500}\)；第一期票息 \(= 100{,}500\times2.0\% = \mathbf{\$2{,}010}\)。</li>
+            <li>2022/12/31 调整后本金 \(= 100{,}500\times1.01 = \mathbf{\$101{,}505}\)；第二期票息 \(= 101{,}505\times2.0\% = \mathbf{\$2{,}030.10}\)。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Adjusted principal: $100,500 after 6 months, $101,505 after 12 months. Coupons: <b>$2,010</b> and <b>$2,030.10</b> (each = adjusted principal × 2%).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>本金两期调整后分别为 <strong>$100,500 / $101,505</strong>，票息 <strong>$2,010 / $2,030.10</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 直觉：TIPS 收益率 = 市场通胀预期</div>
+        <p>同期限 TIPS 与普通国债的收益率之差（<strong>breakeven inflation rate</strong>）就是市场对未来平均年通胀率的共识估计。TIPS 适合担心通胀的投资者，但收益率更低、当期收入少。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 4. 中国国债 ============ -->
+    <section id="s4">
+      <h2 class="sec" data-short="4. 中国国债">4. 中国国债市场 <span class="badge">China Government Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 2 · slides 2–14</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ 三类「政府相关」债券别混淆</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Instrument</th><th>Issuer 发行主体</th><th>Key distinction</th></tr></thead>
+          <tbody>
+            <tr><td>国债 CGB</td><td>财政部 MOF</td><td>中央政府直接债务；人民币主权基准</td></tr>
+            <tr><td>地方政府债 LGB</td><td>地方政府</td><td>地方政府债务，与国债是不同证券</td></tr>
+            <tr><td>政策性银行债</td><td>政策性银行</td><td>金融机构债务，常归入「利率债」交易范畴</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">国债信用风险很低，但仍有利率风险、流动性风险与通胀风险；对境外投资者还要考虑人民币汇率与对冲成本。</p>
+      </div>
+
+      <h3 class="sub" data-short="4.1 品种与期限">4.1 CGB 的品种、期限与付息频率 <span class="eninline">与美国不同</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>类型 / 期限</th><th>中国现金流</th><th>美国对比</th></tr></thead>
+        <tbody>
+          <tr><td>&lt;1 年（短期国债）</td><td>贴现发行，到期按面值偿还</td><td>T-bills 同为贴现工具</td></tr>
+          <tr><td>1 年记账式</td><td><strong>到期一次还本付息</strong></td><td>视具体证券条款</td></tr>
+          <tr><td>2 年 – &lt;10 年</td><td><strong>每年付息一次</strong></td><td>T-notes 通常每半年付息</td></tr>
+          <tr><td>≥10 年</td><td>每半年付息一次</td><td>与美国相同</td></tr>
+          <tr><td>储蓄国债（3 / 5 年）</td><td>凭证式到期一次还本付息；电子式每年付息</td><td>面向个人、不可上市交易</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="muted">期限结构：短期 1/2/3/6 个月；关键期限 1/2/3/5/7/10 年（构建收益率曲线的主力期限点）；超长期 20/30/50 年（对长期利率更敏感）。10 年 CGB 示例：2025 年记账式附息（十六期），2025/8/25 起息，2035/8/25 到期，固定年票息 1.83%，每年 2/25 与 8/25 付息。</p>
+
+      <div data-fig="cgbHolders" data-cap="记账式国债持有者结构：商业银行占约 2/3，是绝对主力。" data-src="Chapter 6 Bond Markets 2, slide 11"></div>
+
+      <h3 class="sub" data-short="4.2 发行与交易">4.2 一级发行、二级市场与报价 <span class="eninline">CIBM · CFETS · CCDC</span></h3>
+      <ul>
+        <li><strong>一级发行</strong>：财政部公布期限、规模、招标安排；承销团成员参与招标，票面利率或发行价格由当期招标规则确定；</li>
+        <li><strong>二级市场</strong>：<strong>银行间债券市场（CIBM）</strong>是机构 OTC 主市场，<strong>CFETS（外汇交易中心）</strong>提供交易基础设施；合格国债也可在交易所交易，个人可经银行柜台或证券账户参与；<strong>CCDC（中央结算公司）</strong>负责登记、托管与结算；</li>
+        <li><strong>报价</strong>：每 100 元面值的十进制人民币价格（99.60 = RMB 99.60 / 100 面值）；bid = 做市商买入价、ask = 卖出价；结算价 = 净价 + 应计利息（全价）。</li>
+      </ul>
+
+      <div class="box warn">
+        <div class="box-title">▸ 中美国债关键差异（一句话记忆）</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Feature</th><th>U.S. Treasury</th><th>China CGB</th></tr></thead>
+          <tbody>
+            <tr><td>发行主体</td><td>U.S. Treasury</td><td>财政部 MOF</td></tr>
+            <tr><td>2 年期付息频率</td><td>半年付息</td><td><strong>每年付息</strong></td></tr>
+            <tr><td>10 年期付息频率</td><td>半年付息</td><td>半年付息</td></tr>
+            <tr><td>现券报价</td><td>32nds 或小数（% of par）</td><td>每 100 元面值的十进制人民币价格</td></tr>
+            <tr><td>主要机构市场</td><td>交易商 OTC</td><td>银行间债券市场（CIBM）</td></tr>
+            <tr><td>通胀挂钩品种</td><td>TIPS</td><td>—（无）</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 5. 2024 案例 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 案例：2024 特别国债风波">5. 案例：2024 超长期特别国债交易风波 <span class="badge">Case Study</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 2 · slides 15–34</span></div>
+
+      <div class="box note">
+        <div class="box-title">▸ 事件背景</div>
+        <p>2024 年 5 月 22 日上市的<strong>30 年期超长期特别国债（一期）</strong>：发行总额 RMB 400 亿，票息 2.57%，半年付息（5/20、11/20），2054/5/20 到期。上市首日，上交所（019742）盘中两度临停、最高冲到 <strong>124.999</strong>，而同日银行间成交价仅约 <strong>99.94</strong>——同一只主权债券，两个市场价差高达 25 元。</p>
+      </div>
+
+      <div data-fig="frenzySpike" data-cap="2024/5/22 上交所 019742 全天走势：开盘 103.100 → 两次临停冲到 124.999 → 收盘回落到 101.316；同日银行间约 99.94。虚线为银行间价格参考。" data-src="Chapter 6 Bond Markets 2, slide 16–24"></div>
+
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>时间</th><th>事件</th><th>价格</th></tr></thead>
+        <tbody>
+          <tr><td>09:30</td><td>首次临停开始</td><td>113.101（报道）</td></tr>
+          <tr><td>10:08</td><td>二次临停开始</td><td><strong>124.999</strong></td></tr>
+          <tr><td>15:27</td><td>二次复牌</td><td>—</td></tr>
+          <tr><td>收盘</td><td>报道收盘价</td><td>101.316</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 5</span> 125 元买入意味着什么收益率？</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Assume par = RMB 100, coupon = 2.57% p.a. (1.285 per half year), 30 years to maturity, semiannual payments. If the bond trades at RMB 125, solve for the yield to maturity.</p></div>
+          <ol class="steps">
+            <li>定价方程：\( 125 = \sum_{t=1}^{60}\dfrac{1.285}{(1+y/2)^t} + \dfrac{100}{(1+y/2)^{60}} \)。</li>
+            <li>数值求解（试错 / Excel Solver / RATE 函数）：\( y \approx \mathbf{1.528\%} \)。</li>
+            <li>解读：票息率仍是 2.57%，但按 125 元买入的<strong>到期收益率只有约 1.53%</strong>——比同期限正常水平低约 1 个百分点，价格里全是投机溢价。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Solving \(125 = \sum_{t=1}^{60} 1.285/(1+y/2)^t + 100/(1+y/2)^{60}\) gives <b>y ≈ 1.528%</b>. The coupon rate stays 2.57%; the purchase-price-implied yield is far lower.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>YTM ≈ <strong>1.528%</strong>。高价买入把国债变成了低收益、高利率风险的投机品种。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ 四条 Takeaways（考试可直接引用）</div>
+        <ol>
+          <li><strong>安全资产 ≠ 安全投资</strong>（A Safe Asset Is Not Necessarily a Safe Investment）：违约风险低不等于投资风险低，高价买入照样大幅亏损；</li>
+          <li><strong>一价定律在市场分割中会失效</strong>（The Law of One Price Can Fail in Segmented Markets）：投资者结构、流动性与交易限制不同，同一证券可在不同市场出现显著价差；</li>
+          <li><strong>套利受市场摩擦限制</strong>（Arbitrage Is Limited by Market Frictions）：转托管时间、交易权限、结算与做空限制会阻碍套利资金消除价差；</li>
+          <li><strong>薄市场产生失真价格</strong>（Thin Markets Can Generate Misleading Prices）：市场深度不足时小额订单就能制造巨大价格冲击，单笔成交价不代表大规模交易的可执行价格；</li>
+        </ol>
+        <p class="muted">另：二级市场投机不直接改变政府既有债务的融资成本——合同现金流已锁定，投机性上涨不会追溯降低已发行国债的票息。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 6. 市政债 ============ -->
+    <section id="s6">
+      <h2 class="sec" data-short="6. 市政债">6. 市政债券 <span class="badge">Municipal Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 3 · slides 2–13</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ GO 与 Revenue Bonds</div>
+        <ul>
+          <li><strong>General obligation (GO) 一般责任债券</strong>：以发行市政府的<strong>全部信用与征税权</strong>担保，无特定抵押资产或收入流；新发行通常需纳税人批准；很多 GO 有第三方保险以提高评级与流动性；</li>
+          <li><strong>Revenue bonds 收益债券</strong>：为特定<strong>盈利项目</strong>融资（如收费公路的通行费作抵押），<strong>项目收入不足时可违约</strong>，一般不能用税收偿还 → 风险高于 GO。</li>
+        </ul>
+        <p class="muted">历史违约案例：Detroit 2014 年破产停止偿付无担保债务；Puerto Rico 2016 年违约 2.7 亿美元。</p>
+      </div>
+
+      <div class="box warn">
+        <div class="box-title">▸ 免税 → 必须换算成可比口径</div>
+        <p>Muni 利息<strong>免联邦所得税与大部分地方税</strong>，因此名义收益率低于公司债是合理的。比较口径（t = 投资者边际税率）：</p>
+        <div class="formula">
+          \[ i_a = i_b(1-t) \qquad\text{或}\qquad i_b = \frac{i_a}{1-t} \]
+          <div class="fnote">\(i_a\) = 应税公司债的税后收益率；\(i_b\) = 应税债券的税前收益率；\(i_a\) 也可读作 muni 的免税等价（tax-equivalent）口径：muni 利率 ÷ (1−t) 即「等价的应税收益率」。</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE 6</span> 免税等价收益率</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">(a) For a 28% tax bracket, what is the after-tax rate of a 6% corporate yield? (b) What corporate taxable yield is equivalent to a 4.5% muni rate for the same investor?</p></div>
+          <ol class="steps">
+            <li>(a) \( i_a = 6\%\times(1-0.28) = \mathbf{4.32\%} \)。</li>
+            <li>(b) \( i_b = \dfrac{4.5\%}{1-0.28} = \mathbf{6.25\%} \)。4.5% 的免税 muni 对这位投资者等价于 6.25% 的应税公司债。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) 6% × (1 − 0.28) = <b>4.32%</b>. (b) 4.5% / (1 − 0.28) = <b>6.25%</b> — the muni is equivalent to a 6.25% taxable corporate bond.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(a) <strong>4.32%</strong>；(b) <strong>6.25%</strong>。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="box note">
+        <div class="box-title">▸ 二级市场</div>
+        <p>Muni 二级市场<strong>交易清淡</strong>——主因发行人信息透明度低（流动性风险高）；评级机构（bond rating agencies）生产信息以缓解这一问题。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 7. 公司债 ============ -->
+    <section id="s7">
+      <h2 class="sec" data-short="7. 公司债">7. 公司债券 <span class="badge">Corporate Bonds</span></h2>
+      <div class="lec-meta"><span>Chapter 6 Bond Markets 3 · slides 14–30</span><span>Final Exam 计算题 1 题型</span></div>
+
+      <div class="box def">
+        <div class="box-title">▸ Definition</div>
+        <p><span class="en">Corporate bonds are long-term obligations issued by corporations; a bond indenture is the legal contract specifying the rights and obligations of the issuer and the holders.</span><br>
+        公开交易公司债最小面值 $1,000，通常<strong>半年付息</strong>。中国的「债券契约」功能由两份文件分担：<strong>债券受托管理协议</strong> + <strong>募集说明书</strong>（没有单独名为 indenture 的文件）。</p>
+      </div>
+
+      <h3 class="sub" data-short="7.1 债券品种">7.1 按形式与担保分类 <span class="eninline">以及在中国的现状</span></h3>
+      <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>品种</th><th>含义</th><th>中国市场现状</th></tr></thead>
+        <tbody>
+          <tr><td>Bearer 不记名债券</td><td>附息票，持有人凭息票领息</td><td><strong> virtually 不存在</strong>，已被电子化记名体系取代</td></tr>
+          <tr><td>Registered 记名债券</td><td>发行人登记持有人信息，直接付息</td><td><strong>绝对主流</strong>（≈100%），中证登集中登记托管</td></tr>
+          <tr><td>Term 定期债券</td><td>整笔到期一次还本</td><td>绝对主流（公司债、MTN 标准结构）</td></tr>
+          <tr><td>Serial 分批还本债券</td><td>分期系列到期</td><td>小众：ABS、项目收益债等现金流匹配场景</td></tr>
+          <tr><td>Mortgage 抵押债券</td><td>以特定项目资产作抵押</td><td>「有担保债券」</td></tr>
+          <tr><td>Equipment trust 设备信托证书</td><td>以机车、飞机等设备作抵押</td><td>对应融资租赁常见</td></tr>
+          <tr><td>Debenture 信用债</td><td>仅凭企业信用、无特定抵押</td><td>「无担保债券」</td></tr>
+          <tr><td>Subordinated 次级债</td><td>求偿权劣后于普通债</td><td>商业银行、保险公司发行</td></tr>
+          <tr><td>Convertible 可转债</td><td>持有人可择机换成股票</td><td>很活跃（A 股重要品种）</td></tr>
+          <tr><td>Callable 可赎回</td><td>发行人可按 call price 强制买回</td><td>含权定价见下</td></tr>
+          <tr><td>Sinking fund 偿债基金</td><td>每年强制注销部分债券</td><td><strong>中国不常见</strong></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="formula">
+        \[ i_{cvb} = i_{ncvb} - op_{cvb} \qquad\qquad i_{cb} = i_{ncb} - op_{cb} \]
+        <div class="fnote">可转债收益率 = 不可转债收益率 − 转换期权价值（转股权值钱 → 可转债收益率更低）；可赎回债收益率 = 不可赎回债收益率 − 赎回期权价值（call option 是发行人的权利 → 持有人要求更高收益补偿，即 \(i_{cb} = i_{ncb} - op_{cb}\) 表示可赎回债收益中扣掉了 call 期权的价值）。</div>
+      </div>
+
+      <h3 class="sub" data-short="7.2 评级与高收益">7.2 信用评级与中国的「高收益债」 <span class="eninline">Ratings</span></h3>
+      <ul>
+        <li>三大评级机构：<strong>Moody's、S&amp;P、Fitch</strong>，按<strong>感知违约风险</strong>评级；<strong>投资级</strong> = Baa（穆迪）/ BBB（标普、惠誉）及以上；银行与保险公司等机构投资者依法只能买投资级债券；</li>
+        <li>中国几乎<strong>没有真正意义上的新发高收益债</strong>（发行端评级普遍 AA+ / AAA）；课堂上的判定流程：<strong>Born high-yield</strong>（低评级民企 / 私募债）+ 二级市场收益率飙升（如 YTM &gt; 10%）才算；发行时高评级、后来价格暴跌收益率上天的叫 <strong>Fallen Angel（堕落天使）</strong>。</li>
+      </ul>
+
+      <div class="box note">
+        <div class="box-title">▸ 公司债报价（美）示例：Philip Morris Intl</div>
+        <div class="tablewrap">
+        <table class="data">
+          <thead><tr><th>Coupon</th><th>Maturity</th><th>Moody's/S&amp;P/Fitch</th><th>High</th><th>Low</th><th>Last</th><th>Change</th><th>Yield %</th></tr></thead>
+          <tbody>
+            <tr><td>2.625%</td><td>03/06/2023</td><td>A2 / A / A</td><td>95.335</td><td>93.521</td><td>93.772</td><td>0.858</td><td>3.388</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="muted">价格以「面值的百分比、小数形式」报价：High 95.335 → 当日最高价 $953.35（$1,000 面值）；Change 是较前日收盘价的变动；Yield 是按 last price 算出的 promised YTM。</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 练习 ============ -->
+    <section id="ex" data-exgroup>
+      <h2 class="sec" data-short="练习">练习 <span class="badge">Exercises</span></h2>
+      <p class="lede">以下题目来自课件 Exercise、Mock Final 与本部分内容的配套训练。带 <span class="kbd mock">Mock Final</span> 橙色标签的是期末模拟卷真题。</p>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> T-bond 报价换算（105-7） <span class="kbd">真题型</span><span class="kbd">课件 Exercise</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A T-bond with a $1,000 par is quoted at <b>105-7</b>. If you trade the bond, you will receive:
+          <br>A) $1,059.22&nbsp;&nbsp;B) None of these choices are correct&nbsp;&nbsp;C) $1,052.19&nbsp;&nbsp;D) $1,052.81&nbsp;&nbsp;E) $1,057.22</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>105-7 = 105 又 7/32（百分之一的三十二分之一的倍数），即面值百分比的 105.21875%。题目没有指明 bid 还是 ask，「you will receive」按报价本身换算即可。</p></div>
+            <ol class="steps">
+              <li>105-7 \(= 105 + \dfrac{7}{32} = 105.21875\%\)（每 100 面值）。</li>
+              <li>对应 $1,000 面值：\(1{,}000\times105.21875\% = \mathbf{\$1{,}052.19}\)。</li>
+              <li>选 <strong>C</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>105-7 = 105 + 7/32 = 105.21875% of par → 1,000 × 1.0521875 = <b>$1,052.19</b>. Answer <b>C</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>C）$1,052.19</strong>。关键：32 进制报价的「7」是 7/32 个百分点，不是 0.07。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Bid / Ask 的方向 <span class="kbd">真题型</span><span class="kbd">课件 Exercise</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">A T-bond with a $1,000 par is quoted at <b>97-14 bid, 97-15 ask</b>. The price for you to buy this bond is:
+          <br>A) $975.77&nbsp;&nbsp;B) None of these choices are correct&nbsp;&nbsp;C) $975.42&nbsp;&nbsp;D) $974.69&nbsp;&nbsp;E) $974.38</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>你买入付 <strong>ask</strong> 价（dealer 卖出价）；97-15 = 97 + 15/32。</p></div>
+            <ol class="steps">
+              <li>ask = 97-15 \(= 97 + \dfrac{15}{32} = 97.46875\%\)。</li>
+              <li>\(1{,}000\times97.46875\% = \mathbf{\$974.69}\)。选 <strong>D</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>You buy at the asked price: 97-15 = 97.46875% → <b>$974.69</b>. Answer <b>D</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D）$974.69</strong>。bid/ask 方向是必考点。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 应计利息再练 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">An 8% coupon, $1,000 par bond makes semiannual payments. You purchase it <b>60 days after the last coupon</b>; there are <b>122 days remaining</b> until the next coupon; settlement is the trade date (no delay). The clean price quote is $980.00. Compute the accrued interest and the dirty price.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>半年票息 = 80/2 = $40；付息期总长 = 60 + 122 = 182 天（Act/Act，用实际天数）。</p></div>
+            <ol class="steps">
+              <li>Accrued \(= 40\times\dfrac{60}{182} = \mathbf{\$13.19}\)。</li>
+              <li>Dirty price = 980.00 + 13.19 = <strong>$993.19</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Accrued interest = 40 × 60/182 = <b>$13.19</b>; dirty price = <b>$993.19</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>应计利息 <strong>$13.19</strong>，全价 <strong>$993.19</strong>。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 要求回报率最高的是谁 <span class="kbd mock">Mock Final</span><span class="kbd">真题型</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">All else held constant, which one of the following bonds is likely to have the <b>highest required rate of return</b>?
+          <br>A) AA-rated callable corporate bond&nbsp;&nbsp;B) AA-rated noncallable corporate bond&nbsp;&nbsp;C) AAA-rated callable corporate bond&nbsp;&nbsp;D) AAA-rated noncallable corporate bond&nbsp;&nbsp;E) High-quality municipal bond</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>要求回报率 = 无风险利率 + 各类风险溢价。逐项比较：<strong>信用</strong>：AA 差于 AAA；<strong>赎回条款</strong>：callable 对持有人不利（发行人拿回权）→ 要求更高收益补偿；<strong>市政债</strong>免税且高质量。</p></div>
+            <ol class="steps">
+              <li>先比信用：AA &gt; AAA（风险溢价更高），排除 C、D、E。</li>
+              <li>再比条款：同为 AA，<strong>callable &gt; noncallable</strong>（call option 价值从持有人收益中扣除）。</li>
+              <li>答案 <strong>A</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>The AA-rated callable corporate bond carries both more credit risk (AA vs AAA) and the call risk, so investors demand the highest required return. Answer <b>A</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>A</strong>。信用差 + 含赎回权 = 风险溢价叠加。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 按 ask yield 反推报价 <span class="kbd mock">Mock Final</span><span class="kbd">真题型</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">The ask yield on a <b>6 percent coupon</b> Treasury bond maturing in <b>eight years</b> is <b>5.488 percent</b>. If the face value is $1,000, what should the quoted cost of the bond today be?
+          <br>A) 103-7&nbsp;&nbsp;B) 103-10&nbsp;&nbsp;C) 103-8&nbsp;&nbsp;D) 103-6&nbsp;&nbsp;E) 103-9</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>半年付息：每期票息 $30，共 16 期，每期折现率 = 5.488%/2 = 2.744%。先算美元价格，再换成 32 进制报价。</p></div>
+            <ol class="steps">
+              <li>\( V_b = 30\times\dfrac{1-(1.02744)^{-16}}{0.02744} + \dfrac{1000}{(1.02744)^{16}} = 384.3 + 648.5 = \mathbf{\$1{,}032.79}\)。</li>
+              <li>百分比报价 = 103.2795% → 小数部分 ×32 = 0.2795 × 32 = 8.94 ≈ 9 → <strong>103-09</strong>。</li>
+              <li>答案 <strong>E</strong>。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Price = 30 × [1−(1.02744)⁻¹⁶]/0.02744 + 1000×(1.02744)⁻¹⁶ ≈ <b>$1,032.79</b> = 103.2795% → 0.2795×32 ≈ 9/32 → quoted <b>103-09</b>. Answer <b>E</b>.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>价格 <strong>$1,032.79</strong> → 报价 <strong>103-09（E）</strong>。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 市政债与公司债的税率换算 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">An investor faces a marginal tax rate of <b>25%</b>. (a) A corporate bond yields 5.60%; what is its after-tax yield? (b) A muni yields 4.10%; what taxable corporate yield would be equivalent? (c) Which should the investor choose if both are otherwise identical?</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <ol class="steps">
+              <li>(a) \( i_a = 5.60\%\times(1-0.25) = \mathbf{4.20\%} \)。</li>
+              <li>(b) \( i_b = \dfrac{4.10\%}{1-0.25} = \mathbf{5.47\%} \) —— 4.10% 的 muni 等价于 5.47% 的应税债。</li>
+              <li>(c) 4.20% &lt; 4.10%？不：4.20% &gt; 4.10% —— 公司债税后 4.20% 仍高于 muni 的 4.10%，<strong>选公司债</strong>。（等价口径 5.60% &gt; 5.47%，同一结论。）</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) 4.20%. (b) 5.47% tax-equivalent. (c) The corporate bond (4.20% after tax &gt; 4.10% tax-free).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(a) <strong>4.20%</strong>；(b) <strong>5.47%</strong>；(c) 公司债税后更高，选公司债。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 中国国债付息频率 <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">For each CGB, state the coupon payment convention: (a) 6-month book-entry CGB; (b) 1-year book-entry coupon CGB; (c) 3-year CGB; (d) 10-year CGB; (e) 30-year CGB. Then contrast with the U.S. Treasury convention.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>记一条主线：<strong>不足 1 年贴现发行；1 年记账式到期一次还本付息；2 年–&lt;10 年每年付息；≥10 年半年付息</strong>。美国是「半年付息」贯穿 notes/bonds。</p></div>
+            <ol class="steps">
+              <li>(a) 贴现发行，到期按面值偿还（与 U.S. T-bills 相同）。</li>
+              <li>(b) 到期一次还本付息。</li>
+              <li>(c) 每年付息一次（美国 2 年期是半年付息——易错点）。</li>
+              <li>(d)(e) 每半年付息一次（与美国相同）。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) discount; (b) coupon + principal at maturity; (c) annual coupons; (d)(e) semiannual coupons. U.S. notes/bonds pay semiannually throughout, so the 2–10y segment differs.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>贴现 / 到期一次还本付息 / 年付 / 半年付 / 半年付。<strong>中美差异集中在 2–10 年段</strong>。</p></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 为什么价差不是套利机会？ <span class="kbd">拓展</span></div>
+        <div class="q-block">
+          <span class="lbl lbl-en">EN</span>
+          <p class="en-q">During the May 2024 frenzy, the same special Treasury bond traded at RMB 124.999 on the Shanghai exchange while trading near RMB 99.94 in the interbank market. Explain why this gap did NOT represent a riskless arbitrage profit, listing at least four frictions.</p>
+        </div>
+        <details class="answer">
+          <summary>查看解答 / Answer</summary>
+          <div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>套利的成立需要「同时、可执行、可对冲、低成本」。本次事件中四个条件都不满足。</p></div>
+            <ol class="steps">
+              <li>报价时点不同步：两个收盘价/盘中价不一定同时、也不一定可按该价成交（thin market 价格失真）。</li>
+              <li>跨市场转托管有时间与额度约束，头寸无法即时搬运。</li>
+              <li>做空受限：没有便捷的融券/借券渠道就无法「卖高买低」。</li>
+              <li>交易成本与冲击成本：买卖价差、市场冲击与结算风险侵蚀理论利润。</li>
+              <li>结论：市场分割 + 摩擦 → 一价定律短期失效，价差可持续存在。</li>
+            </ol>
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Quoted closes are not necessarily contemporaneous or executable; cross-venue transfer takes time; short-sale access is limited; and bid-ask spreads, market impact and settlement risk erode the spread. Arbitrage is limited by market frictions.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>不同步报价 + 转托管约束 + 做空受限 + 交易成本 = 套利受摩擦限制，价差无法被立刻消除。</p></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="terms">
+      <h2 class="sec" data-short="术语对照">关键术语对照 <span class="badge">Key Terms</span></h2>
+      <div class="pill-list">
+        <span>Treasury notes / bonds (T-notes / T-bonds) 美国国债中期票据 / 长期债券</span><span>On-the-run / off-the-run 新发行券 / 旧券</span>
+        <span>Bid / asked 买入价 / 卖出价（做市商视角）</span><span>Quoted in 32nds 三十二分之一报价</span>
+        <span>Accrued interest 应计利息</span><span>Clean price 净价</span><span>Dirty (full) price 全价</span>
+        <span>TIPS 通胀保值债券</span><span>Inflation-adjusted principal 通胀调整本金</span><span>Real yield 实际收益率</span>
+        <span>China Government Bond (CGB) 中国国债</span><span>Savings bond 储蓄国债</span><span>Book-entry / marketable 记账式（可交易）</span>
+        <span>CIBM 银行间债券市场</span><span>CFETS 中国外汇交易中心</span><span>CCDC 中央国债登记结算公司</span>
+        <span>Municipal bond (Muni) 市政债</span><span>General obligation (GO) 一般责任债券</span><span>Revenue bond 收益债券</span>
+        <span>Tax-equivalent yield 免税等价收益率</span><span>Bond indenture 债券契约</span><span>Bearer / registered 不记名 / 记名债券</span>
+        <span>Term / serial bonds 定期 / 分批还本债券</span><span>Mortgage bond 抵押债券</span><span>Debenture 信用债（无担保）</span>
+        <span>Subordinated debenture 次级债</span><span>Convertible bond 可转债</span><span>Callable bond 可赎回债</span><span>Sinking fund 偿债基金</span>
+        <span>Investment grade 投资级</span><span>High yield / junk bond 高收益 / 垃圾债</span><span>Fallen angel 堕落天使</span>
+      </div>
+      <div class="box tip">
+        <div class="box-title">▸ 前往下一部分</div>
+        <p>债券市场之后，课程进入权益市场：股票类型、回报与税制、IPO 与交易机制、市场有效性、组合排序与事件研究。</p>
+        <p><a href="part12-stock-markets.html">前往 Part 12 股票市场 →</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 11 债券市场 · 内容依据 Chapter 6 Bond Markets 1 / 2 / 3 及 Case 课件整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

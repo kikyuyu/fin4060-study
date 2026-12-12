@@ -1352,6 +1352,305 @@
     return wrap(330, s);
   };
 
+  /* ---------- 29. On-the-run vs off-the-run yields ---------- */
+  FIG.onOffRun = function () {
+    var H = 300;
+    var f = frame({
+      h: H, xMin: 0, xMax: 3, yMin: 6.5, yMax: 7.2,
+      xTicks: [{ v: 0.5, l: "5 年" }, { v: 1.5, l: "10 年" }, { v: 2.5, l: "30 年" }],
+      yTicks: [{ v: 6.5, l: "6.50" }, { v: 6.7, l: "6.70" }, { v: 6.9, l: "6.90" }, { v: 7.1, l: "7.10" }],
+      xLabel: "剩余期限", yLabel: "Yield (%)"
+    });
+    var s = f.svg;
+    var data = [
+      { x: 0.5, on: 6.63, off: 6.65 },
+      { x: 1.5, on: 6.87, off: 6.89 },
+      { x: 2.5, on: 7.08, off: 7.12 }
+    ];
+    data.forEach(function (d) {
+      var w = 0.14;
+      var x1 = f.sx(d.x - w), x2 = f.sx(d.x + w);
+      s += rect(x1 - 24, f.sy(d.on), 48, f.B - f.sy(d.on), { fill: C.blueSoft, stroke: C.blue, rx: 3 });
+      s += rect(x2 - 24, f.sy(d.off), 48, f.B - f.sy(d.off), { fill: C.amberSoft, stroke: C.amber, rx: 3 });
+      s += txt(x1, f.sy(d.on) - 8, d.on.toFixed(2), { size: 10.5, weight: 700, fill: C.blue });
+      s += txt(x2, f.sy(d.off) - 8, d.off.toFixed(2), { size: 10.5, weight: 700, fill: C.amber });
+      s += txt((x1 + x2) / 2, f.B + 16, "", {});
+    });
+    s += legend([{ color: C.blue, label: "On-the-run 新发行" }, { color: C.amber, label: "Off-the-run 旧券" }], 150, f.T + 6);
+    s += txt(f.R, f.T + 6, "10Y 利差 = 6.89 − 6.87 = 2 bp", { anchor: "end", size: 11, weight: 700, fill: C.red });
+    return wrap(H, s);
+  };
+
+  /* ---------- 30. TIPS inflation-adjusted principal ---------- */
+  FIG.tipsAdjust = function () {
+    var H = 280;
+    var f = frame({
+      h: H, xMin: 0, xMax: 3, yMin: 99500, yMax: 102000,
+      xTicks: [{ v: 0.5, l: "2022/1/1 发行" }, { v: 1.5, l: "6/30 首期后" }, { v: 2.5, l: "12/31 第二期后" }],
+      yTicks: [{ v: 100000, l: "100,000" }, { v: 100500, l: "100,500" }, { v: 101000, l: "101,000" }, { v: 101505, l: "101,505" }],
+      xLabel: "时间", yLabel: "Inflation-adjusted principal ($)"
+    });
+    var s = f.svg;
+    var bars = [
+      { x: 0.5, v: 100000, lab: "100,000" },
+      { x: 1.5, v: 100500, lab: "×1.005 = 100,500" },
+      { x: 2.5, v: 101505, lab: "×1.01 = 101,505" }
+    ];
+    bars.forEach(function (b, i) {
+      var x = f.sx(b.x) - 60;
+      s += rect(x, f.sy(b.v), 120, f.B - f.sy(b.v), { fill: i === 0 ? C.graySoft : C.greenSoft, stroke: i === 0 ? C.gray : C.green, rx: 4 });
+      s += txt(f.sx(b.x), f.sy(b.v) - 8, b.lab, { size: 11, weight: 700, fill: i === 0 ? C.muted : C.green });
+    });
+    s += txt(f.R, f.T + 6, "每期票息 = 调整后本金 × 2%", { anchor: "end", size: 11, weight: 700, fill: C.navy });
+    return wrap(H, s);
+  };
+
+  /* ---------- 31. CGB holders ---------- */
+  FIG.cgbHolders = function () {
+    var s = "";
+    s += txt(340, 22, "谁持有记账式国债？（余额占比）", { size: 13, weight: 700, fill: C.navy });
+    var rows = [
+      ["商业银行", 66.8, C.blue],
+      ["其他持有者（剩余）", 12.7, C.gray],
+      ["非法人产品", 7.5, C.purple],
+      ["中国人民银行", 5.4, C.red],
+      ["境外机构", 5.1, C.green],
+      ["保险机构", 2.5, C.amber]
+    ];
+    var x0 = 180, x1 = 600, y = 48, bh = 26, gap = 12;
+    rows.forEach(function (r) {
+      var w = (x1 - x0) * r[1] / 70;
+      s += txt(x0 - 10, y + bh / 2 + 4, r[0], { anchor: "end", size: 11.5, weight: 600, fill: C.ink });
+      s += rect(x0, y, w, bh, { fill: r[2], stroke: r[2], rx: 4 });
+      s += txt(x0 + w + 8, y + bh / 2 + 4, r[1] + "%", { anchor: "start", size: 11.5, weight: 700, fill: r[2] });
+      y += bh + gap;
+    });
+    s += txt(340, y + 10, "银行是绝对主力 → 国债收益率与银行资产配置、FTP 定价深度绑定", { size: 11, fill: C.muted });
+    return wrap(y + 30, s);
+  };
+
+  /* ---------- 32. 2024 ultra-long CGB frenzy ---------- */
+  FIG.frenzySpike = function () {
+    var H = 300;
+    var f = frame({
+      h: H, xMin: 0, xMax: 10, yMin: 95, yMax: 130,
+      xTicks: [{ v: 0.5, l: "开盘" }, { v: 3, l: "09:30 一停" }, { v: 5.5, l: "10:08 二停" }, { v: 9.5, l: "收盘" }],
+      yTicks: [{ v: 95, l: "95" }, { v: 100, l: "100" }, { v: 105, l: "105" }, { v: 110, l: "110" }, { v: 115, l: "115" }, { v: 120, l: "120" }, { v: 125, l: "125" }],
+      xLabel: "2024/5/22 上交所 019742（RMB / 100 面值）", yLabel: "Price"
+    });
+    var s = f.svg;
+    var pts = [[0.5, 103.100], [3, 113.101], [5.5, 124.999], [9.5, 101.316]];
+    var d = "M" + pts.map(function (p) { return n(f.sx(p[0])) + "," + n(f.sy(p[1])); }).join(" L");
+    s += path(d, { stroke: C.red, w: 2.6 });
+    pts.forEach(function (p, i) {
+      s += dot(f.sx(p[0]), f.sy(p[1]), 4.5, { fill: C.red });
+      var lab = ["103.100", "113.101", "124.999", "101.316"][i];
+      var dy = i === 2 ? 22 : -12;
+      s += txt(f.sx(p[0]), f.sy(p[1]) + dy, lab, { size: 10.5, weight: 700, fill: C.red });
+    });
+    /* interbank reference */
+    var yIB = f.sy(99.94);
+    s += line(f.L, yIB, f.R, yIB, { stroke: C.blue, w: 1.8, dash: "6 4" });
+    s += txt(f.R, yIB - 8, "同日银行间 ≈ 99.94（YTM 2.57%）", { anchor: "end", size: 10.5, weight: 700, fill: C.blue });
+    /* halt windows */
+    s += band(f.sx(3), f.T, f.sx(5.5) - f.sx(3), 18, "两次临停", { fill: C.amberSoft, stroke: C.amberLine, color: C.amber });
+    return wrap(H, s);
+  };
+
+  /* ---------- 33. Market efficiency forms ---------- */
+  FIG.efficiencyForms = function () {
+    var s = "";
+    s += txt(340, 24, "三种有效形式：反映的信息集一个比一个大", { size: 13, weight: 700, fill: C.navy });
+    s += rect(70, 44, 540, 200, { fill: C.blueSoft, stroke: C.blue, rx: 10 });
+    s += txt(340, 68, "Weak form 弱式有效", { size: 13.5, weight: 700, fill: C.blue });
+    s += txt(340, 86, "价格已反映全部历史价格与成交量信息 → 技术分析无效", { size: 11, fill: C.ink });
+    s += rect(110, 100, 460, 128, { fill: C.greenSoft, stroke: C.green, rx: 10 });
+    s += txt(340, 124, "Semi-strong form 半强式有效", { size: 13.5, weight: 700, fill: C.green });
+    s += txt(340, 142, "价格已反映全部公开信息（财报、公告、新闻）→ 基本面分析也难赚超额", { size: 11, fill: C.ink });
+    s += rect(150, 156, 380, 60, { fill: C.purpleSoft, stroke: C.purple, rx: 10 });
+    s += txt(340, 178, "Strong form 强式有效", { size: 13.5, weight: 700, fill: C.purple });
+    s += txt(340, 198, "价格反映全部公开 + 私有信息 → 连内幕信息也无法获利", { size: 11, fill: C.ink });
+    s += rect(70, 254, 540, 40, { fill: C.amberSoft, stroke: C.amberLine, rx: 8 });
+    s += txt(340, 278, "实证共识：市场接近半强式有效，但异象与主动管理的大量存在说明「不是那么有效」", { size: 11.5, weight: 700, fill: C.amber });
+    return wrap(310, s);
+  };
+
+  /* ---------- 34. China registration-based IPO stages ---------- */
+  FIG.ipoStages = function () {
+    var s = "";
+    s += txt(340, 22, "注册制 IPO 三阶段（以上交所 / 深交所 / 北交所为例）", { size: 13, weight: 700, fill: C.navy });
+    var stages = [
+      ["Stage 1 准备与辅导", ["公司内部决策、启动上市", "聘请券商 / 律所 / 会所", "券商辅导 3–6 个月", "制作申报材料（招股说明书）"], C.blue, C.blueSoft, C.blueLine],
+      ["Stage 2 申报与审核", ["提交上市申请", "交易所多轮问询", "企业与中介回复反馈", "上市委审议 → 报送证监会"], C.green, C.greenSoft, C.greenLine],
+      ["Stage 3 注册与发行", ["证监会注册（不予注册则终止）", "询价与路演 Bookbuilding", "网上网下申购 → 摇号中签", "缴纳认购资金 → 挂牌上市"], C.purple, C.purpleSoft, C.purpleLine]
+    ];
+    stages.forEach(function (st, i) {
+      var x = 20 + i * 222, w = 204, y0 = 44;
+      s += rect(x, y0, w, 190, { fill: st[4], stroke: st[3], rx: 8 });
+      s += rect(x, y0, w, 32, { fill: st[2], stroke: st[2], rx: 8 });
+      s += txt(x + w / 2, y0 + 21, st[0], { size: 11.5, weight: 700, fill: "#fff" });
+      st[1].forEach(function (step, j) {
+        s += txt(x + 12, y0 + 56 + j * 30, (j + 1) + ". " + step, { anchor: "start", size: 10.2, fill: C.ink });
+      });
+      if (i < 2) s += arrow(x + w + 2, y0 + 95, x + w + 20, y0 + 95, { stroke: C.gray });
+    });
+    s += txt(340, 258, "与核准制相比：审核重心从「企业价值判断」转向「信息披露质量」，发行定价市场化", { size: 11, weight: 600, fill: C.muted });
+    return wrap(276, s);
+  };
+
+  /* ---------- 35. Event study windows ---------- */
+  FIG.eventStudy = function () {
+    var H = 250;
+    var s = "";
+    s += txt(340, 24, "事件研究的时间轴：估计窗 → 间隔 → 事件窗（示意，非线性刻度）", { size: 13, weight: 700, fill: C.navy });
+    /* axis (schematic, non-linear) */
+    var x0 = 70, x1 = 610, y = 120;
+    s += line(x0, y, x1, y, { stroke: C.axis, w: 1.8 });
+    var pts = [[100, "t−150"], [420, "t−31"], [470, "t−6"], [500, "t=0"], [600, "t+5"]];
+    pts.forEach(function (p) {
+      s += line(p[0], y - 5, p[0], y + 5, { stroke: C.axis, w: 1.5 });
+      s += txt(p[0], y + 22, p[1], { size: 10.5, fill: C.muted });
+    });
+    /* windows */
+    s += rect(76, y - 78, 338, 26, { fill: C.blueSoft, stroke: C.blue, rx: 5 });
+    s += txt(245, y - 60, "估计窗 Estimation window（通常 120–250 个交易日）", { size: 10.5, weight: 700, fill: C.blue });
+    s += rect(426, y - 78, 40, 26, { fill: C.graySoft, stroke: C.gray, rx: 5 });
+    s += txt(446, y - 60, "Gap", { size: 10.5, weight: 700, fill: C.muted });
+    s += rect(506, y - 78, 152, 26, { fill: C.redSoft, stroke: C.red, rx: 5 });
+    s += txt(582, y - 60, "事件窗 Event window", { size: 10.5, weight: 700, fill: C.red });
+    s += txt(500, y - 88, "事件日", { size: 10.5, weight: 700, fill: C.red });
+    /* formulas below */
+    s += rect(70, 160, 270, 66, { fill: C.blueSoft, stroke: C.blueLine, rx: 8 });
+    s += txt(205, 180, "估计窗内拟合模型", { size: 11, weight: 700, fill: C.navy });
+    s += txt(205, 200, "R_i,τ = α_i + β_i R_M,τ + ε_i,τ", { size: 11.5, fill: C.ink });
+    s += rect(360, 160, 280, 66, { fill: C.redSoft, stroke: C.redLine, rx: 8 });
+    s += txt(500, 180, "事件窗内计算", { size: 11, weight: 700, fill: C.red });
+    s += txt(500, 200, "AR = R − (α̂ + β̂R_M)；CAR = ΣAR", { size: 11.5, fill: C.ink });
+    s += txt(340, H - 8, "窗口参数示例：估计窗 [t−132, t−11]，事件窗 [t−5, t+10]（Musk 卖股公告）", { size: 10.5, fill: C.muted });
+    return wrap(H, s);
+  };
+
+  /* ---------- 36. Portfolio sorting deciles ---------- */
+  FIG.sortingDeciles = function () {
+    var H = 300;
+    var f = frame({
+      h: H, xMin: 0, xMax: 10, yMin: -0.2, yMax: 1.4,
+      xTicks: [{ v: 0.5, l: "D1 最大" }, { v: 4.5, l: "规模分位" }, { v: 9.5, l: "D10 最小" }],
+      yTicks: [{ v: -0.2, l: "-0.2" }, { v: 0, l: "0" }, { v: 0.4, l: "0.4" }, { v: 0.8, l: "0.8" }, { v: 1.2, l: "1.2" }],
+      xLabel: "按 size 排序后的十分位（月度超额收益 %，示意）", yLabel: "Excess return (%)"
+    });
+    var s = f.svg;
+    var vals = [0.35, 0.38, 0.42, 0.46, 0.55, 0.62, 0.70, 0.82, 0.95, 1.15];
+    vals.forEach(function (v, i) {
+      var x = f.sx(i + 0.5) - 22;
+      var yT = f.sy(Math.max(v, 0)), yB = f.sy(Math.min(v, 0));
+      s += rect(x, yT, 44, f.B - yT, { fill: i === 9 ? C.green : i === 0 ? C.red : C.blueSoft, stroke: i === 9 ? C.green : i === 0 ? C.red : C.blueLine, rx: 3 });
+      s += txt(f.sx(i + 0.5), f.sy(v) - 8, v.toFixed(2), { size: 10, weight: 700, fill: i === 9 ? C.green : i === 0 ? C.red : C.navy });
+    });
+    s += line(f.sx(0), f.sy(0), f.sx(10), f.sy(0), { stroke: C.axis, w: 1.4 });
+    /* LS arrows */
+    s += arrow(f.sx(9.5), f.sy(1.15) - 22, f.sx(0.5), f.sy(0.35) - 22, { stroke: C.purple, w: 2 });
+    s += txt(f.sx(5), f.sy(0.75) - 30, "L−S 组合 = 做多 D10 + 做空 D1（零成本）", { size: 11.5, weight: 700, fill: C.purple });
+    return wrap(H, s);
+  };
+
+  /* ---------- 37. Drawdown ---------- */
+  FIG.drawdownCurve = function () {
+    var H = 300;
+    var f = frame({
+      h: H, xMin: 0, xMax: 12, yMin: 80, yMax: 135,
+      xTicks: [{ v: 1, l: "t1" }, { v: 3, l: "t3" }, { v: 5, l: "t5" }, { v: 7, l: "t7" }, { v: 9, l: "t9" }, { v: 11, l: "t11" }],
+      yTicks: [{ v: 80, l: "80" }, { v: 90, l: "90" }, { v: 100, l: "100" }, { v: 110, l: "110" }, { v: 120, l: "120" }, { v: 130, l: "130" }],
+      xLabel: "时间（NAV 走势示意）", yLabel: "NAV"
+    });
+    var s = f.svg;
+    var nav = [[1, 100], [2, 112], [3, 120], [4, 105], [5, 118], [6, 130], [7, 104], [8, 115], [9, 126], [10, 108], [11, 100], [12, 96]];
+    var d = "M" + nav.map(function (p) { return n(f.sx(p[0])) + "," + n(f.sy(p[1])); }).join(" L");
+    s += path(d, { stroke: C.blue, w: 2.6 });
+    nav.forEach(function (p) { s += dot(f.sx(p[0]), f.sy(p[1]), 3.4, { fill: C.blue }); });
+    /* drawdown shading from peak 130 to trough 96 */
+    var xPk = f.sx(6), yPk = f.sy(130), xTr = f.sx(12), yTr = f.sy(96);
+    s += path("M" + n(xPk) + "," + n(yPk) + " L" + n(xTr) + "," + n(yTr) + " L" + n(xTr) + "," + n(yPk) + " Z", { fill: C.red, opacity: 0.12, stroke: "none" });
+    s += line(xPk, yPk, xTr, yPk, { stroke: C.red, w: 1.4, dash: "5 4" });
+    s += txt((xPk + xTr) / 2, yPk - 8, "前期高点 130", { size: 10.5, weight: 700, fill: C.red });
+    s += txt(xTr - 4, yTr - 10, "回撤低点 96", { anchor: "end", size: 10.5, weight: 700, fill: C.red });
+    s += rect(80, f.T + 4, 280, 56, { fill: C.redSoft, stroke: C.redLine, rx: 8 });
+    s += txt(220, f.T + 24, "DD_t = (High_t − P_t) / High_t", { size: 11.5, weight: 700, fill: C.red });
+    s += txt(220, f.T + 44, "MDD = max DD_t（此处 (130−96)/130 ≈ 26.2%）", { size: 10.5, fill: C.ink });
+    return wrap(H, s);
+  };
+
+  /* ---------- 38. Call option profit diagram ---------- */
+  FIG.callPayoff = function () {
+    var H = 260;
+    var f = frame({
+      h: H, xMin: 30, xMax: 70, yMin: -12, yMax: 16,
+      xTicks: [{ v: 40, l: "40" }, { v: 50, l: "X=50" }, { v: 60, l: "60" }, { v: 70, l: "70" }],
+      yTicks: [{ v: -12, l: "-12" }, { v: 0, l: "0" }, { v: 8, l: "8" }, { v: 16, l: "16" }],
+      xLabel: "到期股价 S_T（看涨期权，期权费 C = $4）", yLabel: "Profit ($)"
+    });
+    var s = f.svg;
+    /* buyer: -4 until X, then up */
+    var yBe = f.sy(-4);
+    s += path("M" + n(f.sx(30)) + "," + n(yBe) + " L" + n(f.sx(50)) + "," + n(yBe) + " L" + n(f.sx(70)) + "," + n(f.sy(16)), { stroke: C.blue, w: 2.6 });
+    /* writer: mirror */
+    s += path("M" + n(f.sx(30)) + "," + n(f.sy(4)) + " L" + n(f.sx(50)) + "," + n(f.sy(4)) + " L" + n(f.sx(70)) + "," + n(f.sy(-12)), { stroke: C.red, w: 2.6, dash: "7 4" });
+    s += line(f.sx(30), f.sy(0), f.sx(70), f.sy(0), { stroke: C.axis, w: 1.2 });
+    s += txt(f.sx(43), yBe - 8, "买方：最大亏损 = −C", { size: 10.5, weight: 700, fill: C.blue });
+    s += txt(f.sx(63), f.sy(13), "买方盈亏线", { size: 10.5, weight: 700, fill: C.blue });
+    s += txt(f.sx(40), f.sy(4) - 8, "卖方：最大盈利 = +C", { size: 10.5, weight: 700, fill: C.red });
+    s += txt(f.sx(58), f.sy(-10), "卖方盈亏线", { size: 10.5, weight: 700, fill: C.red });
+    s += txt(f.sx(54), yBe + 16, "盈亏平衡点 = X + C", { size: 10, fill: C.muted });
+    return wrap(H, s);
+  };
+
+  /* ---------- 39. Put option profit diagram ---------- */
+  FIG.putPayoff = function () {
+    var H = 260;
+    var f = frame({
+      h: H, xMin: 30, xMax: 70, yMin: -12, yMax: 16,
+      xTicks: [{ v: 40, l: "40" }, { v: 50, l: "X=50" }, { v: 60, l: "60" }, { v: 70, l: "70" }],
+      yTicks: [{ v: -12, l: "-12" }, { v: 0, l: "0" }, { v: 8, l: "8" }, { v: 16, l: "16" }],
+      xLabel: "到期股价 S_T（看跌期权，期权费 P = $3）", yLabel: "Profit ($)"
+    });
+    var s = f.svg;
+    var yBe = f.sy(-3);
+    s += path("M" + n(f.sx(30)) + "," + n(f.sy(13)) + " L" + n(f.sx(50)) + "," + n(yBe) + " L" + n(f.sx(70)) + "," + n(yBe), { stroke: C.green, w: 2.6 });
+    s += path("M" + n(f.sx(30)) + "," + n(f.sy(-13)) + " L" + n(f.sx(50)) + "," + n(f.sy(3)) + " L" + n(f.sx(70)) + "," + n(f.sy(3)), { stroke: C.red, w: 2.6, dash: "7 4" });
+    s += line(f.sx(30), f.sy(0), f.sx(70), f.sy(0), { stroke: C.axis, w: 1.2 });
+    s += txt(f.sx(38), f.sy(13) - 8, "买方：股价跌得越多赚得越多", { size: 10.5, weight: 700, fill: C.green });
+    s += txt(f.sx(63), yBe - 8, "买方最大亏损 = −P", { size: 10.5, weight: 700, fill: C.green });
+    s += txt(f.sx(37), f.sy(3) + 16, "卖方：最大盈利 = +P", { size: 10.5, weight: 700, fill: C.red });
+    s += txt(f.sx(44), yBe + 16, "盈亏平衡点 = X − P", { size: 10, fill: C.muted });
+    return wrap(H, s);
+  };
+
+  /* ---------- 40. Margin account path (final exam Q2) ---------- */
+  FIG.marginPath = function () {
+    var H = 300;
+    var f = frame({
+      h: H, xMin: 0, xMax: 12, yMin: 4000, yMax: 10500,
+      xTicks: [{ v: 1, l: "6/1" }, { v: 3, l: "6/3" }, { v: 5, l: "6/5" }, { v: 7, l: "6/9" }, { v: 9, l: "6/11" }, { v: 11, l: "6/15" }],
+      yTicks: [{ v: 4000, l: "4,000" }, { v: 5000, l: "5,000" }, { v: 7000, l: "7,000" }, { v: 9000, l: "9,000" }, { v: 10000, l: "10,000" }],
+      xLabel: "交易日（2 手黄金期货，每手 100 oz，初始 $10,000）", yLabel: "Margin balance ($)"
+    });
+    var s = f.svg;
+    /* maintenance line */
+    var yM = f.sy(5000);
+    s += line(f.L, yM, f.R, yM, { stroke: C.red, w: 1.6, dash: "6 4" });
+    s += txt(f.R, yM - 8, "维持保证金 Maintenance = $5,000", { anchor: "end", size: 10.5, weight: 700, fill: C.red });
+    var yI = f.sy(10000);
+    s += line(f.L, yI, f.R, yI, { stroke: C.blue, w: 1.2, dash: "3 4" });
+    s += txt(f.L + 6, yI - 6, "初始保证金 Initial = $10,000", { anchor: "start", size: 10.5, weight: 700, fill: C.blue });
+    /* balances: day0 10000, then daily */
+    var bal = [10000, 8800, 8440, 9280, 8840, 8680, 8160, 7320, 7440, 6720, 7080, 4800, 10000];
+    var d = "M" + bal.map(function (b, i) { return n(f.sx(i)) + "," + n(f.sy(b)); }).join(" L");
+    s += path(d, { stroke: C.amber, w: 2.6 });
+    bal.forEach(function (b, i) { s += dot(f.sx(i), f.sy(b), 3.6, { fill: C.amber }); });
+    s += txt(f.R, f.sy(4800) + 20, "4800 < 5000 → Margin call 补 $5,200", { anchor: "end", size: 10.5, weight: 700, fill: C.red });
+    return wrap(H, s);
+  };
+
   /* ============================================================
      Renderer
      ============================================================ */

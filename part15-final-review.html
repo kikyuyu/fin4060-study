@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 15 期末真题冲刺 · FIN 4060 学习站</title>
+<link rel="stylesheet" href="assets/style.css?v=20261027c">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="assets/tex-mml-svg.js" id="MathJax-script" async></script>
+<script>
+(function () {
+  function loadCdn() {
+    if (window.MathJax && window.MathJax.startup) return;
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-svg.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  window.addEventListener('load', function () { setTimeout(loadCdn, 400); });
+})();
+</script>
+    <script src="assets/figures.js?v=20261212a"></script>
+    <script src="assets/mindmap.js"></script>
+    <script src="assets/marks.js?v=20261027d"></script>
+</head>
+<body data-page="part15" data-root="">
+
+<header id="site-topbar"></header>
+
+<div class="layout">
+  <aside class="toc" id="site-toc"></aside>
+  <main>
+
+    <div class="hero">
+      <div class="kicker">Final Exam 2025/12/18 · Mock Final · 主观题考点</div>
+      <h1>Part 15 期末真题冲刺</h1>
+      <p>本部分汇总两份期末卷与一份主观题押题清单：<strong>2025 期末真题</strong>（15 道选择题 + 1 道主观题 + 3 道计算题，2 小时闭卷）、<strong>Mock Final</strong>（与真题共享 Q6–Q15，另有 5 道选择题与 4 道主观题）、<strong>主观题考点</strong>（回购 / 央行操作 / T-bill 风险 / 美联储使命）。所有答案均经独立复核。</p>
+      <div class="tags">
+        <span>考试公式清单</span><span>15 道 MCQ 详解</span><span>事件研究主观题</span><span>保证金计算 15 分</span><span>远期套利 10 分</span><span>公司债报价</span><span>流动性螺旋</span><span>盈亏图</span>
+      </div>
+    </div>
+
+    <div id="mindmap-host"></div>
+
+    <!-- ============ 1. 考试情报 ============ -->
+    <section id="s1">
+      <h2 class="sec" data-short="1. 考试情报与公式">1. 考试情报与官方公式清单 <span class="badge">Exam Format</span></h2>
+      <div class="lec-meta"><span>4060 final exam.pdf 卷首 · slides 2–3</span></div>
+
+      <div class="grid2">
+        <div class="box note">
+          <div class="box-title">▸ 2025 Final 卷面结构</div>
+          <ul>
+            <li><strong>2 小时，闭卷</strong>；公式卷面提供；</li>
+            <li><strong>Section A</strong>：15 道选择题 × 4 分 = 60 分（答答题卡）；</li>
+            <li><strong>Section B</strong>：1 道主观题 10 分 + 3 道计算题 30 分（答答卷册）；</li>
+            <li>要求：<strong>清晰定义所有记号</strong>、书写工整、答短答到点。</li>
+          </ul>
+        </div>
+        <div class="box tip">
+          <div class="box-title">▸ 备考策略</div>
+          <ul>
+            <li>计算题三大金刚：<strong>保证金表格（15 分）、远期套利（10 分）、债券 / 货币市场报价</strong>——套路固定，必须拿满；</li>
+            <li>主观题背<strong>框架句</strong>：事件研究五步、流动性螺旋、套保 vs 投机；</li>
+            <li>MCQ 注意 <strong>32 进制报价、bid/ask 方向、OI 四格表、期权方向表</strong>四个陷阱。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box def">
+        <div class="box-title">▸ 试卷提供的公式（官方清单）</div>
+        <ol>
+          <li>货币市场折现收益率：\( i_d = \dfrac{P_f - P_0}{P_f}\times\dfrac{360}{n} \)</li>
+          <li>货币市场单利收益率：\( i_{ss} = \dfrac{P_f - P_0}{P_0}\times\dfrac{360}{n} \)</li>
+          <li>债券等价收益率：\( i_{bey} = \dfrac{P_f - P_0}{P_0}\times\dfrac{365}{n} \)</li>
+          <li>债券估值：\( V_b = \dfrac{INT}{m}\cdot\dfrac{1-(1+r_b/m)^{-mN}}{r_b/m} + M(1+r_b/m)^{-mN} \)</li>
+          <li>应计利息：\( \dfrac{INT}{2}\times\dfrac{\text{距上次付息天数}}{\text{付息期实际天数}} \)</li>
+          <li>股票回报：\( R_t = \dfrac{P_t - P_{t-1} + D_t}{P_{t-1}} \)</li>
+          <li>连续复利：\( Ae^{rT} \) 与 \( Ae^{-rT} \)</li>
+          <li>远期价格：\( F = S_t e^{r(T-t)} \)</li>
+          <li>期权内在价值：Call \( \max(S-X,0) \)；Put \( \max(X-S,0) \)</li>
+          <li>Sharpe 比率：\( SR = \dfrac{E(R)-R_f}{\sigma(R)} \)</li>
+          <li>CAPM：\( R_t^e = \alpha + \beta R_t^{M,e} + \varepsilon_t \)</li>
+          <li>因子模型：\( R_t^e = \alpha + \beta_M R_t^{M,e} + \beta_{HML}R_t^{HML} + \beta_{SMB}R_t^{SMB} + \varepsilon_t \)</li>
+        </ol>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 2. Final MCQ ============ -->
+    <section id="s2" data-exgroup>
+      <h2 class="sec" data-short="2. Final 2025 选择题">2. 2025 Final Section A：15 道选择题 <span class="badge mock-badge">Final 2025</span></h2>
+      <p class="lede">其中 Q6–Q15 与 Mock Final 完全同题（见 §4 标注）。每题 4 分。</p>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 国债期货报价 <span class="kbd">Final 2025</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">March T-bond futures quote: $100,000 face; points in 32nds of 100%. Open 89-12, High 89-24, Low 88-22, Close 89-22, Open Interest 55,210. You went long at the open. Which is/are true?
+        <br>I. At the end of the day, your margin account would be increased.&nbsp;&nbsp;II. 55,210 contracts were traded that day.&nbsp;&nbsp;III. You agreed to deliver $100,000 face T-bonds in March in exchange for $89,120.&nbsp;&nbsp;IV. You agreed to purchase $100,000 face T-bonds in March in exchange for $89,375.
+        <br>A) I, II, IV&nbsp;&nbsp;B) I, III&nbsp;&nbsp;C) I, II, III&nbsp;&nbsp;D) I, IV&nbsp;&nbsp;E) IV</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>做多开仓价 = Open = 89-12 = 89.375% → $89,375；收盘 89-22 = 89.6875% &gt; 开仓价 → 当日盈利，保证金账户余额<strong>增加</strong> → I ✓。</li>
+            <li>Open interest 55,210 是<strong>未平仓合约总量</strong>，不是当日成交量 → II ✗。</li>
+            <li>多头是「买入交割」而非「交付」→ III ✗；IV ✓（100,000 × 89.375% = $89,375）。</li>
+            <li>答案 <strong>D（I 和 IV）</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D</strong>。89-12 = $89,375；收盘高于开仓 → 多头当日盈利；OI ≠ 成交量。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 期权报价的期限与平价关系 <span class="kbd">Final 2025</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">IRQ stock $45.23. March 50 put last 6.55; March 50 call last 2.25; June 50 call last 2.25 (100 shares/contract). The June put should cost:
+        <br>I. more than $477.&nbsp;&nbsp;II. more than $655.&nbsp;&nbsp;III. more than the March and June 50 calls.&nbsp;&nbsp;IV. more than the March 50 call but no more than the June 50 call.
+        <br>A) IV&nbsp;&nbsp;B) I&nbsp;&nbsp;C) I, II, III&nbsp;&nbsp;D) I, III&nbsp;&nbsp;E) I, II, IV</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>I：put 内在价值 = (50 − 45.23) × 100 = $477，美式 put 还有正的时间价值 → 价格 &gt; $477 ✓。</li>
+            <li>II：同 strike 下美式期权期限越长价值越高 → June put &gt; March put = $655 ✓。</li>
+            <li>III：美式 put-call 无套利：\(P \ge C + (X - S) = 225 + 477\)（本金时间价值忽略时严格更大）→ June put 远大于两份 call 的 $225 ✓；March put $655 也大于 $225 ✓。</li>
+            <li>IV 与 II、III 矛盾 ✗。答案 <strong>C（I、II、III）</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>C</strong>。内在价值 477 + 期限单调性 + 美式 put-call 关系是三个支点。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 限价订单簿（详解见 Part 12） <span class="kbd">Final 2025</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Buy limit 1,000 shares at $125.00 into: Asks 3,600@125.90 / 1,400@125.50 / 2,200@125.00 / 200@124.90 / 400@124.30. Average fill price?
+        <br>A) 124.20&nbsp;&nbsp;B) 124.30&nbsp;&nbsp;C) 124.65&nbsp;&nbsp;D) 124.70&nbsp;&nbsp;E) 125.00</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>吃单：400@124.30 + 200@124.90 + 400@125.00 = 1,000 股。</li>
+            <li>均价 = (49,720 + 24,980 + 50,000)/1,000 = <strong>$124.70</strong>。答案 <strong>D</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D）$124.70</strong>。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> Put 到期 payoff <span class="kbd">Final 2025</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">If the strike price of a put option is X and the stock price is \(S_T\) at expiration, the payoff to the holder at expiration is:
+        <br>A) \(S_T - X\)&nbsp;&nbsp;B) \(X - S_T\)&nbsp;&nbsp;C) 0&nbsp;&nbsp;D) none of the above</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>到期 payoff = \( \max(X - S_T,\, 0) \)——当 \(S_T &gt; X\) 时为 0，B 会给出负值。</li>
+            <li>「max」结构不属于任何单项 → 答案 <strong>D</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D</strong>。payoff 是截断函数 max(X−S_T, 0)，不是裸的 X−S_T。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 永不行权提前的期权 <span class="kbd">Final 2025</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Which of the following option(s) will never be exercised early?
+        <br>A) American call on dividend-paying stocks&nbsp;&nbsp;B) American call on non-dividend-paying stocks&nbsp;&nbsp;C) American put on dividend-paying stocks&nbsp;&nbsp;D) American put on non-dividend-paying stocks&nbsp;&nbsp;E) Both (b) and (d)</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>不分红股票的美式 call：提前行权只能拿到 S − X，而持有 alive 的 call 价值严格更高（保留了上涨期权 + 行权价的时间价值）→ <strong>never exercised early</strong>。</li>
+            <li>Put 可能提前行权（深度价内时拿走 X 的利息）；分红股 call 在巨额除息前可能提前行权。答案 <strong>B</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B</strong>。不分红 + 美式 call = 唯一「永不提前行权」的组合。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> T-bill 买卖价（同 Mock Q6） <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A $10,000 face, 180-day T-bill is quoted 2.75 bid, 2.65 ask (bank discount basis). You could buy this bill at ____ or sell it at ____.
+        <br>A) $9,864.36; $9,869.23&nbsp;&nbsp;B) $9,869.23; $9,864.36&nbsp;&nbsp;C) $9,867.50; $9,862.50&nbsp;&nbsp;D) None&nbsp;&nbsp;E) $9,862.50; $9,867.50</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>买入按 <strong>ask 折现率 2.65%</strong>：\(10{,}000\times(1-0.0265\times180/360) = \mathbf{\$9{,}867.50}\)。</li>
+            <li>卖出按 <strong>bid 折现率 2.75%</strong>：\(10{,}000\times(1-0.0275\times0.5) = \mathbf{\$9{,}862.50}\)。答案 <strong>E</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>E</strong>。买入付 ask 价（贵），卖出收 bid 价（便宜）。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 由 ask yield 反推报价（详解见 Part 11） <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Ask yield 5.488% on a 6% coupon Treasury bond maturing in 8 years, $1,000 face. Quoted cost?
+        <br>A) 103-7&nbsp;&nbsp;B) 103-10&nbsp;&nbsp;C) 103-8&nbsp;&nbsp;D) 103-6&nbsp;&nbsp;E) 103-9</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>\(V_b = 30\times[1-(1.02744)^{-16}]/0.02744 + 1000(1.02744)^{-16} \approx \$1{,}032.79\) = 103.2795%。</li>
+            <li>0.2795 × 32 = 8.94 ≈ 9 → <strong>103-9，答案 E</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>E）103-9</strong>。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 由 BEY 反推价格 <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">What is the price of a 182-day money market security with face value $7,000 if the bond equivalent yield is 3.574%?
+        <br>A) $6,452.39&nbsp;&nbsp;B) $6,877.44&nbsp;&nbsp;C) $6,725.36&nbsp;&nbsp;D) $6,634.47&nbsp;&nbsp;E) $6,925.48</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>BEY 用 365 天、按购买价计息：\( i_{bey} = \dfrac{P_f - P_0}{P_0}\times\dfrac{365}{n} \)。</li>
+            <li>\( P_0 = \dfrac{7{,}000}{1 + 0.03574\times182/365} = \dfrac{7{,}000}{1.01782} = \mathbf{\$6{,}877.44} \)。答案 <strong>B</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B）$6,877.44</strong>。BEY → 价格用「除」而不是乘折现率。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 有效性判定（详解见 Part 12） <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Large numbers of investors cannot earn abnormal returns from using publicly-available financial information. This is evidence that markets are:
+        <br>A) Weak form&nbsp;&nbsp;B) Semi-strong form&nbsp;&nbsp;C) Strong form&nbsp;&nbsp;D) Cannot decide&nbsp;&nbsp;E) Either one is correct</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B）Semi-strong form</strong>。公开信息 → 半强式；历史价格 → 弱式；内幕 → 强式。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 股票与债券的区别（详解见 Part 12） <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Common stocks typically have which of the following that bonds do not have? (I voting rights; II fixed cash flows; III set maturity; IV tax deductibility to investors)
+        <br>A) IV&nbsp;&nbsp;B) I&nbsp;&nbsp;C) I–IV&nbsp;&nbsp;D) I, II, IV&nbsp;&nbsp;E) II, III, IV</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B）I only</strong>。投票权是股票独有。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 备兑买入：期权 + 股票组合 <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">An investor is committed to purchasing 100 shares of World Port Management stock in six months. The stock is at $45 and she buys a six-month call with a strike of $50 for $250. At expiration the stock is at $54. What is the net economic gain or loss on the entire stock/option portfolio?
+        <br>A) $500&nbsp;&nbsp;B) −$750&nbsp;&nbsp;C) $400&nbsp;&nbsp;D) −$500&nbsp;&nbsp;E) −$900</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-cn">中文分析</span><p>她必须买入 100 股（承诺），用 call 锁定买入价：行权以 50 买入价值 54 的股票，每股省 4 元，共省 400；扣除权利金 250 → 净经济收益 = 400 − 250 = <strong>+$150</strong>。等价算法：不行权要付 5,400；行权总成本 = 50×100 + 250 = 5,250；省 150。</p></div>
+          <ol class="steps">
+            <li>期权毛收益 = (54 − 50) × 100 = $400；净收益 = 400 − 250 = <strong>$150</strong>。</li>
+            <li>注意：<strong>$150 不在任何选项中</strong>。最接近命题意图的是 C) $400（期权毛收益，未扣权利金）。严格计算应以 $150 为准——此题按 Saunders 题库改编，官方 key 疑为 C。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>严格答案 <strong>+$150</strong>（选项疑漏）；若必须选则 <strong>C）$400</strong> 是毛收益口径。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 国库券拍卖 <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">In the T-bill auction process, the competitive bidder is guaranteed a ____ and a noncompetitive bidder is guaranteed a ____.
+        <br>A) maximum price; given quantity&nbsp;&nbsp;B) minimum price; maximum quantity&nbsp;&nbsp;C) maximum price; minimum price&nbsp;&nbsp;D) minimum price; maximum price&nbsp;&nbsp;E) None</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>单一价格拍卖：所有中标者按 stop-out 价格成交。竞争性投标者报收益率，<strong>中标者的成交价（stop-out）不高于其投标价</strong>——即保证了「最高支付价」；</li>
+            <li>非竞争性投标者只报数量、按 stop-out 成交 → 保证拿到<strong>申报的数量</strong>（上限 $500 万）。</li>
+            <li>答案 <strong>A</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>A</strong>。竞争性：保证最高价格；非竞争性：保证给定数量。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 最高要求回报率（详解见 Part 11） <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Which bond is likely to have the highest required rate of return? (AA callable / AA noncallable / AAA callable / AAA noncallable corporate; high-quality muni)</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>A）AA-rated callable corporate bond</strong>。信用差 + 含赎回权双重溢价。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 主动基金的 beta <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">\(r_{passive}=6\%+u_t\); \(r_{active}=1.8\%+1.1\,r_{index}+\varepsilon_t\). The active mutual fund's beta (w.r.t. the stock index) is:
+        <br>A) 0&nbsp;&nbsp;B) 0.909&nbsp;&nbsp;C) 1&nbsp;&nbsp;D) 1.1&nbsp;&nbsp;E) 1.018</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D）1.1</strong>。beta = 指数收益率前的系数，与截距无关。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 杠杆对冲基金的 beta <span class="kbd">Final 2025</span><span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">The hedge fund runs the active strategy long-short with 4× leverage: \(r_{HF} = 4\times(r_{active} - r_{index})\). The hedge fund's beta is:
+        <br>A) 0&nbsp;&nbsp;B) 0.1&nbsp;&nbsp;C) 0.4&nbsp;&nbsp;D) 1.1&nbsp;&nbsp;E) 4.4</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>展开：\(r_{HF} = 4\times(1.8\% + 1.1\,r_{index} + \varepsilon - r_{index}) = 7.2\% + 0.4\,r_{index} + 4\varepsilon\)。</li>
+            <li>beta = <strong>0.4</strong>。答案 <strong>C</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>C）0.4</strong> = 4 × (1.1 − 1)。</p></div>
+        </div></details>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 3. Final 主观题与计算题 ============ -->
+    <section id="s3">
+      <h2 class="sec" data-short="3. Final Section B">3. 2025 Final Section B：主观题与计算题 <span class="badge mock-badge">Final 2025</span></h2>
+      <div class="lec-meta"><span>主观题 10 分 + 计算题 30 分</span></div>
+
+      <h3 class="sub" data-short="3.1 主观题">3.1 主观题：宁德时代定增的事件研究（10 分）</h3>
+      <p>完整五步行答案与事件日论证见 <a href="part12-stock-markets.html">Part 12 练习 Q4</a>。要点速记：<strong>五步 = 定义事件与事件日 → 估计窗（事件窗之前 120–250 日）→ 估计市场模型 → 事件窗内算 AR/CAR → t 检验</strong>；事件日选 <strong>首次公告 2021/8/12</strong>（半强式有效下价格在信息首次公开时即反应，完成公告几乎无增量信息）。</p>
+
+      <h3 class="sub" data-short="3.2 计算题 1">3.2 计算题 1：读公司债报价（5 分）</h3>
+      <div class="box note">
+        <div class="box-title">▸ 题目</div>
+        <p>Home Depot 公司债（$1,000 par，半年付息）：Coupon 4.625%，Maturity August 2015，Moody's/S&amp;P/Fitch = <strong>Baa1 / BBB+ / BBB+</strong>，High 98.281，Low 97.362，Last 97.726，Change 0.286，Yield 5.49%。</p>
+        <p>(a) 当日价格波动区间（美元）？(b) 每期票息多少美元？(c) 该评级意味着什么风险水平？</p>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE</span> 完整解答</div>
+        <div class="ex-body">
+          <ol class="steps">
+            <li>(a) 价格以「面值百分比」报价：High = $982.81，Low = $973.62（区间 $973.62 – $982.81）。</li>
+            <li>(b) 每期票息 \(= 1{,}000\times4.625\%\times\frac{1}{2} = \mathbf{\$23.125}\)（年票息 $46.25 的一半）。</li>
+            <li>(c) Baa1/BBB+/BBB+：<strong>split rating（评级分歧）</strong>——标普与惠誉 BBB+ 属投资级（BBB− 及以上），穆迪 Baa1 已属投机级一档（Baa3 是投资级底线）；整体接近<strong>投资级下限</strong>，信用风险中等偏低但非无风险，机构可持有的边界品种。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) High $982.81, Low $973.62. (b) $23.125 per coupon. (c) Baa1/BBB+/BBB+ straddles the investment-grade boundary: investment grade for S&amp;P/Fitch, one notch into speculative for Moody's — medium-low credit risk.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(a) $982.81 / $973.62；(b) $23.125；(c) 投资级下限的 split rating。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="3.3 计算题 2">3.3 计算题 2：黄金期货保证金账户（15 分）</h3>
+      <div class="box note">
+        <div class="box-title">▸ 题目</div>
+        <p>6 月 1 日上午以 <strong>$880/oz</strong> 买入 2 手 12 月黄金期货；合约规模 100 oz/手；初始保证金 <strong>$5,000/手（共 $10,000）</strong>；维持保证金 <strong>$2,500/手（共 $5,000）</strong>。价格路径：6/1 874.0 → 6/2 872.2 → 6/3 876.4 → 6/4 874.2 → 6/5 873.4 → 6/8 870.8 → 6/9 866.6 → 6/10 867.2 → 6/11 863.6 → 6/12 865.4 → 6/15 854.0。补全表格。</p>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE</span> 完整表格（每 $1 波动 = $200）</div>
+        <div class="ex-body">
+          <div class="tablewrap">
+          <table class="data">
+            <thead><tr><th>Day</th><th>Futures Price</th><th>Daily Gain (Loss)</th><th>Cumulative</th><th>Margin Balance</th><th>Margin Call</th></tr></thead>
+            <tbody>
+              <tr><td>—</td><td>880.0</td><td>—</td><td>—</td><td>10,000</td><td>—</td></tr>
+              <tr><td>6/1</td><td>874.0</td><td>−1,200</td><td>−1,200</td><td>8,800</td><td>—</td></tr>
+              <tr><td>6/2</td><td>872.2</td><td>−360</td><td>−1,560</td><td>8,440</td><td>—</td></tr>
+              <tr><td>6/3</td><td>876.4</td><td>+840</td><td>−720</td><td>9,280</td><td>—</td></tr>
+              <tr><td>6/4</td><td>874.2</td><td>−440</td><td>−1,160</td><td>8,840</td><td>—</td></tr>
+              <tr><td>6/5</td><td>873.4</td><td>−160</td><td>−1,320</td><td>8,680</td><td>—</td></tr>
+              <tr><td>6/8</td><td>870.8</td><td>−520</td><td>−1,840</td><td>8,160</td><td>—</td></tr>
+              <tr><td>6/9</td><td>866.6</td><td>−840</td><td>−2,680</td><td>7,320</td><td>—</td></tr>
+              <tr><td>6/10</td><td>867.2</td><td>+120</td><td>−2,560</td><td>7,440</td><td>—</td></tr>
+              <tr><td>6/11</td><td>863.6</td><td>−720</td><td>−3,280</td><td>6,720</td><td>—</td></tr>
+              <tr><td>6/12</td><td>865.4</td><td>+360</td><td>−2,920</td><td>7,080</td><td>—</td></tr>
+              <tr><td>6/15</td><td>854.0</td><td>−2,280</td><td>−5,200</td><td>4,800</td><td><strong>5,200</strong></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <ol class="steps">
+            <li>6/15 余额 4,800 &lt; 维持保证金 5,000 → <strong>margin call = 10,000 − 4,800 = $5,200</strong>（补足到<strong>初始</strong>保证金，不是只补到维持线）。</li>
+            <li>全表逐日「日盈亏 = (当日价 − 前价) × 100 oz × 2 手」；保证金余额 = 前余额 + 日盈亏（6/15 补缴后回到 10,000）。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>见上表。<strong>唯一一次追缴发生在 6/15：$5,200</strong>。易错点：追缴金额补到初始保证金；累积盈亏列不含追缴影响。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <h3 class="sub" data-short="3.4 计算题 3">3.4 计算题 3：股票期货定价与套利（10 分）</h3>
+      <div class="box note">
+        <div class="box-title">▸ 题目</div>
+        <p>股票现价 $60，连续复利无风险利率 10%/年，期限 6 个月。(a) 期货价格应为多少？(b) 若 Trader A 报价 $66.08，是高估还是低估？(c) 构造套利：用表格给出 t 与 T 在期货、标的、现金三个账户的头寸，设到期股价 $70。(d) 若到期股价改为 $40，套利利润变不变？</p>
+      </div>
+      <div class="example">
+        <div class="ex-head"><span>EXAMPLE</span> 完整解答</div>
+        <div class="ex-body">
+          <ol class="steps">
+            <li>(a) \( F = 60e^{0.10\times0.5} = 60e^{0.05} = \mathbf{\$63.08} \)。</li>
+            <li>(b) 66.08 &gt; 63.08 → <strong>over-valued</strong>。</li>
+            <li>(c) 套利组合（今天净现金流 0）：买入 1 股（−60）；卖出 1 份期货（0）；借入 $60（+60）。到期：按期货价卖出股票收 66.08，偿还借款 60e^{0.05} = 63.08 → 利润 = 66.08 − 63.08 = <strong>$3.00</strong>。若 S_T = 70：70 + (66.08−70) − 63.08 = 3.00 ✓。</li>
+            <li>(d) 不变：S_T = 40 时 40 + (66.08 − 40) − 63.08 = <strong>$3.00</strong>。套利利润 = F* − Se^{r(T−t)}，与到期股价无关——这正是「无风险」的含义。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(a) \(60e^{0.05}=\$63.08\). (b) Over-valued. (c) Buy the stock, short the futures, borrow $60: at T receive 66.08, repay 63.08 → <b>$3.00</b>. (d) Unchanged — the profit \(F^{*} - S_t e^{r(T-t)}\) is independent of \(S_T\).</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(a) $63.08；(b) 高估；(c) 买股 + 卖期货 + 借钱，利润 $3.00；(d) 不变。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 4. Mock Final 独有题目 ============ -->
+    <section id="s4" data-exgroup>
+      <h2 class="sec" data-short="4. Mock Final 独有题目">4. Mock Final 独有题目（Q1–Q5 + 主观题） <span class="badge mock-badge">Mock Final</span></h2>
+      <p class="lede">Mock 的 Q6–Q15 与 2025 Final 同题（见 §2）。以下为 Mock 独有的 5 道选择题与 4 道主观题。</p>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 卖 put 的盈亏区间 <span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A speculator may write a put option with an exercise price of $15 and earn a $3 premium only if he thought the stock price would…
+        <br>A) rise above $18 or fall below $12&nbsp;&nbsp;B) stay above $15&nbsp;&nbsp;C) fall below $18&nbsp;&nbsp;D) stay above $12&nbsp;&nbsp;E) volatility would increase</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>D）stay above $12</strong>。盈亏平衡 = X − 权利金 = $12；保持在 12 以上才能确保权利金落袋（详解见 Part 14 练习 Q3）。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 头寸的方向识别 <span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">You have taken a stock option position and, if the stock's price increases, you could lose a fixed small amount of money, but if the stock's price decreases, your gain increases. You must have ____.
+        <br>A) written a call&nbsp;&nbsp;B) written a put&nbsp;&nbsp;C) bought a put&nbsp;&nbsp;D) bought a call&nbsp;&nbsp;E) purchased a straddle</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>股价上涨 → 损失有上限且很小（权利金）；股价下跌 → 盈利不断增加 → 这是<strong>卖出看涨期权（short call）</strong>的盈亏形态：最大盈利 = 权利金，下跌时 call 变成废纸、赚全部权利金。</li>
+            <li>答案 <strong>A</strong>。（卖出 put 则是「上涨赚权利金、下跌亏损扩大」。）</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>A）written a call</strong>。涨 → 亏有限（权利金）；跌 → 赚权利金。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 美式 put 的正相关因素 <span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Which are always positively related to the price of an <b>American put</b>? &lt;1&gt; stock price; &lt;2&gt; time to expiration; &lt;3&gt; volatility; &lt;4&gt; dividend.
+        <br>A) 1,2,3&nbsp;&nbsp;B) 2,3,4&nbsp;&nbsp;C) 1,4&nbsp;&nbsp;D) 1,3,4&nbsp;&nbsp;E) 1,2,3,4</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <ol class="steps">
+            <li>查 Part 14 方向表的美式 put 列：S（−）、X（+）、T（+）、σ（+）、r（−）、Dividend（+）。</li>
+            <li>与 put 价格恒正相关的是 &lt;2&gt; 期限、&lt;3&gt; 波动率、&lt;4&gt; 股息 → 答案 <strong>B</strong>。</li>
+          </ol>
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B）2, 3, 4</strong>。股价与美式 put 负相关，利率也负相关。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 持仓量四格表（详解见 Part 14） <span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">One party opens a new position and the counterparty closes an existing position. Changes in open interest and trading volume?
+        <br>A) Decreased, Unchanged&nbsp;&nbsp;B) Unchanged, Increased&nbsp;&nbsp;C) Unchanged, Unchanged&nbsp;&nbsp;D) Increased, Increased&nbsp;&nbsp;E) Decreased, Increased</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>B</strong>。头寸换手 → OI 不变；一笔成交 → 成交量 +1。</p></div>
+        </div></details>
+      </div>
+
+      <div class="exercise" data-ex>
+        <div class="ex-title"><span class="lbl lbl-en">Q<span class="num"></span></span> 期货低估套利（详解见 Part 14） <span class="kbd mock">Mock Final</span></div>
+        <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">S = $30, r = 10% (cc), 3-year futures quoted $35. Guaranteed arbitrage?
+        <br>A) Short futures, long asset, borrow&nbsp;&nbsp;B) Short futures, long asset, invest&nbsp;&nbsp;C) Long futures, long asset, borrow&nbsp;&nbsp;D) Long futures, short asset, borrow&nbsp;&nbsp;E) Long futures, short asset, invest</p></div>
+        <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+          <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p><strong>E</strong>。理论价 \(30e^{0.3}\approx40.50&gt;35\) → 低估 → 买期货、卖空标的、资金贷出。</p></div>
+        </div></details>
+      </div>
+
+      <h3 class="sub" data-short="4.1 Mock 主观题">4.1 Mock Final 主观题 Q1–Q4（每题 10 分）</h3>
+
+      <div class="example">
+        <div class="ex-head"><span>Q1</span> 房产流动性与银行贷款（流动性螺旋）</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">You are buying a home you expect to live in for five years; future buyers move frequently. A house and an apartment are equally attractive. (1) If the house is expected to be harder to trade than the apartment, which property will the bank be more willing to lend heavily against? (2) If suddenly many more properties are for sale than there are buyers, how could market liquidity evolve?</p></div>
+          <ol class="steps">
+            <li>(1) 银行更愿意给<strong>公寓</strong>放高额贷款。抵押贷款的价值取决于抵押品的<strong>变现能力</strong>：难交易的房产 = 流动性差 = 处置折价大 → 银行会降低 LTV / 提高 haircut；公寓易转手，银行风险小。</li>
+            <li>(2) 供给 &gt; 需求 → 房价下跌 → <strong>抵押品价值缩水 → 银行收紧贷款 / 要求追加担保 → 购房者被迫出售 → 供给进一步增加 → 价格再跌</strong>：典型的<strong>流动性螺旋（liquidity spiral）</strong>，与 Part 2 的 2015 年股灾杠杆螺旋同一机制（资产价格 ↔ 融资能力相互强化）。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>(1) The apartment: collateral value depends on liquidity, so the bank lends more against the easily-traded property. (2) More supply than demand pushes prices down; falling collateral values force banks to cut lending and margin-call borrowers, whose forced sales add supply — a self-reinforcing liquidity spiral.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(1) 公寓（抵押品流动性决定贷款额度）；(2) 价格下跌 → 融资收缩 → 被迫抛售 → 价格再跌的流动性螺旋。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>Q2</span> 期货为何既能投机又能套保</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Explain why a futures contract can be used for either speculation or hedging.</p></div>
+          <ol class="steps">
+            <li>期货的本质是<strong>把未来交易的价格锁定在今天的期货价上</strong>，盈亏 = 期货价变动 × 数量。用途取决于交易者<strong>是否已有现货敞口</strong>。</li>
+            <li><strong>投机</strong>：没有现货敞口的交易者赌价格方向——预期上涨则做多（价涨 → 保证金账户每日进账），预期下跌则做空；保证金制度提供杠杆；</li>
+            <li><strong>套保</strong>：已有现货敞口者用期货<strong>对冲</strong>：建筑商担心螺纹钢涨价 → 买入期货锁定成本（现货多付的钱由期货盈利抵消）；农场主担心小麦跌价 → 卖出期货锁定售价；</li>
+            <li>同一合约、同一定价公式，差别只在动机与初始敞口：<strong>投机者把期货当收益来源，套保者把期货当保险</strong>。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>A futures contract locks in a future transaction price. A speculator with no underlying exposure bets on the direction (long if bullish, short if bearish, with leverage from margin). A hedger offsets an existing exposure (e.g., a builder long rebar futures locks in costs; a farmer short wheat futures locks in the selling price). Futures gains offset spot losses — the contract is income to one and insurance to the other.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>期货锁定未来价格：投机者赌方向赚价差；套保者用期货盈利抵消现货损失。动机与初始敞口决定用途。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>Q3</span> 三个头寸的盈亏图</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">Plot the profit diagram for: (1) a long position in a stock; (2) a short position in a call; (3) a long stock combined with a short call.</p></div>
+          <ol class="steps">
+            <li>(1) <strong>多头股票</strong>：过 (S₀, 0) 的 45° 直线——S_T 高于买入价赚、低于亏，线性对称。</li>
+            <li>(2) <strong>卖出看涨</strong>：S_T ≤ X 时水平线 +C（权利金落袋）；S_T &gt; X 后以 45° 下行，每涨 1 元亏 1 元，理论上无上限（见 Part 14 图）。</li>
+            <li>(3) <strong>备兑看涨（covered call）</strong>：把两条线相加——S_T ≤ X 段：利润 = S_T − S₀ + C（斜率 +1）；S_T &gt; X 段：收益<strong>封顶</strong>于 X − S₀ + C（斜率 0）。用权利金换封顶收益，适合「温和看涨」。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>(1) 45° 直线；(2) 权利金水平段 + X 处折点向下；(3) 两段折线：X 以下斜率 +1、X 以上水平封顶。</p></div>
+          </div></details>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span>Q4</span> 选 45 还是 55 的看涨期权</div>
+        <div class="ex-body">
+          <div class="q-block"><span class="lbl lbl-en">EN</span><p class="en-q">A stock is priced at $50. You are bullish and consider March calls with strikes $45 (priced $8.50) and $55 (priced $2.75). What should you consider in deciding which to purchase if you do not plan on exercising prior to maturity? Be specific.</p></div>
+          <ol class="steps">
+            <li><strong>盈亏平衡点</strong>：45-call 需涨到 45 + 8.50 = <strong>$53.50</strong> 才开始盈利；55-call 需涨到 55 + 2.75 = <strong>$57.75</strong>——比现价需要多涨 15.5%。</li>
+            <li><strong>最大损失</strong>：两者都限亏权利金——45-call 每份 $850，55-call 每份 $275；价内 45-call 贵但「实」，价外 55-call 便宜但「虚」。</li>
+            <li><strong>杠杆与上涨空间</strong>：55-call 权利金低 → 同样本金可买更多份数；若股价大涨（如到 $65），55-call 回报率更高（赚 (65−57.75)×100 = $725/份，≈ 264%）；45-call 回报 (65−53.50)×100 = $1,150/份，≈ 135%。</li>
+            <li><strong>决策</strong>：预期<strong>温和上涨</strong>（到 53.5–57.75 区间）→ 选 45-call（盈亏平衡低、赢面大）；预期<strong>大幅上涨</strong>或只想用少量资金博高弹性 → 选 55-call。结论取决于你对涨幅的预判与风险承受能力。</li>
+          </ol>
+          <details class="answer"><summary>查看解答 / Answer</summary><div class="ans-body">
+            <div class="q-block"><span class="lbl lbl-ans">EN Answer</span><p>Compare breakevens ($53.50 vs $57.75), maximum loss ($850 vs $275 per contract) and leverage: the 45 call wins for a moderate rally (lower breakeven, higher win probability); the 55 call offers more contracts and higher percentage upside if the stock surges. The choice depends on the expected magnitude of the rise and risk tolerance.</p></div>
+            <div class="q-block"><span class="lbl lbl-ans">中文答案</span><p>看三点：盈亏平衡（53.50 vs 57.75）、最大损失（850 vs 275）、预期涨幅与杠杆。温和看涨买 45，博大涨买 55。</p></div>
+          </div></details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ============ 5. 主观题考点清单 ============ -->
+    <section id="s5">
+      <h2 class="sec" data-short="5. 主观题考点清单">5. 主观题押题清单 <span class="badge">主观题考点.docx</span></h2>
+      <div class="lec-meta"><span>主观题考点.docx（4 题）</span></div>
+
+      <div class="box key">
+        <div class="box-title">▸ A2 · Repo 的法律形式与经济实质</div>
+        <p><strong>Q</strong>：解释回购协议的法律形式与经济实质为何不同；若抵押品价格暴跌，保护现金出借方的五种机制？</p>
+        <p><strong>A</strong>：法律形式 = 交易商今天「卖出」证券、约定未来以固定价「买回」；经济实质 = <strong>有抵押的现金贷款</strong>，两价之差即 repo 利息。五重保护：<strong>① 抵押品</strong>（美债 / 机构债）；<strong>② 折扣率 haircut</strong>（出借额低于市值，留出缓冲）；<strong>③ 每日盯市</strong>（不足即 margin call）；<strong>④ 净额结算</strong>（违约只结净额）；<strong>⑤ 法律可执行性</strong>（破产时仍能处置抵押品）。</p>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ A3 · 央行的正回购 vs 逆回购（跟着钱走）</div>
+        <p><strong>Q</strong>：从央行与交易商两个角度区分正回购与逆回购；央行逆回购操作当天与到期当天，市场流动性如何变化？</p>
+        <p><strong>A</strong>：<strong>口诀 = 跟着钱走</strong>。对央行：<strong>逆回购 = 央行出钱</strong>（买券付现）→ 操作当天流动性<strong>增加</strong>，到期时交易商还钱赎券 → 流动性<strong>收回</strong>；<strong>正回购 = 央行收钱</strong>（卖券收现）→ 当天流动性<strong>减少</strong>，到期央行买回 → 流动性<strong>回市场</strong>。对交易商，名称恰好相反（交易商的 repo = 央行的 reverse repo）。</p>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ A9 · T-bill 的六种残余风险</div>
+        <p><strong>Q</strong>：T-bill 被称为无风险资产，但仍存在哪些风险（列出四种并解释）？</p>
+        <p><strong>A</strong>：① <strong>通胀风险</strong>（名义偿付的实际购买力缩水）；② <strong>价格 / 利率风险</strong>（利率变动后提前卖出仍有资本损失）；③ <strong>流动性 / 基差风险</strong>（交易成本与相对价值错位）；④ <strong>再投资风险</strong>（到期后可能只能以更低利率续作）；⑤ <strong>操作 / 法律风险</strong>（债务上限僵局、结算或付款时点事件）。「无风险」是有明确期限与币种前提下的建模基准，不是宣称所有风险为零。</p>
+      </div>
+
+      <div class="box key">
+        <div class="box-title">▸ B6 · 美联储的双重使命与 PCE</div>
+        <p><strong>Q</strong>：美联储双重使命是什么？为什么用 PCE 而非 CPI？Core PCE 的作用？</p>
+        <p><strong>A</strong>：<strong>双重使命 = 物价稳定（长期 PCE 通胀 2%）+ 最大就业</strong>。选 PCE：基于<strong>实际支出数据</strong>、反映消费者随相对价格变化的<strong>替代行为（链式加权）</strong>、更快适应支出结构变化；CPI 用固定篮子，会<strong>高估</strong>生活成本变化。<strong>Core PCE 剔除食品与能源</strong>（波动剧烈），提供更平滑可靠的潜在通胀趋势——美联储应对的是<strong>趋势</strong>，不是一次性价格尖峰。</p>
+      </div>
+
+      <div class="box tip">
+        <div class="box-title">▸ 全部完成</div>
+        <p>FIN 4060 全课程（Chapter 0–9 + HW1/HW2 + Midterm/Final 真题）至此全部整理完毕。考前最后一遍：知识地图扫主干 → 本页 MCQ 过陷阱 → 保证金与远期套利两套计算题限时各做一遍。祝考试顺利！</p>
+        <p><a href="index.html">← 回到课程总览</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  FIN 4060 Financial Markets in China and the World · Part 15 期末真题冲刺 · 内容依据 2025 Final Exam、Mock Final 与主观题考点整理。
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
